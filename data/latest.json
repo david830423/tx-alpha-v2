@@ -1,43 +1,576 @@
 {
-  "schemaVersion": "2.0.0",
-  "generatedAtTaipei": "2026-12-22 15:18:00 UTC+8",
+  "schemaVersion": "2.1.0",
+  "generatedAtTaipei": "2026-12-22 23:15:00 UTC+8",
   "marketDate": "2026-12-22",
   "targetDate": "2026-12-23",
+  "meta": {
+    "slaBadge": "12/22 官方＋23:14 夜盤",
+    "slaTimestamps": [
+      { "label": "TAIFEX 日盤／三大法人／散戶", "value": "2026-12-22 15:12" },
+      { "label": "TAIFEX 選擇權 PC／OI 牆", "value": "2026-12-22 15:14" },
+      { "label": "TWSE 現貨／三大法人終值", "value": "2026-12-22 15:30" },
+      { "label": "CBC 央行 USD/TWD 收盤", "value": "2026-12-22 33.120" },
+      { "label": "經濟部 11 月外銷訂單", "value": "2026-12-22 16:00" },
+      { "label": "夜盤即時／美股盤中報價", "value": "2026-12-22 23:14" }
+    ],
+    "preMarketKicker": "2026/12/23（三）盤前決策視角 · 動態載入 data/latest.json · 滑鼠移至任一方格或 (?) 可看白話說明",
+    "preMarketTitle": "偏空震盪・建議輕倉試單（上限 4 成）｜失效價 39,180",
+    "postMarketKicker": "2026/12/22（二）盤後官方終值＋23:14 夜盤驗證視角",
+    "postMarketTitle": "TX 日盤收 38,952 (-940)｜夜盤續殺測 38,053 印證正價差補跌與散戶反指標",
+    "plainSummaryHtml": "<strong>一句話看懂今日策略：</strong>方向訊號<strong>偏空（-32 分）</strong>、正價差 +284.51 觸發「&gt;250 點下移支撐規則」且微台散戶做多暴衝至 <strong>+33.08%</strong>；23:14 夜盤已急殺至 <strong>38,301（低 38,053）</strong>印證補跌，風控亮<strong>紅燈</strong>（上限 <strong>30%–40%</strong>），以「反彈靠壓輕倉偏空」為主，日盤站穩 <strong>39,180</strong> 則偏空失效撤退。",
+    "directionNote": "日盤長黑 -940、前十大減碼 -2,106 與微台散戶多空比暴升至 +33.08% 偏空；惟外資日回補 +2,322 口與未平倉 PC 比升至 61.35% 提供緩衝，屬偏空震盪格局。",
+    "riskNote": "VIX 37.42 換算單日 1σ 潛在波動 ±918 點（38,034–39,870），疊加 23:14 費半重挫 -6.06%、12/23 週選結算與 21:30 美國核心 PCE，不宜重倉。",
+    "invalidationNote": "日盤有效站穩 39,180 以上，偏空劇本無條件失效撤退；正價差 +284.51 觸發 >250 點規則，支撐 1 下移至 38,450–38,500、支撐 2 看 38,000–38,050。",
+    "postMarketBullets": [
+      "<strong>日夜盤與正價差補跌驗證：</strong>12/22 日盤收 <span class=\"mono c-down\">38,952（-940 / -2.36%）</span>、結算 <span class=\"mono c-1\">38,926</span>、OI <span class=\"mono c-1\">123,728</span> 口；23:14 夜盤隨費半重挫 -6.06% 續殺至 <span class=\"mono c-down\">38,301（低 38,053 / -625）</span>，精準測試支撐 2（38,000–38,050）與 VIX -1σ（38,034）。",
+      "<strong>現貨、台積電與匯率終值：</strong>加權收 <span class=\"mono c-down\">38,667.49（-853.20）</span>，成交值 <span class=\"mono\">7,313.93 億</span>；台積電收 <span class=\"mono c-down\">2,145（-50）</span> 拖累約 -397 點；央行 16:00 匯率收 <span class=\"mono c-down\">33.120（貶 8.8 分）</span>，追平 1 個月低點。",
+      "<strong>法人與散戶籌碼對決：</strong>TWSE 三大法人終值合計賣超 <span class=\"mono c-down\">-178.59 億</span>（外資 -158.11 億、投信 -20.60 億、自營 +0.12 億）；外資期貨淨空 <span class=\"mono c-down\">-105,166</span> 口但日回補 <span class=\"mono c-up\">+2,322</span> 口；微台散戶多空比暴增至 <span class=\"mono c-red\">+33.08%</span>（+25,178 口）、小台散戶 <span class=\"mono c-red\">+24.57%</span>（+6,800 口），抄底反指標偏空。",
+      "<strong>基本面緩衝（16:00 公布）：</strong>經濟部公布台灣 11 月外銷訂單達 <span class=\"mono c-up\">1,309.8 億美元（年增 +79.4%）</span>創史上新高，AI 與電子產品（+104.9%）強勁，為 38,000 關卡中線基本面護城河。"
+    ]
+  },
   "officialData": {
-    "tx202701": { "close": 38952, "change": -940, "changePct": -2.36, "nightMorningClose": 39880, "settlement": 38926, "oi": 123728 },
-    "taiex": { "close": 38667.49, "change": -853.20, "changePct": -2.16 },
-    "basis": { "points": 284.51, "pct": 0.736, "annualized29dPct": 9.26, "arbitrageNote": "空期貨買現貨，收斂時壓抑期貨漲幅或補跌" },
-    "vix": { "value": 37.42, "implied1SigmaPts": 918, "lower1Sigma": 38034, "upper1Sigma": 39870 },
-    "foreign": { "spotBillion": -158.11, "txNetOI": -105166, "txDailyChange": 2322, "txOnlyMtxEquivalent": -420664 },
-    "trust": { "txNetOI": 100254, "note": "主為槓桿型 ETF（00631L）被動曝險，非替外資對鎖" },
-    "top10AllContracts": { "prev": 17139, "curr": 15033, "dailyChange": -2106 },
+    "tx202701": {
+      "open": 39713,
+      "high": 39850,
+      "low": 38743,
+      "close": 38952,
+      "change": -940,
+      "changePct": -2.36,
+      "volume": 51958,
+      "nightMorningClose": 39880,
+      "settlement": 38926,
+      "oi": 123728,
+      "oiPrev": 126195,
+      "oiChange": -2467
+    },
+    "txLiveNight": {
+      "timestampTst": "2026-12-22 23:14 TST",
+      "open": 38867,
+      "high": 38896,
+      "low": 38053,
+      "last": 38301,
+      "diff": -625,
+      "diffPct": -1.61,
+      "volume": 24360,
+      "refPrice": 38926
+    },
+    "taiex": {
+      "open": 39224.14,
+      "high": 39538.62,
+      "low": 38549.58,
+      "close": 38667.49,
+      "change": -853.20,
+      "changePct": -2.16,
+      "turnoverBillion": 7313.93,
+      "ma5": 38351.86,
+      "ma10": 37921.73,
+      "ma20": 39032.69
+    },
+    "basis": {
+      "points": 284.51,
+      "settlementBasis": 258.51,
+      "pct": 0.736,
+      "annualized29dPct": 9.26,
+      "over250RuleTriggered": true,
+      "arbitrageNote": "空期貨買現貨，收斂時壓抑期貨漲幅或補跌；已超過 +250 點門檻，強制下移支撐 1 並放寬停損緩衝"
+    },
+    "vix": {
+      "value": 37.42,
+      "prev": 36.73,
+      "change": 0.69,
+      "implied1SigmaPts": 918,
+      "lower1Sigma": 38034,
+      "upper1Sigma": 39870
+    },
+    "twseInst": {
+      "foreignBillion": -158.11,
+      "trustBillion": -20.60,
+      "dealerPropBillion": 3.92,
+      "dealerHedgeBillion": -3.80,
+      "dealerBillion": 0.12,
+      "totalBillion": -178.59
+    },
+    "foreign": {
+      "spotBillion": -158.11,
+      "txNetOI": -105166,
+      "txDailyChange": 2322,
+      "txTradeNet": 2373,
+      "txOnlyMtxEquivalent": -420664,
+      "txoNetOI": 17185
+    },
+    "trust": {
+      "spotBillion": -20.60,
+      "txNetOI": 100254,
+      "txDailyChange": -2132,
+      "note": "主為槓桿型 ETF（00631L）被動曝險，非替外資對鎖"
+    },
+    "dealer": {
+      "spotBillion": 0.12,
+      "txNetOI": -3277,
+      "txDailyChange": 3
+    },
+    "retail": {
+      "mtx": {
+        "marketOI": 27675,
+        "netOI": 6800,
+        "ratioPct": 24.57
+      },
+      "tmf": {
+        "marketOI": 76110,
+        "netOI": 25178,
+        "ratioPct": 33.08,
+        "prevNetOI": 11918,
+        "prevRatioPct": 19.51,
+        "note": "微台散戶單日淨多翻倍逾 2.5 萬口（+33.08%），大跌急抄底為典型短線偏空反指標"
+      }
+    },
+    "top10AllContracts": {
+      "prev": 17139,
+      "curr": 15033,
+      "dailyChange": -2106,
+      "specCurr": 8872,
+      "nearTop5Net": 29839,
+      "nearTop10Net": 15410
+    },
     "options": {
       "oiPcRatio": { "prev": 56.04, "curr": 61.35, "dailyChangePctPt": 5.31, "direction": "UP" },
       "volPcRatio": { "prev": 90.04, "curr": 85.16, "dailyChangePctPt": -4.88, "direction": "DOWN" },
       "atm10PctCallWall": { "strike": 40000, "oi": 5199 },
       "atm10PctPutWall": { "strike": 38000, "oi": 2802 },
-      "allContractsFarCallOutlier": 42900
+      "secondaryPutWall": { "strike": 38500, "oi": 1795 },
+      "allContractsFarCallOutlier": 42900,
+      "strikesChart": [
+        { "p": 40500 },
+        { "p": 40000, "callOI": 5199 },
+        { "p": 39500 },
+        { "p": 39000 },
+        { "p": 38500, "putOI": 1795 },
+        { "p": 38000, "putOI": 2802 },
+        { "p": 37500 }
+      ]
     },
-    "fxUsdTwd": { "date": "2026-12-21", "rate": 33.032 },
+    "fxUsdTwd": {
+      "date": "2026-12-22",
+      "rate": 33.120,
+      "prevRate": 33.032,
+      "changeCents": -8.8,
+      "changePct": -0.27,
+      "note": "CBC 台北外匯 16:00 收盤 33.120（貶 8.8 分），追平 12/17 近一月低點"
+    },
+    "exportOrders": {
+      "month": "2026-11",
+      "amountBillionUsd": 1309.8,
+      "momPct": 5.8,
+      "yoyPct": 79.4,
+      "usBillionUsd": 560.1,
+      "usYoyPct": 96.9,
+      "electronicsYoyPct": 104.9,
+      "ictYoyPct": 85.1,
+      "note": "連 22 紅且創單月金額與年增率歷史新高，全年挑戰 1.2 兆美元"
+    },
     "heavyweights": {
-      "2330": { "date": "2026-12-22", "close": 2145, "change": -50 },
+      "2330": { "date": "2026-12-22", "close": 2145, "change": -50, "changePct": -2.28 },
       "2454": { "date": "2026-12-22", "close": 3730 },
       "2317": { "date": "2026-12-22", "close": 225.5 },
       "2382": { "date": "2026-12-22", "close": 286.5 },
-      "TSM_ADR": { "date": "2026-12-21", "close": 358.04, "twdEquivalent": 2365.36, "premiumPct": 10.27 },
-      "NVDA": { "date": "2026-12-21", "close": 141.44 }
+      "TSM_ADR": {
+        "date": "2026-12-21",
+        "close": 358.04,
+        "twdEquivalent": 2371.66,
+        "premiumPct": 10.57,
+        "livePrice": 342.85,
+        "liveChgPct": -4.24,
+        "liveTwdEquivalent": 2271.01,
+        "livePremiumPct": 5.87,
+        "liveTime": "12/22 23:14 TST"
+      },
+      "NVDA": {
+        "date": "2026-12-21",
+        "close": 141.44,
+        "livePrice": 135.32,
+        "liveChgPct": -4.33,
+        "liveTime": "12/22 23:14 TST"
+      }
     },
+    "usQuotes": [
+      { "symbol": "TSM", "name": "台積電 ADR", "prevClose": "358.04", "live": "342.85", "chgPct": -4.24, "time": "23:14 TST", "note": "折算 NT$ 2,271，溢價縮至 +5.87%" },
+      { "symbol": "NVDA", "name": "輝達 NVIDIA", "prevClose": "141.44", "live": "135.32", "chgPct": -4.33, "time": "23:14 TST", "note": "AI 晶片出口審查＋歐盟調查壓抑" },
+      { "symbol": "MU", "name": "美光 Micron", "prevClose": "800.00", "live": "763.36", "chgPct": -4.58, "time": "23:14 TST", "note": "記憶體與 HBM 族群同步修正" },
+      { "symbol": "^SOX", "name": "費城半導體", "prevClose": "10,125.62", "live": "9,512.40", "chgPct": -6.06, "time": "23:14 TST", "note": "單日重挫逾 6%，直接引爆台指夜盤補跌" },
+      { "symbol": "QQQ", "name": "那斯達克 100", "prevClose": "677.99", "live": "666.25", "chgPct": -1.73, "time": "23:14 TST", "note": "科技權值領跌，觀察 665 整數防守" },
+      { "symbol": "SPY", "name": "標普 500 ETF", "prevClose": "731.48", "live": "726.58", "chgPct": -0.67, "time": "23:14 TST", "note": "傳產抗跌，跌幅小於費半與科技" },
+      { "symbol": "^TNX", "name": "美 10 年債殖利率", "prevClose": "5.01%", "live": "5.009%", "chgPct": -0.02, "time": "22:59 TST", "note": "續守 5.0% 警戒線之上，壓抑高估值" },
+      { "symbol": "DXY", "name": "美元指數", "prevClose": "106.27", "live": "106.06", "chgPct": -0.09, "time": "23:04 TST", "note": "高檔強勢，牽動新台幣貶至 33.120" }
+    ],
+    "breakingNews": [
+      {
+        "timeTst": "12/22 23:14",
+        "source": "TAIFEX MIS / Yahoo Finance",
+        "impact": "利空",
+        "impactCls": "badge-bear",
+        "title": "費半盤中重挫 -6.06%，台指夜盤急殺 625 點測 38,053",
+        "summary": "美股 12/22 開盤後半導體全面下殺（TSM -4.24%、NVDA -4.33%、MU -4.58%），台指夜盤自 38,867 急跌至低點 38,053（現報 38,301），提前釋放正價差 +284.51 壓力。"
+      },
+      {
+        "timeTst": "12/22 16:00",
+        "source": "經濟部統計處 / 中央社",
+        "impact": "利多",
+        "impactCls": "badge-bull",
+        "title": "台灣 11 月外銷訂單 1,309.8 億美元（年增 +79.4%）創歷史新高",
+        "summary": "連 22 紅並寫下單月金額與年增率雙紀錄，電子產品年增 +104.9%、資通信 +85.1%、對美接單 560.1 億美元（+96.9%），全年有望挑戰 1.2 兆美元，提供台股基本面下檔保護。"
+      },
+      {
+        "timeTst": "12/22 16:05",
+        "source": "中央銀行 / 台北外匯",
+        "impact": "利空",
+        "impactCls": "badge-bear",
+        "title": "新台幣匯率收貶 8.8 分至 33.120，追平近一個月低點",
+        "summary": "外資現貨連日調節加上美元指數站穩 106，匯市成交 20.825 億美元，短線資金面仍偏保守。"
+      },
+      {
+        "timeTst": "12/22 11:30",
+        "source": "US Congress / Reuters",
+        "impact": "警戒",
+        "impactCls": "badge-red",
+        "title": "美眾院 331:0 壓倒性通過 AI 晶片出口管制強化法案，聚焦川普是否行使 Pocket Veto",
+        "summary": "國會對高階 AI 晶片出口設下嚴格限制，市場緊盯川普於 12/24 前是否簽署或以口袋否決處理，引發半導體評價面重估。"
+      },
+      {
+        "timeTst": "12/22 14:20",
+        "source": "市場消息 / 財經媒體",
+        "impact": "利空",
+        "impactCls": "badge-bear",
+        "title": "北京傳研議稀土與光通訊模組反制措施，供應鏈情緒轉緊",
+        "summary": "針對美方晶片出口限制升溫，市場關注上游關鍵材料與光模組出貨風險，加大科技股短線波動。"
+      },
+      {
+        "timeTst": "12/22 09:00",
+        "source": "Bloomberg / 歐盟執委會",
+        "impact": "利空",
+        "impactCls": "badge-bear",
+        "title": "美國 10 年期公債殖利率突破 5.0% 大關；歐盟傳審查 NVDA 與 Hugging Face 合作",
+        "summary": "長債殖利率站上 5% 壓抑科技股折現估值，疊加監管雜訊使輝達與半導體權值承壓。"
+      }
+    ],
     "keyEvents": [
-      { "time": "2026-12-23 13:00-13:30", "event": "台指週選擇權結算" },
-      { "time": "2026-12-23 21:30", "event": "美國核心 PCE（預期 0.2%、前值 0.3%）與美國 GDP 終值" },
-      { "time": "2026-12-25", "event": "台股與美股休市" }
+      {
+        "time": "2026-12-23 13:00-13:30",
+        "shortTime": "12/23（三）13:00–13:30",
+        "tone": "gold",
+        "event": "台指週選擇權結算（202612W4）",
+        "detail": "Call 牆 40,000（5,199 口）／Put 牆 38,000（2,802 口），留意尾盤 30 分鐘算術平均拉扯",
+        "tipTitle": "週三週選擇權結算日影響",
+        "tip": "每週三 13:00–13:30 結算價取加權指數最後 30 分鐘算術平均，夜盤已測 38,053，若開盤逼近 38,000 Put 牆須嚴防賣方停損放大振幅。",
+        "gcalSynced": true
+      },
+      {
+        "time": "2026-12-23 21:30",
+        "shortTime": "12/23（三）21:30 關鍵總經",
+        "tone": "red",
+        "event": "美國核心 PCE ＋ Q3 GDP 終值 ＋ 初領失業金",
+        "detail": "核心 PCE 預期 0.2%（前值 0.3%）；公布前 15 分鐘降倉至 ≤ 20% 或空手",
+        "tipTitle": "為什麼美國核心 PCE 很重要？",
+        "tip": "核心 PCE 是 Fed 最重視的通膨指標。若高於預期 0.2% 將推升已破 5% 的美債殖利率並重擊科技股；若低於預期則有機會觸發跌深空頭回補。",
+        "gcalSynced": true
+      },
+      {
+        "time": "2026-12-24 02:00 / 22:30",
+        "shortTime": "12/24（四）聖誕前夕",
+        "tone": "accent",
+        "event": "美股提前休市（12/25 02:00）＋ 川普晶片法案簽署觀察＋美初領失業金",
+        "detail": "平安夜美股半日市量縮，同時留意川普對晶片出口管制法案簽署／Pocket Veto 期限",
+        "tipTitle": "平安夜半日市與法案期限",
+        "tip": "12/24 晚間美股僅交易半天（台北時間 12/25 02:00 休市），流動性下降易出現急跳；同時追蹤川普對晶片出口管制法案動向。",
+        "gcalSynced": true
+      },
+      {
+        "time": "2026-12-25 全日",
+        "shortTime": "12/25（五）假期休市",
+        "tone": "accent",
+        "event": "台股（行憲紀念日）與美股（聖誕節）同步休市",
+        "detail": "週四尾盤留意長假前避險減倉與選擇權 Theta 時間價值加速衰減",
+        "tipTitle": "台美股同步休市效應",
+        "tip": "12/25 台股與美股皆休市，長假前機構慣性降倉避險，週四尾盤不宜過度留倉。",
+        "gcalSynced": true
+      },
+      {
+        "time": "2026-12-22 16:00（已公布）",
+        "shortTime": "12/22（二）16:00 已公布",
+        "tone": "green",
+        "event": "台灣 11 月外銷訂單：1,309.8 億美元（+79.4% YoY）",
+        "detail": "遠優於市場預期並創單月歷史新高，電子 +104.9%、資通信 +85.1%",
+        "tipTitle": "已公布數據驗證",
+        "tip": "經濟部 16:00 公布 11 月外銷訂單大爆發，基本面極強，有助抑制台股中線恐慌，但短線仍須消化費半重挫賣壓。",
+        "gcalSynced": true
+      },
+      {
+        "time": "2026-12-23 16:00",
+        "shortTime": "12/23（三）16:00 台灣數據",
+        "tone": "gold",
+        "event": "台灣 11 月工業生產指數＆批發零售營業額",
+        "detail": "經濟部公布製造業與半導體生產動能，交叉驗證外銷訂單強勁延續性",
+        "tipTitle": "台灣 11 月工業生產指數",
+        "tip": "可交叉驗證 AI 伺服器與先進製程實際出貨強弱，為台股盤後基本面依據。",
+        "gcalSynced": true
+      }
     ]
   },
   "engines": {
     "directionScore": -32,
+    "directionLabel": "偏空震盪",
     "riskRegime": "RED",
+    "riskLabel": "紅燈警戒（最多 4 成倉）",
     "positionCapPct": "30-40",
     "convictionLevel": "L2",
-    "invalidationPrice": 39180
-  }
+    "convictionLabel": "L2 輕倉試單",
+    "invalidationPrice": 39180,
+    "resistance1": "38,930–39,030",
+    "resistance2": "39,350–39,500",
+    "support1": "38,450–38,500",
+    "support2": "38,000–38,050",
+    "stopBufferPts": "220–260",
+    "basisRuleTriggered": true,
+    "summaryOneLiner": "整體偏空震盪（L2 輕倉試單，上限 30–40%）；壓力 1：38,930–39,030、壓力 2：39,350–39,500；支撐 1（因正價差 >250 下移）：38,450–38,500、支撐 2：38,000–38,050；單一失效價：39,180。"
+  },
+  "kpis": [
+    {
+      "label": "TX 202701 日盤／夜盤",
+      "val": "38,952",
+      "delta": "日 -940 (-2.36%)｜夜 38,301 (-625)",
+      "tone": "down",
+      "verdict": "利空",
+      "vCls": "badge-bear",
+      "reason": "日盤重挫 940 點（結算 38,926、OI 123,728）；23:14 夜盤隨費半大跌續殺至 38,301（低 38,053），空方動能明確。",
+      "tip": "日盤收 38,952 遠低於前晨夜盤 39,880；晚間 23:14 夜盤再殺 625 點測試 38,053，印證正價差補跌與支撐 2 壓力測試。"
+    },
+    {
+      "label": "台灣加權指數 TAIEX",
+      "val": "38,667.49",
+      "delta": "-853.20 (-2.16%)｜量 7,314 億",
+      "tone": "down",
+      "verdict": "利空",
+      "vCls": "badge-bear",
+      "reason": "跌破 20MA（39,032.69），台積電收 2,145（-50）單檔拖累約 -397 點；下方先看 5MA 38,352 與 10MA 37,922。",
+      "tip": "加權帶量 7,313.93 億收長黑，失守月線；但 16:00 公布 11 月外銷訂單 1,309.8 億美元（+79.4% YoY）提供基本面緩衝。"
+    },
+    {
+      "label": "期現貨正價差 Basis",
+      "val": "+284.51",
+      "delta": "年化 ~9.26%｜觸發 >250 規則",
+      "tone": "gold",
+      "verdict": "利空（補跌壓抑）",
+      "vCls": "badge-bear",
+      "reason": "日盤正價差 >250 點強制下移支撐 1 至 38,450–38,500；夜盤急殺 625 點已快速收斂過度正價差。",
+      "tip": "日盤正價差 +284.51（+0.736%），套利盤「空期貨、買現貨」會壓抑反彈並放大急跌速度，夜盤已出現顯著收斂。"
+    },
+    {
+      "label": "TAIFEX VIX 波動率",
+      "val": "37.42",
+      "delta": "+0.69｜1σ 日波動 ±918 點",
+      "tone": "red",
+      "verdict": "紅燈警戒",
+      "vCls": "badge-red",
+      "reason": "單日 1σ 合理震幅高達 ±918 點（38,034–39,870），且夜盤低點 38,053 幾乎精準觸及 -1σ，強制縮倉至 ≤4 成。",
+      "tip": "VIX 37.42 換算單日 2.36% 波動（±918 點），停損須留 220–260 點空間並縮減口數，嚴防雙向洗盤。"
+    },
+    {
+      "label": "外資期現貨＆匯率終值",
+      "val": "-105,166 口",
+      "delta": "日回補 +2,322｜現貨 -158.1 億｜匯 33.120",
+      "tone": "down",
+      "verdict": "偏空調節",
+      "vCls": "badge-bear",
+      "reason": "外資大台淨空仍在十萬口高檔且台幣貶 8.8 分至 33.120，惟大跌日反而小幅回補空單 2,322 口，未恐慌追殺。",
+      "tip": "TWSE 終值三大法人賣超 178.59 億（外資 -158.11 億、投信 -20.60 億）；外資期貨總空單雖高但短線獲利回補。"
+    },
+    {
+      "label": "微台／小台散戶多空比",
+      "val": "+33.08%",
+      "delta": "微台 +25,178 口｜小台 +24.57%",
+      "tone": "red",
+      "verdict": "反指標利空",
+      "vCls": "badge-bear",
+      "reason": "微台散戶淨多單單日翻倍（11,918→25,178 口，佔市場 OI 33.08%），大跌急抄底極易在週選結算日遭洗盤停損。",
+      "tip": "散戶於急跌日大量逆勢接刀（微台 +33.08%、小台 +24.57%），籌碼流向不穩定，是短線盤勢未止穩前的重要偏空反指標。"
+    },
+    {
+      "label": "前十大所有契約淨額",
+      "val": "+15,033 口",
+      "delta": "單日減碼 -2,106｜特法 +8,872",
+      "tone": "up",
+      "verdict": "偏多但降溫",
+      "vCls": "badge-gold",
+      "reason": "前十大雖維持淨多底倉（+15,033 口），但單日減碼 2,106 口，顯示大戶多方護盤意願降溫，短線不宜搶反彈。",
+      "tip": "近月 202701 前五大淨多 +29,839、前十大 +15,410；全契約減碼 2,106 口，代表大戶趁高調節多單。"
+    },
+    {
+      "label": "選擇權 PC 比＆外銷訂單",
+      "val": "61.35%",
+      "delta": "OI PC +5.31%p｜11 月訂單 +79.4%",
+      "tone": "accent",
+      "verdict": "下檔有撐",
+      "vCls": "badge-bull",
+      "reason": "未平倉 PC 比升至 61.35%（56.04%→）且 11 月外銷訂單創 1,309.8 億美元新高，38,000 Put 牆附近具多方反擊誘因。",
+      "tip": "OI PC 比仍低於 100% 屬偏空格局，但與 11 月外銷訂單 +79.4% YoY 疊加，顯示 38,000 下檔不宜盲目追空。"
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "劇本 1｜反彈靠壓偏空情境（主情境）",
+      "badge": "偏空為主",
+      "badgeCls": "badge-bear",
+      "borderDanger": false,
+      "condition": "適用盤勢：12/23 日盤開低消化夜盤跌幅後出現技術性反彈，但買盤無力收復 20MA（39,032）與壓力 1。",
+      "steps": [
+        { "tag": "Step 1 確認", "isStop": false, "html": "觀察早盤反彈至 <strong>38,850–39,030</strong>（壓力 1／日盤結算 38,926 附近）是否出現上影線遇壓、台積電無法站回 2,145 平盤。" },
+        { "tag": "Step 2 執行", "isStop": false, "html": "依紅燈風控上限，分 2 批建立<strong>總倉位 30%–40%</strong> 偏空試單；<strong>嚴禁於早盤跳空急殺處直接追空</strong>，僅於反彈靠壓進場。" },
+        { "tag": "Step 3 撤退", "isStop": true, "html": "停損統一設於 <strong>39,180 單一失效價</strong>（有效站穩即無條件出場）；下檔先看支撐 1（38,450–38,500）與支撐 2（38,000–38,050）分批獲利。" }
+      ]
+    },
+    {
+      "title": "劇本 2｜突破 39,180 失效撤退情境",
+      "badge": "空方作廢",
+      "badgeCls": "badge-gold",
+      "borderDanger": false,
+      "condition": "適用盤勢：美股尾盤戲劇性收腳或台灣 11 月外銷訂單 +79.4% 利多發酵，台積電強拉帶動期貨站穩 39,180。",
+      "steps": [
+        { "tag": "Step 1 確認", "isStop": false, "html": "日盤連續兩根 5 分 K 收在 <strong>39,180 以上</strong>，且台積電（2330）站穩 2,160 之上、加權收復月線 39,033。" },
+        { "tag": "Step 2 執行", "isStop": false, "html": "<strong>立即全面停止偏空操作並將既有空單停損離場</strong>；轉為空手觀望，不情緒性追高，待回測 39,180 確認有撐再評估。" },
+        { "tag": "Step 3 撤退", "isStop": true, "html": "若獨立於反手帳本建立多單，倉位仍受 VIX 37.42 紅燈限制 ≤3 成、跌破 39,030 即撤退。" }
+      ]
+    },
+    {
+      "title": "劇本 3｜早盤跳空直測 38,000 支撐牆情境",
+      "badge": "極值防禦",
+      "badgeCls": "badge-accent",
+      "borderDanger": false,
+      "condition": "適用盤勢：受費半 -6.06% 與夜盤低點 38,053 拖累，早盤直接下探 VIX -1σ（38,034）與週選最大 Put 牆（38,000）。",
+      "steps": [
+        { "tag": "Step 1 確認", "isStop": false, "html": "價格逼近 <strong>38,000–38,050</strong> 支撐帶（週選 Put 2,802 口最大未平倉 + 10MA 37,922），同時正價差完全收斂或轉逆價差。" },
+        { "tag": "Step 2 執行", "isStop": false, "html": "<strong>嚴禁在 38,000 附近追加新空單</strong>；既有空單於 38,150–38,050 分批獲利了結一半以上，提防 13:00 週選結算空頭回補急拉。" },
+        { "tag": "Step 3 撤退", "isStop": true, "html": "若有效跌破 38,000 且 Put 賣方引發停損連鎖賣壓，剩餘空單將移動停利下移至 38,450 防守。" }
+      ]
+    },
+    {
+      "title": "劇本 4｜今晚 21:30 美國核心 PCE 與 GDP 終值衝擊情境",
+      "badge": "夜盤大事件",
+      "badgeCls": "badge-red",
+      "borderDanger": true,
+      "condition": "適用盤勢：針對<strong>12/23（三）台北時間 21:30 美國核心 PCE（預期 0.2%、前值 0.3%）與 GDP 終值</strong>前後之夜盤劇烈波動。",
+      "steps": [
+        { "tag": "Step 1 確認", "isStop": false, "html": "<strong>21:15 前</strong>清點留倉；21:30 公布後第一時間比對：<strong>≥ 0.4% 通膨反彈利空</strong>（美債殖利率再衝 5.1%+）；<strong>≤ 0.1% 通膨降溫利多</strong>（跌深軋空）。" },
+        { "tag": "Step 2 執行", "isStop": false, "html": "<strong>公布前 15 分鐘主動降倉至 ≤ 20% 或空手</strong>，不拿本金賭數據；待 21:30 後前 15 分鐘雙向刷洗結束、22:30 美股開盤明朗再出手。" },
+        { "tag": "Step 3 撤退", "isStop": true, "html": "考量 12/24 美股半日市與 12/25 台美休市，夜盤若單向跳空超過 350 點不追價，並用第 3 分頁計算器鎖死單筆最大虧損 ≤ 2%。" }
+      ]
+    }
+  ],
+  "heavyweightsTable": [
+    {
+      "code": "2330",
+      "name": "台積電",
+      "aliases": ["2330", "台積電", "tsmc"],
+      "mkt": "TWSE",
+      "price": "NT$ 2,145",
+      "change": "-50 (-2.28%)",
+      "weight": "44.01%",
+      "ptsImpact": "每 1 元 ≈ 7.93 點（12/22 拖累約 -397 點）",
+      "flow": "12/22 外資現貨大賣權值、收 2,145；晚間 ADR 跌 -4.24% 至 $342.85",
+      "verdict": "短線偏空關鍵",
+      "vCls": "badge-bear",
+      "note": "單檔貢獻近半跌幅；12/23 開盤須觀察 2,080–2,100 支撐防守與 ADR 溢價（仍 +5.87%）收斂節奏。"
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "aliases": ["2454", "聯發科", "mediatek"],
+      "mkt": "TWSE",
+      "price": "NT$ 3,730",
+      "change": "12/22 官方收盤",
+      "weight": "4.74%",
+      "ptsImpact": "每 1 元 ≈ 0.49 點（每 1% ≈ 18.3 點）",
+      "flow": "12/22 隨電子權值轉震盪觀望",
+      "verdict": "中性震盪",
+      "vCls": "badge-gold",
+      "note": "第二大權值股，高價股震盪幅度大，牽動電子期與 IC 設計族群情緒。"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "aliases": ["2317", "鴻海", "foxconn"],
+      "mkt": "TWSE",
+      "price": "NT$ 225.5",
+      "change": "12/22 官方收盤",
+      "weight": "~2.47%",
+      "ptsImpact": "每 1 元 ≈ 4.24 點（每 1% ≈ 9.6 點）",
+      "flow": "12/22 獲投信逆勢承接（老 AI 護盤）；基本面受 11 月資通信訂單 +85.1% 支撐",
+      "verdict": "偏多有撐",
+      "vCls": "badge-bull",
+      "note": "投信連日承接提供下檔支撐，與美股 NVDA、AAPL 走勢高度連動。"
+    },
+    {
+      "code": "2382",
+      "name": "廣達",
+      "aliases": ["2382", "廣達", "quanta"],
+      "mkt": "TWSE",
+      "price": "NT$ 286.5",
+      "change": "12/22 官方收盤",
+      "weight": "~0.88%",
+      "ptsImpact": "每 1 元 ≈ 1.18 點（每 1% ≈ 3.4 點）",
+      "flow": "12/21–12/22 連獲投信加碼；受惠 AI 伺服器外銷訂單爆發",
+      "verdict": "偏多有撐",
+      "vCls": "badge-bull",
+      "note": "AI 伺服器指標股，投信持續買進有助緩和電子股跌勢。"
+    },
+    {
+      "code": "TSM",
+      "name": "台積電 ADR",
+      "aliases": ["台積電adr", "台積電 adr", "tsm adr", "tsm"],
+      "mkt": "NYSE",
+      "price": "US$ 342.85 (23:14)",
+      "change": "-4.24%｜溢價 +5.87%",
+      "weight": "跨市錨點",
+      "ptsImpact": "ADR 每變動 ±1% ≈ 影響台指 ±170 點",
+      "flow": "以 12/22 匯率 33.120 折算 NT$ 2,271（昨收 $358.04 折算 2,372 / +10.57%）",
+      "verdict": "溢價收斂・短空壓抑",
+      "vCls": "badge-bear",
+      "note": "盤中隨費半 -6.06% 下殺，溢價自 +10.57% 壓縮至 +5.87%，短線對台積電早盤造成跳空壓力，但仍有正溢價保護。"
+    },
+    {
+      "code": "NVDA",
+      "name": "NVIDIA 輝達",
+      "aliases": ["nvda", "nvidia", "輝達"],
+      "mkt": "NASDAQ",
+      "price": "US$ 135.32 (23:14)",
+      "change": "-4.33%｜昨收 141.44",
+      "weight": "AI 領先指標",
+      "ptsImpact": "直接牽動 2330 / 2317 / 2382 開盤跳空",
+      "flow": "大摩（4.23%）與小摩（5.70%）Q3 13F 第一重倉，惟短線受晶片出口法案與歐盟調查壓抑",
+      "verdict": "短空承壓・中線重倉",
+      "vCls": "badge-bear",
+      "note": "緊盯 12/24 前川普是否簽署晶片出口法案，為台股 AI 權值股核心風向球。"
+    }
+  ],
+  "checklist": [
+    { "id": "c1", "title": "核對夜盤最新價（38,301／低 38,053）與 TSM ADR 折算（NT$ 2,271 / +5.87%）", "desc": "確認開盤跳空幅度是否已提前測試 38,000–38,050 支撐 2，切勿在急殺極值盲目追空。" },
+    { "id": "c2", "title": "進場前先寫死單一失效價 39,180 停損單（緩衝 220–260 點）", "desc": "絕不盤中憑感覺取消或往後挪動停損線；若空單靠壓進場務必掛好智慧停損。" },
+    { "id": "c3", "title": "確認紅燈縮倉紀律：總倉位 ≤ 4 成、留意微台散戶 +33.08% 洗盤風險", "desc": "VIX 37.42（±918 點震幅）＋費半重挫，先用第 3 分頁計算器確認安全口數。" },
+    { "id": "c4", "title": "標記兩大高波動時段：13:00 週選結算 ／ 21:30 美國核心 PCE", "desc": "數據公布前 15 分鐘主動降倉至 ≤ 20% 或空手，不拿本金賭數據。" },
+    { "id": "c5", "title": "對照劇本 1–4 執行，並持續追蹤 12/24 前川普晶片法案簽署動向", "desc": "價格未觸及劇本條件時寧可空手等待，嚴守紀律。" }
+  ],
+  "auditLogs": [
+    {
+      "date": "2026-12-23",
+      "script": "劇本 1｜反彈靠壓偏空（L2 輕倉｜失效價 39,180）",
+      "cap": "30%–40%（紅燈）",
+      "result": "進行中（夜盤已測 38,053）",
+      "note": "方向 -32 × VIX 37.42 紅燈 × 微台散戶 +33.08% 反指標；23:14 夜盤隨費半 -6.06% 急殺印證正價差補跌，明日留意 13:00 週選結算與 21:30 美國核心 PCE。"
+    },
+    {
+      "date": "2026-12-22",
+      "script": "晨報主方向「觀望」（預期 39,800–40,050）｜反手失效價 39,350",
+      "cap": "主 75分 / 反手 90分",
+      "result": "命中反手劇本",
+      "note": "分開計分：主方向避開盲目追多（75/100）；日盤開 39,713、高 39,850 旋即破 39,350 並重挫至低 38,743／收 38,952（-940），反手失效價紀律執行完美（90/100）。無分 K 明細不腦補盤中轉折。"
+    }
+  ]
 }

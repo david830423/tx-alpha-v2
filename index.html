@@ -519,6 +519,25 @@
     .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .app[data-theme="dark"] .chip.active { color: #06101f; }
 
+    /* Live Pulse: Night Session, US Quotes & Breaking News */
+    .sr-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin-bottom: 14px;
+    }
+    .quote-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px;
+    }
+    .quote-pill {
+      padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .news-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .news-card {
+      padding: 12px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 5px;
+    }
+
     .footer {
       border-top: 1px solid var(--border); padding: 20px 0 32px;
       font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -526,14 +545,15 @@
 
     @media (max-width: 1080px) {
       .engine-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid, .quote-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .news-grid { grid-template-columns: 1fr; }
       .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
     }
     @media (max-width: 680px) {
       .container { padding: 0 14px; }
       .card { padding: 16px 14px; }
       .brand-sub { display: none; }
-      .events-row, .kpi-grid, .scenario-grid { grid-template-columns: 1fr; }
+      .events-row, .kpi-grid, .scenario-grid, .quote-strip, .news-grid { grid-template-columns: 1fr; }
       .table-wrap.desktop-only { display: none; }
       .mobile-cards { display: block; }
       .tv-iframe { height: 340px; }
@@ -571,15 +591,17 @@
             <div class="sla-wrap">
               <button id="btn-sla-pop" type="button" class="sla-btn" aria-expanded="false">
                 <span class="dot-live"></span>
-                <span class="mono">12/22 官方資料</span>
+                <span id="sla-badge-text" class="mono">12/22 官方資料</span>
               </button>
               <div id="sla-pop" class="sla-pop hidden" role="dialog" aria-label="官方資料時間戳">
                 <div style="font-weight:700; font-size:13px; margin-bottom:6px;">官方資料時間戳（UTC+8）</div>
-                <div class="sla-pop-row"><span class="c-2">TAIFEX 期貨／前十大</span><span class="mono">2026-12-22 15:12</span></div>
-                <div class="sla-pop-row"><span class="c-2">TAIFEX 選擇權 PC／OI</span><span class="mono">2026-12-22 15:14</span></div>
-                <div class="sla-pop-row"><span class="c-2">TWSE 現貨／三大法人</span><span class="mono">2026-12-22 15:05</span></div>
-                <div class="sla-pop-row"><span class="c-2">USD/TWD 匯率</span><span class="mono">2026-12-21 33.032</span></div>
-                <div class="sla-pop-row"><span class="c-2">美股收盤／13F／OGE</span><span class="mono">2026-12-21 ／ Q3 2026</span></div>
+                <div id="sla-pop-rows">
+                  <div class="sla-pop-row"><span class="c-2">TAIFEX 期貨／前十大</span><span class="mono">2026-12-22 15:12</span></div>
+                  <div class="sla-pop-row"><span class="c-2">TAIFEX 選擇權 PC／OI</span><span class="mono">2026-12-22 15:14</span></div>
+                  <div class="sla-pop-row"><span class="c-2">TWSE 現貨／三大法人</span><span class="mono">2026-12-22 15:30</span></div>
+                  <div class="sla-pop-row"><span class="c-2">CBC 央行 USD/TWD 匯率</span><span class="mono">2026-12-22 33.120</span></div>
+                  <div class="sla-pop-row"><span class="c-2">美股收盤／13F／OGE</span><span class="mono">2026-12-21 ／ Q3 2026</span></div>
+                </div>
               </div>
             </div>
           </div>
@@ -601,7 +623,7 @@
       <div class="container">
 
         <!-- ================================================================
-             TAB 1: 決策總覽（白話結論 + Hover 說明 + 內嵌 K 線圖 + 8 KPI 利多空 + 3步驟劇本）
+             TAB 1: 決策總覽（白話結論 + Hover 說明 + 內嵌 K 線圖 + 8 KPI 利多空 + 夜盤美股新聞 + 3步驟劇本）
              ================================================================ -->
         <section id="tab-overview" class="stack">
           <div class="card">
@@ -612,6 +634,7 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                 <span
+                  id="ov-cap-badge"
                   class="badge badge-gold mono"
                   data-tip-title="什麼是「建議倉位上限 30%–40%」？"
                   data-tip="代表今天最多只動用平常標準下單口數的 3～4 成（例如平常下 10 口小台，今天最多下 3～4 口）。因為市場波動率 VIX 高達 37.42 且今晚有美國核心 PCE 數據，風控亮紅燈（折數 0.4x），系統自動壓低倉位上限防止被雙向洗盤。"
@@ -623,6 +646,7 @@
 
             <!-- Plain-Language Headline Conclusion -->
             <div
+              id="ov-plain-summary"
               class="plain-summary"
               data-tip-title="這句白話結論怎麼算出來？"
               data-tip="系統把「方向」跟「風險」分開算：方向訊號綜合昨日大跌 940 點與大戶減碼得出 -32 分（輕度偏空）；風控燈號因 VIX 37.42（單日潛在波動 ±918 點）＋週三結算＋21:30 PCE 亮起紅燈（上限壓到 4 成）。兩者相乘得出『偏空震盪、最多 4 成輕倉試單』。"
@@ -640,13 +664,13 @@
               >
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span class="kicker" style="margin:0;">① 方向訊號（-100 ～ +100）<span class="tip-icon">?</span></span>
-                  <strong class="mono c-down" style="font-size:17px; white-space:nowrap;">-32 分（偏空）</strong>
+                  <strong id="eng-dir-score" class="mono c-down" style="font-size:17px; white-space:nowrap;">-32 分（偏空）</strong>
                 </div>
-                <div class="dir-track"><div class="dir-pin" style="left:34%;"></div></div>
+                <div class="dir-track"><div id="eng-dir-pin" class="dir-pin" style="left:34%;"></div></div>
                 <div class="mono c-3" style="display:flex; justify-content:space-between; font-size:11px;">
                   <span>-100 強空</span><span>0 中性</span><span>+100 強多</span>
                 </div>
-                <p class="c-2" style="font-size:12.5px; margin:8px 0 0;">
+                <p id="eng-dir-note" class="c-2" style="font-size:12.5px; margin:8px 0 0;">
                   昨日長黑 -940 與前十大減碼 -2,106 偏空，但外資日回補 +2,322 口與未平倉 PC 比升至 61.35% 緩衝跌幅，屬偏空震盪格局。
                 </p>
               </div>
@@ -658,14 +682,14 @@
               >
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span class="kicker" style="margin:0;">② 風險控管燈號<span class="tip-icon">?</span></span>
-                  <strong class="c-red" style="font-size:13px; white-space:nowrap;">紅燈警戒（最多 4 成倉）</strong>
+                  <strong id="eng-risk-label" class="c-red" style="font-size:13px; white-space:nowrap;">紅燈警戒（最多 4 成倉）</strong>
                 </div>
-                <div class="traffic-lights">
+                <div id="eng-risk-lights" class="traffic-lights">
                   <div class="tlight">綠燈 100%</div>
                   <div class="tlight">黃燈 60%</div>
                   <div class="tlight active-red">紅燈 40%</div>
                 </div>
-                <p class="c-2" style="font-size:12.5px; margin:6px 0 0;">
+                <p id="eng-risk-note" class="c-2" style="font-size:12.5px; margin:6px 0 0;">
                   VIX 37.42 換算今日 1σ 潛在波動高達 <strong>±918 點（38,034–39,870）</strong>，加上結算與今晚 PCE，不宜重倉。
                 </p>
               </div>
@@ -673,15 +697,15 @@
               <div
                 class="box"
                 style="background:var(--gold-soft); border-color:var(--gold-border);"
-                data-tip-title="單一失效價 39,180 怎麼用？"
-                data-tip="失效價就是「偏空看法作廢的分界線」，距離昨日收盤 38,952 約 +228 點。只要日盤價格反彈並有效站穩在 39,180 之上，代表多方重新取回主導權，原本偏空劇本立刻撤銷，必須遵守紀律出場，不硬拗。"
+                data-tip-title="單一失效價位怎麼用？"
+                data-tip="失效價就是「看法作廢的分界線」。只要日盤價格反彈並有效站穩在失效價之上，代表多方重新取回主導權，原本偏空劇本立刻撤銷，必須遵守紀律出場，不硬拗。"
               >
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <span class="kicker c-gold" style="margin:0;">③ 單一失效價位<span class="tip-icon">?</span></span>
-                  <span class="mono c-gold" style="font-size:12px;">距收盤 +228 點</span>
+                  <span id="eng-inv-diff" class="mono c-gold" style="font-size:12px;">距收盤 +228 點</span>
                 </div>
-                <div class="mono c-gold" style="font-size:32px; font-weight:700; line-height:1.15; margin:6px 0;">39,180</div>
-                <div class="c-2" style="font-size:12.5px;">
+                <div id="eng-inv-price" class="mono c-gold" style="font-size:32px; font-weight:700; line-height:1.15; margin:6px 0;">39,180</div>
+                <div id="eng-inv-note" class="c-2" style="font-size:12.5px;">
                   日盤有效站穩 39,180 以上，偏空劇本無條件失效撤退；正價差收斂特性通常壓抑期貨反彈高度。
                 </div>
               </div>
@@ -690,10 +714,10 @@
             <!-- Post-market 15:15 Summary (when toggled to 盤後 15:15) -->
             <div id="postmarket-box" class="hidden" style="margin-bottom:16px;">
               <div class="box" style="border-left:4px solid var(--accent);">
-                <div style="font-weight:700; margin-bottom:6px;">2026/12/22（二）15:15 盤後官方總結</div>
-                <ul class="c-2" style="margin:0; padding-left:18px; font-size:13px; display:flex; flex-direction:column; gap:5px;">
+                <div id="postmarket-title" style="font-weight:700; margin-bottom:6px;">2026/12/22（二）15:15 盤後官方總結</div>
+                <ul id="postmarket-list" class="c-2" style="margin:0; padding-left:18px; font-size:13px; display:flex; flex-direction:column; gap:5px;">
                   <li><strong>日夜盤落差：</strong>12/22 晨收夜盤 <span class="mono c-1">39,880</span>，日盤重挫收 <span class="mono c-down">38,952（-940）</span>，結算價 <span class="mono c-1">38,926</span>，未平倉 <span class="mono c-1">123,728</span> 口。</li>
-                  <li><strong>現貨與台積電：</strong>加權收 <span class="mono c-down">38,667.49（-853.20）</span>，成交值 <span class="mono">7,260 億</span>；台積電收 <span class="mono c-down">2,145（-50）</span>，單檔拖累大盤約 <span class="mono c-down">-397 點</span>。</li>
+                  <li><strong>現貨與台積電：</strong>加權收 <span class="mono c-down">38,667.49（-853.20）</span>，成交值 <span class="mono">7,314 億</span>；台積電收 <span class="mono c-down">2,145（-50）</span>，單檔拖累大盤約 <span class="mono c-down">-397 點</span>。</li>
                   <li><strong>法人與選擇權：</strong>外資現貨賣超 <span class="mono c-down">-158.11 億</span>，期貨淨空 <span class="mono c-down">-105,166</span> 口但日回補 <span class="mono c-up">+2,322</span> 口；未平倉 PC 比由 <span class="mono">56.04%</span> 上升至 <span class="mono c-1">61.35%</span>（成交量 PC 比則由 90.04% 降至 85.16%）。</li>
                   <li><strong>大額交易人：</strong>前十大所有契約由 <span class="mono">+17,139</span> 減碼至 <span class="mono c-up">+15,033</span>（日減 <span class="mono c-down">-2,106</span> 口）。</li>
                 </ul>
@@ -724,7 +748,7 @@
                   <a href="https://tw.tradingview.com/chart/?symbol=TWSE%3ATAIEX" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none; border-color:var(--accent-border); color:var(--accent);">加權 TAIEX 完整圖 ↗</a>
                 </div>
               </div>
-              <div class="tv-levels-strip">
+              <div id="ov-levels-strip" class="tv-levels-strip">
                 <span class="c-3">12/23 台指關鍵水位對照：</span>
                 <span class="c-up">CALL 牆 40,000</span>
                 <span class="c-3">|</span>
@@ -741,8 +765,8 @@
               <iframe id="ov-tv-iframe" class="tv-iframe" title="互動 K 線圖表" loading="lazy"></iframe>
             </div>
 
-            <!-- 3 Critical Macro & Expiry Events -->
-            <div class="events-row">
+            <!-- Weekly Critical Macro, Calendar & Expiry Events (Dynamically hydrated from latest.json) -->
+            <div id="ov-events-row" class="events-row">
               <div class="event-pill" data-tip-title="週三週選擇權結算日影響" data-tip="每週三 13:00–13:30 結算價取台灣加權指數最後 30 分鐘算術平均，大戶與套利盤容易拉抬或壓抑台積電等權值股，短線震盪放大。">
                 <div class="mono c-gold" style="font-size:11.5px; font-weight:700;">12/23（三）13:00–13:30 <span class="tip-icon">?</span></div>
                 <div style="font-weight:700; margin-top:2px;">台指週選擇權結算</div>
@@ -761,14 +785,29 @@
             </div>
           </div>
 
-          <!-- 8 Core KPI Cards (NO 252-day placeholders — Clear Bull/Bear/Neutral Tag + Plain Reason + Hover Tooltip) -->
+          <!-- 8 Core KPI Cards (Dynamically hydrated from data/latest.json) -->
           <div class="kpi-grid" id="kpi-grid"></div>
+
+          <!-- Live Night Session, Key S/R Matrix, US Quotes & Breaking News (Powered by data/latest.json) -->
+          <div id="ag-live-pulse-card" class="card hidden">
+            <div class="card-hd">
+              <div>
+                <div id="pulse-kicker" class="kicker">LIVE NIGHT SESSION × US QUOTES × VERIFIED BREAKING NEWS</div>
+                <h2>夜盤即時脈動、關鍵支撐壓力矩陣與今日重大財經新聞</h2>
+              </div>
+              <span id="pulse-time-badge" class="badge badge-accent mono">JSON 即時同步</span>
+            </div>
+
+            <div id="pulse-sr-strip" class="sr-strip"></div>
+            <div id="us-quotes-grid" class="quote-strip"></div>
+            <div id="breaking-news-grid" class="news-grid"></div>
+          </div>
 
           <!-- Detailed 3-Step Scenarios (S1–S4 Plain Chinese Titles + Step 1/2/3 Concrete Playbook) -->
           <div class="card">
             <div class="card-hd">
               <div>
-                <div class="kicker">ACTIONABLE SCENARIO PLAYBOOK · 2026/12/23</div>
+                <div id="sc-kicker" class="kicker">ACTIONABLE SCENARIO PLAYBOOK · 2026/12/23</div>
                 <h2>今日四大盤中與夜盤情境劇本（含具體三步驟操作與撤退線）</h2>
               </div>
               <span
@@ -778,7 +817,7 @@
               >客觀條件推演・三步驟執行<span class="tip-icon">?</span></span>
             </div>
 
-            <div class="scenario-grid">
+            <div id="scenario-grid" class="scenario-grid">
               <!-- S1 -->
               <div class="scenario-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
@@ -848,16 +887,17 @@
               <div class="card-hd">
                 <div>
                   <div class="kicker">ATM ±10% WEEKLY OPTIONS STRUCTURE (LEFT PUT · RIGHT CALL)</div>
-                  <h2>垂直履約價結構圖：Call 牆 40,000 vs Put 牆 38,000</h2>
+                  <h2 id="micro-strike-title">垂直履約價結構圖：Call 牆 40,000 vs Put 牆 38,000</h2>
                 </div>
                 <span
+                  id="micro-pc-badge"
                   class="badge mono"
                   data-tip-title="未平倉 PC 比 61.35% 怎麼看？"
                   data-tip="12/22 未平倉 PC 比從 56.04% 上升至 61.35%（+5.31%p），代表下檔賣權未平倉相對增加，短線支撐意願略回升；但絕對值仍低於 100%，整體尚未翻回強多頭保護。"
                 >未平倉 PC 61.35% (+5.31%p)<span class="tip-icon">?</span></span>
               </div>
               <div id="vertical-strike-svg" style="width:100%; overflow-x:auto;"></div>
-              <div class="c-3" style="font-size:12px; margin-top:10px; line-height:1.55;">
+              <div id="micro-strike-note" class="c-3" style="font-size:12px; margin-top:10px; line-height:1.55;">
                 • 聚焦價平（38,952）±10% 區間：最大買權壓力牆 <strong>40,000（5,199 口）</strong>、最大賣權支撐牆 <strong>38,000（2,802 口）</strong>；灰色虛線帶為 VIX 37.42 隱含 ±1σ 日波動（38,034–39,870）。<br />
                 • 全契約遠月極值位於 42,900（距現價 +10.1%），列為備註以避免壓縮近價平主結構。
               </div>
@@ -934,12 +974,12 @@
             <div class="card col-6">
               <div class="card-hd">
                 <div>
-                  <div class="kicker">INSTITUTIONAL FUTURES &amp; SPOT STRUCTURE</div>
-                  <h2>外資期現貨拆解（避險 vs 真看空檢核）</h2>
+                  <div class="kicker">INSTITUTIONAL FUTURES &amp; RETAIL CONTRARIAN FLOW</div>
+                  <h2>外資期現貨拆解 × 微台／小台散戶反指標</h2>
                 </div>
-                <span class="badge badge-accent mono" data-tip-title="大台折算小台約當口數" data-tip="1 口大台（每點 200 元）＝ 4 口小台（每點 50 元）。此處僅折算官方已揭露之外資大台淨未平倉：4 × (-105,166) = -420,664 口，誠實不含未揭露之選擇權分檔 Delta。">大台折算小台 -420,664 口<span class="tip-icon">?</span></span>
+                <span id="micro-inst-badge" class="badge badge-accent mono" data-tip-title="大台折算小台約當口數" data-tip="1 口大台（每點 200 元）＝ 4 口小台（每點 50 元）。此處僅折算官方已揭露之外資大台淨未平倉：4 × (-105,166) = -420,664 口，誠實不含未揭露之選擇權分檔 Delta。">大台折算小台 -420,664 口<span class="tip-icon">?</span></span>
               </div>
-              <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+              <div id="micro-inst-cards" style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
                 <div class="box">
                   <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
                     <strong>外資大台淨未平倉與單日變化</strong>
@@ -961,11 +1001,11 @@
               <div class="card-hd">
                 <div>
                   <div class="kicker">BASIS ARBITRAGE MECHANICS</div>
-                  <h2>正價差 +284.51 套利機制與波動帶解讀</h2>
+                  <h2 id="micro-basis-title">正價差 +284.51 套利機制與波動帶解讀</h2>
                 </div>
-                <span class="badge badge-gold mono" data-tip-title="為什麼不用固定 250 點硬切？" data-tip="指數從 20,000 漲到 38,952 時，同樣 250 點的百分比完全不同！改用「年化價差率（目前距 1 月結算 29 天約 9.26%）」才能跨年度客觀衡量價差是否過熱。">年化價差率 ~9.26%<span class="tip-icon">?</span></span>
+                <span id="micro-basis-badge" class="badge badge-gold mono" data-tip-title="為什麼不用固定 250 點硬切？" data-tip="指數從 20,000 漲到 38,952 時，同樣 250 點的百分比完全不同！改用「年化價差率（目前距 1 月結算 29 天約 9.26%）」並搭配 >250 點下移支撐規則雙重控管。">年化價差率 ~9.26%<span class="tip-icon">?</span></span>
               </div>
-              <div style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
+              <div id="micro-basis-cards" style="display:flex; flex-direction:column; gap:10px; font-size:13px;">
                 <div class="box">
                   <div style="font-weight:700; margin-bottom:4px;">套利盤流向：空期貨、買現貨 → 收斂時壓抑期貨反彈</div>
                   <div class="c-2" style="font-size:12.5px;">當台指期比加權貴出 +284.51 點（+0.736%），法人的無風險套利策略是「放空昂貴的期貨、買進便宜的現貨」。因此正價差收斂時，通常表現為期貨補跌或上漲動能受壓抑。</div>
@@ -987,7 +1027,7 @@
           <div class="card">
             <div class="card-hd">
               <div>
-                <div class="kicker">VERIFIED HEAVYWEIGHT POINT IMPACT &amp; INSTITUTIONAL FLOWS (2026-12-22)</div>
+                <div id="weights-kicker" class="kicker">VERIFIED HEAVYWEIGHT POINT IMPACT &amp; INSTITUTIONAL FLOWS (2026-12-22)</div>
                 <h2>台股核心權值股對台指期點數貢獻與多空影響</h2>
               </div>
               <div style="width:300px; max-width:100%;">
@@ -996,16 +1036,16 @@
             </div>
 
             <!-- Real Market Breadth & TSM ADR Formula Strip -->
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:14px;">
-              <div class="box" data-tip-title="12/22 三大法人現貨實況" data-tip="資料來源：TWSE 證交所 2026/12/22 盤後統計。大盤總成交值 7,260.05 億元，三大法人合計賣超 191.27 億元，其中外資賣超 158.11 億元，投信則逆勢買超廣達、鴻海等老 AI 權值股。">
+            <div id="weights-strip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:14px;">
+              <div class="box" data-tip-title="12/22 三大法人現貨實況" data-tip="資料來源：TWSE 證交所 2026/12/22 盤後統計。大盤總成交值 7,313.93 億元，三大法人終值合計賣超 178.59 億元，其中外資賣超 158.11 億元、投信 -20.60 億元。">
                 <div class="c-3" style="font-size:11.5px;">12/22 三大法人現貨合計 <span class="tip-icon">?</span></div>
-                <div class="mono c-down" style="font-size:18px; font-weight:700; margin-top:2px;">-191.27 億元</div>
-                <div class="c-2" style="font-size:12px;">外資 -158.11 億｜成交值 7,260 億｜投信承接廣達、鴻海</div>
+                <div class="mono c-down" style="font-size:18px; font-weight:700; margin-top:2px;">-178.59 億元</div>
+                <div class="c-2" style="font-size:12px;">外資 -158.11 億｜投信 -20.60 億｜成交值 7,314 億</div>
               </div>
-              <div class="box" data-tip-title="TSM ADR 溢價率怎麼算？" data-tip="1 股台積電 ADR = 5 股台股台積電。公式：(358.04 × 匯率 33.032 ÷ 5) ÷ 2,145 - 1 = +10.27%。ADR 保持約 10% 溢價，對台積電現貨具下檔評價保護，但仍須緊盯今晚美股開盤變動。">
+              <div class="box" data-tip-title="TSM ADR 溢價率怎麼算？" data-tip="1 股台積電 ADR = 5 股台股台積電。公式：(TSM × 12/22 匯率 33.120 ÷ 5) ÷ 2,145 - 1。">
                 <div class="c-3" style="font-size:11.5px;">TSM ADR 折算與溢價率 <span class="tip-icon">?</span></div>
-                <div class="mono c-up" style="font-size:18px; font-weight:700; margin-top:2px;">+10.27%（折 NT$ 2,365）</div>
-                <div class="c-2" style="font-size:12px;">TSM 358.04 × 匯率 33.032 ÷ 5 vs 2330 收盤 2,145</div>
+                <div class="mono c-up" style="font-size:18px; font-weight:700; margin-top:2px;">+10.57%（折 NT$ 2,372）</div>
+                <div class="c-2" style="font-size:12px;">TSM 358.04 × 匯率 33.120 ÷ 5 vs 2330 收盤 2,145</div>
               </div>
               <div class="box" data-tip-title="台積電單檔影響有多大？" data-tip="2330 佔加權權重達 44.01%，每漲跌 1 元約影響加權與台指期 7.93 點。12/22 單日下跌 50 元，直接拖累大盤約 -397 點，佔當天總跌幅 -853 點的 46.5%！">
                 <div class="c-3" style="font-size:11.5px;">2330 台積電 12/22 點數貢獻 <span class="tip-icon">?</span></div>
@@ -1197,15 +1237,15 @@
             <!-- Right 6 Cols: Trading Risk Discipline Dashboard -->
             <div class="card col-6" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
               <div>
-                <div class="kicker">TODAY'S RISK GUARDRAILS · 2026/12/23</div>
+                <div id="disc-kicker" class="kicker">TODAY'S RISK GUARDRAILS · 2026/12/23</div>
                 <h2 style="margin-bottom:12px;">今日交易風控紀律儀表板</h2>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                   <div class="box" data-tip-title="紅燈倉位硬上限" data-tip="今日 VIX 37.42 且有結算與核心 PCE，最多僅允許平常標準口數的 40%，避免單次反抽造成重大回撤。">
                     <div class="c-3" style="font-size:11.5px;">今日最大倉位上限 <span class="tip-icon">?</span></div>
-                    <div class="mono c-red" style="font-size:22px; font-weight:700; margin-top:3px;">≤ 40%</div>
-                    <div class="c-2" style="font-size:12px;">風控紅燈強制縮倉</div>
+                    <div id="disc-cap-val" class="mono c-red" style="font-size:22px; font-weight:700; margin-top:3px;">≤ 40%</div>
+                    <div id="disc-cap-sub" class="c-2" style="font-size:12px;">風控紅燈強制縮倉</div>
                   </div>
-                  <div class="box" data-tip-title="日內單筆停損底線" data-tip="建議單筆交易最大虧損不超過總本金 1.5%–2%，進場當下即送出智慧停損單於 39,180。">
+                  <div class="box" data-tip-title="日內單筆停損底線" data-tip="建議單筆交易最大虧損不超過總本金 1.5%–2%，進場當下即送出智慧停損單於失效價。">
                     <div class="c-3" style="font-size:11.5px;">單筆虧損紀律紅線 <span class="tip-icon">?</span></div>
                     <div class="mono c-gold" style="font-size:22px; font-weight:700; margin-top:3px;">≤ 2.0%</div>
                     <div class="c-2" style="font-size:12px;">嚴禁攤平虧損空單</div>
@@ -1217,7 +1257,7 @@
                   </div>
                   <div class="box">
                     <div class="c-3" style="font-size:11.5px;">日盤唯一失效防線</div>
-                    <div class="mono c-gold" style="font-size:22px; font-weight:700; margin-top:3px;">39,180</div>
+                    <div id="disc-inv-val" class="mono c-gold" style="font-size:22px; font-weight:700; margin-top:3px;">39,180</div>
                     <div class="c-2" style="font-size:12px;">站穩即撤退不硬拗</div>
                   </div>
                 </div>
@@ -1479,7 +1519,7 @@
       /* ========================================================================
          3. VERIFIED DATA DEFINITIONS
          ======================================================================== */
-      const KPIS = [
+      let KPIS = [
         {
           label: 'TX 202701 收盤', val: '38,952', delta: '-940 (-2.36%)', tone: 'down',
           verdict: '利空', vCls: 'badge-bear',
@@ -1490,7 +1530,7 @@
           label: '台灣加權指數 TAIEX', val: '38,667.49', delta: '-853.20 (-2.16%)', tone: 'down',
           verdict: '利空', vCls: 'badge-bear',
           reason: '權值龍頭台積電收 2,145（跌 50 元）單獨拖累大盤約 -397 點，現貨同步收長黑。',
-          tip: '加權指數單日跌幅達 2.16%，成交量 7,260 億元，屬於帶量下殺格局。'
+          tip: '加權指數單日跌幅達 2.16%，成交量 7,314 億元，屬於帶量下殺格局。'
         },
         {
           label: '期現貨正價差 Basis', val: '+284.51', delta: '年化 ~9.26% (+0.736%)', tone: 'gold',
@@ -1511,10 +1551,10 @@
           tip: '觀察外資期貨不能只看總水位，大跌時若未加空反而小幅回補，代表外資短線偏向獲利了結部分空單。'
         },
         {
-          label: '外資現貨買賣超', val: '-158.11 億', delta: '匯率 33.032 (12/21)', tone: 'down',
+          label: '外資現貨買賣超', val: '-158.11 億', delta: '匯率 33.120 (12/22)', tone: 'down',
           verdict: '偏空調節', vCls: 'badge-bear',
           reason: '外資現貨呈現賣超，但金額遠低於過往恐慌崩盤日（400–600 億），屬於中度提款而非全面撤資。',
-          tip: '三大法人 12/22 合計賣超 191.27 億，其中外資賣超 158.11 億；同時觀察匯率 33.032 尚未出現急貶失控。'
+          tip: '三大法人 12/22 終值合計賣超 178.59 億，其中外資賣超 158.11 億；匯率收貶 8.8 分至 33.120。'
         },
         {
           label: '前十大所有契約淨額', val: '+15,033 口', delta: '單日減碼 -2,106 口', tone: 'up',
@@ -1530,7 +1570,7 @@
         }
       ];
 
-      const HEAVYWEIGHTS = [
+      let HEAVYWEIGHTS = [
         {
           code: '2330', name: '台積電', aliases: ['2330', '台積電', 'tsmc'], mkt: 'TWSE',
           price: 'NT$ 2,145', change: '-50 (-2.28%)', weight: '44.01%',
@@ -1802,15 +1842,15 @@
         }
       };
 
-      const CHECKLIST_ITEMS = [
-        { id: 'c1', title: '核對夜盤收盤（39,880）與 TSM ADR 溢價（+10.27%）', desc: '確認開盤前是否有跳空直接越過 39,180 失效價，避免沿用過期劇本。' },
+      let CHECKLIST_ITEMS = [
+        { id: 'c1', title: '核對夜盤收盤（39,880）與 TSM ADR 溢價（+10.57%）', desc: '確認開盤前是否有跳空直接越過 39,180 失效價，避免沿用過期劇本。' },
         { id: 'c2', title: '進場前先寫死單一失效價 39,180 停損單', desc: '絕不盤中憑感覺取消或往後挪動停損線。' },
         { id: 'c3', title: '確認紅燈縮倉紀律：總倉位不超過平常 4 成', desc: '今天 VIX 37.42（±918 點震幅），先用第 3 分頁計算器確認安全口數。' },
         { id: 'c4', title: '標記兩大高波動時段：13:00 週選結算 ／ 21:30 美國核心 PCE', desc: '數據公布前 15 分鐘主動降倉至 ≤ 20% 或空手，不拿本金賭數據。' },
         { id: 'c5', title: '對照劇本 1–4 執行，不於急跌黑 K 追空或急拉追多', desc: '價格未觸及劇本條件時寧可空手等待。' }
       ];
 
-      const PINE_SCRIPT = `//@version=5
+      let PINE_SCRIPT = `//@version=5
 indicator("TX-ALPHA 2026-12-23 Levels", overlay=true)
 hline(40000, "CALL Wall (5,199 OI)", color=color.new(color.red, 15), linewidth=2)
 hline(39870, "+1σ Upper (VIX 37.42)", color=color.new(color.gray, 45), linestyle=hline.style_dashed)
@@ -1818,6 +1858,23 @@ hline(39180, "Invalidation Level", color=color.new(color.orange, 0), linewidth=2
 hline(38952, "TX Prev Close", color=color.new(color.blue, 25), linestyle=hline.style_dotted)
 hline(38034, "-1σ Lower (VIX 37.42)", color=color.new(color.gray, 45), linestyle=hline.style_dashed)
 hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2)`;
+
+      let ACTIVE_STRIKE_CFG = {
+        strikes: [
+          { p: 40500 },
+          { p: 40000, callOI: 5199 },
+          { p: 39500 },
+          { p: 39000 },
+          { p: 38500, putOI: 1795 },
+          { p: 38000, putOI: 2802 },
+          { p: 37500 }
+        ],
+        upper1Sigma: 39870,
+        lower1Sigma: 38034,
+        invalidation: 39180,
+        txClose: 38952,
+        txLiveNight: null
+      };
 
       const fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
       const fmtS = (n, d = 0) => (n > 0 ? '+' : '') + fmt(n, d);
@@ -1843,19 +1900,16 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       }
 
       function renderVerticalStrikeChart() {
-        const strikes = [
-          { p: 40500 },
-          { p: 40000, callOI: 5199 },
-          { p: 39500 },
-          { p: 39000 },
-          { p: 38500 },
-          { p: 38000, putOI: 2802 },
-          { p: 37500 }
-        ];
-        const W = 620, H = 310, padT = 32, padB = 24, center = 310, maxBar = 165, maxOI = 5500;
-        const minP = 37400, maxP = 40600;
+        const cfg = ACTIVE_STRIKE_CFG;
+        const strikes = cfg.strikes && cfg.strikes.length ? cfg.strikes : [{ p: 40000 }, { p: 38000 }];
+        const W = 620, H = 310, padT = 32, padB = 24, center = 310, maxBar = 165;
+        const oiVals = strikes.flatMap((s) => [s.callOI || 0, s.putOI || 0]);
+        const maxOI = Math.max(1000, ...oiVals) * 1.08;
+        const allPs = strikes.map((s) => s.p).concat([cfg.upper1Sigma, cfg.lower1Sigma, cfg.invalidation, cfg.txClose].filter(Number.isFinite));
+        const minP = Math.min(...allPs) - 120;
+        const maxP = Math.max(...allPs) + 120;
         const yOf = (p) => padT + ((maxP - p) / (maxP - minP)) * (H - padT - padB);
-        const yU = yOf(39870), yL = yOf(38034), yInv = yOf(39180), yTx = yOf(38952);
+        const yU = yOf(cfg.upper1Sigma), yL = yOf(cfg.lower1Sigma), yInv = yOf(cfg.invalidation), yTx = yOf(cfg.txClose);
 
         const bars = strikes.map((st) => {
           const y = yOf(st.p);
@@ -1874,23 +1928,33 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
           return out;
         }).join('');
 
+        let nightSvg = '';
+        if (Number.isFinite(cfg.txLiveNight) && cfg.txLiveNight >= minP && cfg.txLiveNight <= maxP) {
+          const yN = yOf(cfg.txLiveNight);
+          nightSvg = `
+            <line x1="24" y1="${yN}" x2="${W - 24}" y2="${yN}" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="3 2" />
+            <text x="30" y="${yN - 5}" fill="var(--red)" font-size="11" font-family="ui-monospace,monospace" font-weight="700">夜盤即時 ${fmt(cfg.txLiveNight)}</text>
+          `;
+        }
+
         document.getElementById('vertical-strike-svg').innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:480px; display:block; background:var(--chart-bg); border:1px solid var(--border); border-radius:9px;">
             <text x="28" y="20" fill="var(--chart-put)" font-size="11.5" font-weight="700">← PUT 未平倉支撐牆</text>
             <text x="${center}" y="20" text-anchor="middle" fill="var(--text-3)" font-size="11" font-family="ui-monospace,monospace">履約價</text>
             <text x="${W - 28}" y="20" text-anchor="end" fill="var(--chart-call)" font-size="11.5" font-weight="700">CALL 未平倉壓力牆 →</text>
-            <rect x="24" y="${yU}" width="${W - 48}" height="${yL - yU}" fill="var(--accent)" fill-opacity="0.06" />
+            <rect x="24" y="${yU}" width="${W - 48}" height="${Math.max(0, yL - yU)}" fill="var(--accent)" fill-opacity="0.06" />
             <line x1="24" y1="${yU}" x2="${W - 24}" y2="${yU}" stroke="var(--chart-axis)" stroke-dasharray="3 3" />
-            <text x="30" y="${yU - 4}" fill="var(--chart-label)" font-size="11" font-family="ui-monospace,monospace">+1σ 39,870</text>
+            <text x="30" y="${yU - 4}" fill="var(--chart-label)" font-size="11" font-family="ui-monospace,monospace">+1σ ${fmt(cfg.upper1Sigma)}</text>
             <line x1="24" y1="${yL}" x2="${W - 24}" y2="${yL}" stroke="var(--chart-axis)" stroke-dasharray="3 3" />
-            <text x="${W - 30}" y="${yL - 4}" text-anchor="end" fill="var(--chart-label)" font-size="11" font-family="ui-monospace,monospace">-1σ 38,034</text>
+            <text x="${W - 30}" y="${yL - 4}" text-anchor="end" fill="var(--chart-label)" font-size="11" font-family="ui-monospace,monospace">-1σ ${fmt(cfg.lower1Sigma)}</text>
             <line x1="${center - 32}" y1="${padT}" x2="${center - 32}" y2="${H - padB}" stroke="var(--chart-grid)" />
             <line x1="${center + 32}" y1="${padT}" x2="${center + 32}" y2="${H - padB}" stroke="var(--chart-grid)" />
             ${bars}
             <line x1="24" y1="${yInv}" x2="${W - 24}" y2="${yInv}" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="5 3" />
-            <text x="${W - 30}" y="${yInv - 5}" text-anchor="end" fill="var(--gold)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">失效價 39,180</text>
+            <text x="${W - 30}" y="${yInv - 5}" text-anchor="end" fill="var(--gold)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">失效價 ${fmt(cfg.invalidation)}</text>
             <line x1="24" y1="${yTx}" x2="${W - 24}" y2="${yTx}" stroke="var(--accent)" stroke-width="1.8" />
-            <text x="30" y="${yTx + 14}" fill="var(--accent)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">TX 收盤 38,952</text>
+            <text x="30" y="${yTx + 14}" fill="var(--accent)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">TX 日收 ${fmt(cfg.txClose)}</text>
+            ${nightSvg}
           </svg>
         `;
       }
@@ -2051,7 +2115,7 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       }
 
       /* -------- TAB 5: INTERACTIVE CHECKLIST & DAILY AUDIT LOG (LocalStorage) -------- */
-      const LS_CHK = 'txa_v3_checks_20261223';
+      let LS_CHK = 'txa_v3_checks_20261223';
       const LS_LOG = 'txa_v3_logs';
       let checkedSet = new Set();
       try { checkedSet = new Set(JSON.parse(localStorage.getItem(LS_CHK) || '[]')); } catch (_) {}
@@ -2203,20 +2267,27 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
+      let ACTIVE_META = {
+        preMarketKicker: '2026/12/23（三）07:30 盤前決策視角 · 滑鼠移至任一方格或 (?) 可看白話說明',
+        preMarketTitle: '偏空震盪・建議輕倉試單（上限 4 成）｜失效價 39,180',
+        postMarketKicker: '2026/12/22（二）15:15 盤後官方總結視角',
+        postMarketTitle: 'TX 202701 收 38,952 (-940)｜台積電拖累 -397 點與法人籌碼覆盤'
+      };
+
       // Session Pre / Post
       document.getElementById('btn-pre').addEventListener('click', () => {
         document.getElementById('btn-pre').className = 'seg-btn active-gold';
         document.getElementById('btn-post').className = 'seg-btn';
-        document.getElementById('ov-kicker').textContent = '2026/12/23（三）07:30 盤前決策視角 · 滑鼠移至任一方格或 (?) 可看白話說明';
-        document.getElementById('ov-title').textContent = '偏空震盪・建議輕倉試單（上限 4 成）｜失效價 39,180';
+        document.getElementById('ov-kicker').textContent = ACTIVE_META.preMarketKicker;
+        document.getElementById('ov-title').textContent = ACTIVE_META.preMarketTitle;
         document.getElementById('premarket-engines').classList.remove('hidden');
         document.getElementById('postmarket-box').classList.add('hidden');
       });
       document.getElementById('btn-post').addEventListener('click', () => {
         document.getElementById('btn-post').className = 'seg-btn active';
         document.getElementById('btn-pre').className = 'seg-btn';
-        document.getElementById('ov-kicker').textContent = '2026/12/22（二）15:15 盤後官方總結視角';
-        document.getElementById('ov-title').textContent = 'TX 202701 收 38,952 (-940)｜台積電拖累 -397 點與法人籌碼覆盤';
+        document.getElementById('ov-kicker').textContent = ACTIVE_META.postMarketKicker;
+        document.getElementById('ov-title').textContent = ACTIVE_META.postMarketTitle;
         document.getElementById('premarket-engines').classList.add('hidden');
         document.getElementById('postmarket-box').classList.remove('hidden');
       });
@@ -2266,8 +2337,11 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       });
       document.querySelectorAll('#ov-chart-symbols .chip').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (!btn.dataset.ovSym) return;
           currentOvSymbol = btn.dataset.ovSym;
-          document.querySelectorAll('#ov-chart-symbols .chip').forEach((c) => c.classList.toggle('active', c === btn));
+          document.querySelectorAll('#ov-chart-symbols .chip').forEach((c) => {
+            if (c.dataset.ovSym) c.classList.toggle('active', c === btn);
+          });
           updateOverviewChart();
         });
       });
@@ -2355,17 +2429,388 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
         btn.addEventListener('click', () => renderStockTab(btn.dataset.st));
       });
 
-      // Initial Boot
-      renderKPIs();
-      updateOverviewChart();
-      renderVerticalStrikeChart();
-      updateSellerMath();
-      renderHeavyweights();
-      updateFuturesSizing();
-      renderWallStreet();
-      renderChecklist();
-      renderAuditLogs();
-      renderStockTab('2330');
+      /* ========================================================================
+         6. DYNAMIC JSON HYDRATION (Reads ./data/latest.json on Load)
+         ======================================================================== */
+      function applyLatestData(data) {
+        if (!data || !data.officialData || !data.engines) return;
+        const od = data.officialData;
+        const eng = data.engines;
+        const meta = data.meta || {};
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
+        const setHtml = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.innerHTML = v; };
+
+        // 1) Topbar SLA badge & popover
+        if (meta.slaBadge) setTxt('sla-badge-text', meta.slaBadge);
+        if (Array.isArray(meta.slaTimestamps) && meta.slaTimestamps.length) {
+          setHtml('sla-pop-rows', meta.slaTimestamps.map((row) =>
+            `<div class="sla-pop-row"><span class="c-2">${row.label}</span><span class="mono">${row.value}</span></div>`
+          ).join(''));
+        }
+
+        // 2) Pre / Post headers & plain summary
+        if (meta.preMarketKicker) ACTIVE_META.preMarketKicker = meta.preMarketKicker;
+        if (meta.preMarketTitle) ACTIVE_META.preMarketTitle = meta.preMarketTitle;
+        if (meta.postMarketKicker) ACTIVE_META.postMarketKicker = meta.postMarketKicker;
+        if (meta.postMarketTitle) ACTIVE_META.postMarketTitle = meta.postMarketTitle;
+        setTxt('ov-kicker', ACTIVE_META.preMarketKicker);
+        setTxt('ov-title', ACTIVE_META.preMarketTitle);
+
+        const capBadge = document.getElementById('ov-cap-badge');
+        if (capBadge && eng.positionCapPct) {
+          capBadge.innerHTML = `建議倉位上限 ${eng.positionCapPct}%<span class="tip-icon">?</span>`;
+        }
+        if (meta.plainSummaryHtml) {
+          setHtml('ov-plain-summary', `${meta.plainSummaryHtml}<span class="tip-icon">?</span>`);
+        }
+
+        // 3) Engines: Direction, Risk Lights, Single Invalidation
+        const score = Number(eng.directionScore || 0);
+        const dirTone = score > 10 ? 'c-up' : score < -10 ? 'c-down' : 'c-gold';
+        const dirEl = document.getElementById('eng-dir-score');
+        if (dirEl) {
+          dirEl.className = `mono ${dirTone}`;
+          dirEl.textContent = `${fmtS(score)} 分（${eng.directionLabel || (score < 0 ? '偏空' : score > 0 ? '偏多' : '中性')}）`;
+        }
+        const pinEl = document.getElementById('eng-dir-pin');
+        if (pinEl) {
+          const pctPos = Math.max(4, Math.min(96, ((score + 100) / 200) * 100));
+          pinEl.style.left = `${pctPos}%`;
+        }
+        if (meta.directionNote) setTxt('eng-dir-note', meta.directionNote);
+
+        const regime = String(eng.riskRegime || 'RED').toUpperCase();
+        const riskLbl = document.getElementById('eng-risk-label');
+        if (riskLbl) {
+          riskLbl.className = regime === 'GREEN' ? 'c-green' : regime === 'YELLOW' ? 'c-gold' : 'c-red';
+          riskLbl.textContent = eng.riskLabel || (regime === 'GREEN' ? '綠燈正常' : regime === 'YELLOW' ? '黃燈減碼' : '紅燈警戒（最多 4 成倉）');
+        }
+        setHtml('eng-risk-lights', `
+          <div class="tlight ${regime === 'GREEN' ? 'active-green' : ''}">綠燈 100%</div>
+          <div class="tlight ${regime === 'YELLOW' ? 'active-yellow' : ''}">黃燈 60%</div>
+          <div class="tlight ${regime === 'RED' ? 'active-red' : ''}">紅燈 40%</div>
+        `);
+        if (meta.riskNote) setHtml('eng-risk-note', meta.riskNote);
+
+        const txClose = Number(od.tx202701?.close || 38952);
+        const invPrice = Number(eng.invalidationPrice || 39180);
+        const invDiff = invPrice - txClose;
+        setTxt('eng-inv-diff', `距日收 ${fmtS(invDiff)} 點`);
+        setTxt('eng-inv-price', fmt(invPrice));
+        if (meta.invalidationNote) setTxt('eng-inv-note', meta.invalidationNote);
+
+        // Post-market box bullets
+        if (data.marketDate) setTxt('postmarket-title', `${data.marketDate} 盤後官方終值與夜盤驗證總結`);
+        if (Array.isArray(meta.postMarketBullets) && meta.postMarketBullets.length) {
+          setHtml('postmarket-list', meta.postMarketBullets.map((b) => `<li>${b}</li>`).join(''));
+        }
+
+        // 4) Levels strip & Pine Script
+        const callW = od.options?.atm10PctCallWall || { strike: 40000, oi: 5199 };
+        const putW = od.options?.atm10PctPutWall || { strike: 38000, oi: 2802 };
+        const up1 = Number(od.vix?.upper1Sigma || 39870);
+        const lo1 = Number(od.vix?.lower1Sigma || 38034);
+        const nightLast = od.txLiveNight && Number.isFinite(Number(od.txLiveNight.last)) ? Number(od.txLiveNight.last) : null;
+
+        setHtml('ov-levels-strip', `
+          <span class="c-3">${(data.targetDate || '12/23').slice(5).replace('-', '/')} 台指關鍵水位對照：</span>
+          <span class="c-up">CALL 牆 ${fmt(callW.strike)}</span>
+          <span class="c-3">|</span>
+          <span class="c-2">+1σ ${fmt(up1)}</span>
+          <span class="c-3">|</span>
+          <strong class="c-gold">失效價 ${fmt(invPrice)}</strong>
+          <span class="c-3">|</span>
+          <span class="c-accent">TX 日收 ${fmt(txClose)}</span>
+          ${nightLast ? `<span class="c-3">|</span><strong class="c-red">夜盤 ${fmt(nightLast)}</strong>` : ''}
+          <span class="c-3">|</span>
+          <span class="c-2">-1σ ${fmt(lo1)}</span>
+          <span class="c-3">|</span>
+          <span class="c-down">PUT 牆 ${fmt(putW.strike)}</span>
+        `);
+
+        PINE_SCRIPT = `//@version=5
+indicator("TX-ALPHA ${data.targetDate || '2026-12-23'} Levels", overlay=true)
+hline(${callW.strike}, "CALL Wall (${fmt(callW.oi)} OI)", color=color.new(color.red, 15), linewidth=2)
+hline(${up1}, "+1σ Upper (VIX ${od.vix?.value ?? 37.42})", color=color.new(color.gray, 45), linestyle=hline.style_dashed)
+hline(${invPrice}, "Invalidation Level", color=color.new(color.orange, 0), linewidth=2)
+hline(${txClose}, "TX Day Close", color=color.new(color.blue, 25), linestyle=hline.style_dotted)
+hline(${lo1}, "-1σ Lower (VIX ${od.vix?.value ?? 37.42})", color=color.new(color.gray, 45), linestyle=hline.style_dashed)
+hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.teal, 15), linewidth=2)`;
+
+        // 5) Weekly Key Events (Google Calendar Synced)
+        if (Array.isArray(od.keyEvents) && od.keyEvents.length) {
+          const toneMap = { red: 'c-red', gold: 'c-gold', green: 'c-green', accent: 'c-accent' };
+          setHtml('ov-events-row', od.keyEvents.map((ev) => {
+            const dangerStyle = ev.tone === 'red' ? 'border-color:var(--red-border); background:var(--red-soft);' : '';
+            const tipAttr = ev.tip ? `data-tip-title="${ev.tipTitle || ev.event}" data-tip="${ev.tip}"` : '';
+            const gcalTag = ev.gcalSynced ? '<span class="badge badge-green" style="padding:1px 6px; font-size:10px; margin-left:6px;">日曆已同步</span>' : '';
+            return `
+              <div class="event-pill" style="${dangerStyle}" ${tipAttr}>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:wrap;">
+                  <span class="mono ${toneMap[ev.tone] || 'c-accent'}" style="font-size:11.5px; font-weight:700;">${ev.shortTime || ev.time}${ev.tip ? '<span class="tip-icon">?</span>' : ''}</span>
+                  ${gcalTag}
+                </div>
+                <div style="font-weight:700; margin-top:3px;">${ev.event}</div>
+                ${ev.detail ? `<div class="c-2" style="font-size:12px; margin-top:2px;">${ev.detail}</div>` : ''}
+              </div>
+            `;
+          }).join(''));
+        }
+
+        // 6) KPIs
+        if (Array.isArray(data.kpis) && data.kpis.length) {
+          KPIS = data.kpis;
+        }
+
+        // 7) Live Night Session, Key S/R Matrix, US Quotes & Breaking News Card
+        const pulseCard = document.getElementById('ag-live-pulse-card');
+        if (pulseCard && (od.txLiveNight || (od.usQuotes && od.usQuotes.length) || (od.breakingNews && od.breakingNews.length))) {
+          pulseCard.classList.remove('hidden');
+          setTxt('pulse-time-badge', `更新：${data.generatedAtTaipei || 'LIVE'}`);
+
+          const srCards = [];
+          if (od.txLiveNight) {
+            const n = od.txLiveNight;
+            const nCls = Number(n.diff) >= 0 ? 'c-up' : 'c-down';
+            srCards.push(`
+              <div class="box" style="border-left:3px solid var(--red);">
+                <div class="c-3" style="font-size:11.5px;">台指夜盤即時（${n.timestampTst || ''}）</div>
+                <div class="mono ${nCls}" style="font-size:20px; font-weight:700; margin-top:2px;">${fmt(n.last)} (${fmtS(n.diff)})</div>
+                <div class="c-2 mono" style="font-size:11.5px;">開 ${fmt(n.open)}｜高 ${fmt(n.high)}｜低 ${fmt(n.low)}｜量 ${fmt(n.volume)}</div>
+              </div>
+            `);
+          }
+          if (eng.resistance1 || eng.support1) {
+            srCards.push(`
+              <div class="box" style="border-left:3px solid var(--up);">
+                <div class="c-3" style="font-size:11.5px;">明日關鍵壓力區間</div>
+                <div class="mono c-up" style="font-size:16px; font-weight:700; margin-top:3px;">壓力 1：${eng.resistance1 || '-'}</div>
+                <div class="c-2 mono" style="font-size:12px;">壓力 2：${eng.resistance2 || '-'}｜失效價 ${fmt(invPrice)}</div>
+              </div>
+              <div class="box" style="border-left:3px solid var(--down);">
+                <div class="c-3" style="font-size:11.5px;">明日關鍵支撐區間${eng.basisRuleTriggered ? '（正價差 >250 下移）' : ''}</div>
+                <div class="mono c-down" style="font-size:16px; font-weight:700; margin-top:3px;">支撐 1：${eng.support1 || '-'}</div>
+                <div class="c-2 mono" style="font-size:12px;">支撐 2：${eng.support2 || '-'}｜停損緩衝 ${eng.stopBufferPts || '220–260'} 點</div>
+              </div>
+            `);
+          }
+          if (od.exportOrders) {
+            const eo = od.exportOrders;
+            srCards.push(`
+              <div class="box" style="border-left:3px solid var(--green);">
+                <div class="c-3" style="font-size:11.5px;">台灣 ${eo.month} 外銷訂單（經濟部 16:00）</div>
+                <div class="mono c-up" style="font-size:18px; font-weight:700; margin-top:2px;">$${fmt(eo.amountBillionUsd, 1)} 億 (${fmtS(eo.yoyPct, 1)}% YoY)</div>
+                <div class="c-2" style="font-size:11.5px;">電子 +${eo.electronicsYoyPct}%｜資通信 +${eo.ictYoyPct}%｜對美 $${eo.usBillionUsd} 億</div>
+              </div>
+            `);
+          }
+          setHtml('pulse-sr-strip', srCards.join(''));
+
+          if (Array.isArray(od.usQuotes) && od.usQuotes.length) {
+            setHtml('us-quotes-grid', od.usQuotes.map((q) => {
+              const cls = Number(q.chgPct) > 0 ? 'c-up' : Number(q.chgPct) < 0 ? 'c-down' : 'c-2';
+              return `
+                <div class="quote-pill">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <strong class="mono" style="font-size:12.5px;">${q.symbol} <span class="c-2" style="font-weight:500;">${q.name}</span></strong>
+                    <span class="mono ${cls}" style="font-size:12px; font-weight:700;">${fmtS(q.chgPct, 2)}%</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                    <span class="mono" style="font-size:16px; font-weight:700;">${q.live}</span>
+                    <span class="mono c-3" style="font-size:11px;">${q.time || ''}</span>
+                  </div>
+                  <div class="c-2" style="font-size:11.5px;">${q.note || ''}</div>
+                </div>
+              `;
+            }).join(''));
+          }
+
+          if (Array.isArray(od.breakingNews) && od.breakingNews.length) {
+            setHtml('breaking-news-grid', od.breakingNews.map((n) => `
+              <div class="news-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="mono c-3" style="font-size:11px;">${n.timeTst} · ${n.source}</span>
+                  <span class="badge ${n.impactCls || 'badge-gold'}" style="padding:1px 7px; font-size:11px;">${n.impact}</span>
+                </div>
+                <div style="font-weight:700; font-size:13px; line-height:1.4;">${n.title}</div>
+                <div class="c-2" style="font-size:12px; line-height:1.5;">${n.summary}</div>
+              </div>
+            `).join(''));
+          }
+        }
+
+        // 8) Scenarios
+        if (data.targetDate) setTxt('sc-kicker', `ACTIONABLE SCENARIO PLAYBOOK · ${data.targetDate.replace(/-/g, '/')}`);
+        if (Array.isArray(data.scenarios) && data.scenarios.length) {
+          setHtml('scenario-grid', data.scenarios.map((sc) => `
+            <div class="scenario-card" ${sc.borderDanger ? 'style="border-color:var(--red-border);"' : ''}>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3>${sc.title}</h3>
+                <span class="badge ${sc.badgeCls || 'badge-accent'}">${sc.badge}</span>
+              </div>
+              <div class="c-2" style="font-size:12.5px;">${sc.condition}</div>
+              <div class="step-list">
+                ${(sc.steps || []).map((st) => `
+                  <div class="step-row"><span class="step-tag ${st.isStop ? 'stop' : ''}">${st.tag}</span><span>${st.html}</span></div>
+                `).join('')}
+              </div>
+            </div>
+          `).join(''));
+        }
+
+        // 9) Tab 2 Microstructure (Strike Chart, PC Ratio, Institutional + Retail MTX/TMF, Basis)
+        ACTIVE_STRIKE_CFG = {
+          strikes: od.options?.strikesChart || ACTIVE_STRIKE_CFG.strikes,
+          upper1Sigma: up1,
+          lower1Sigma: lo1,
+          invalidation: invPrice,
+          txClose: txClose,
+          txLiveNight: nightLast
+        };
+        setTxt('micro-strike-title', `垂直履約價結構圖：Call 牆 ${fmt(callW.strike)} vs Put 牆 ${fmt(putW.strike)}`);
+        if (od.options?.oiPcRatio) {
+          const pc = od.options.oiPcRatio;
+          setHtml('micro-pc-badge', `未平倉 PC ${pc.curr}% (${fmtS(pc.dailyChangePctPt, 2)}%p)<span class="tip-icon">?</span>`);
+        }
+        setHtml('micro-strike-note', `
+          • 聚焦價平（${fmt(txClose)}）±10% 區間：最大買權壓力牆 <strong>${fmt(callW.strike)}（${fmt(callW.oi)} 口）</strong>、最大賣權支撐牆 <strong>${fmt(putW.strike)}（${fmt(putW.oi)} 口）</strong>；灰色虛線帶為 VIX ${od.vix?.value ?? 37.42} 隱含 ±1σ 日波動（${fmt(lo1)}–${fmt(up1)}）。<br />
+          • 全契約遠月極值位於 ${fmt(od.options?.allContractsFarCallOutlier || 42900)}，列為備註以避免壓縮近價平主結構。${nightLast ? `紅虛線標示最新夜盤位置 ${fmt(nightLast)}。` : ''}
+        `);
+
+        if (od.foreign) {
+          setHtml('micro-inst-badge', `大台折算小台 ${fmt(od.foreign.txOnlyMtxEquivalent)} 口<span class="tip-icon">?</span>`);
+          const retailBox = od.retail ? `
+            <div class="box" style="border-left:3px solid var(--red);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
+                <strong>微台／小台散戶多空比（反指標警戒）</strong>
+                <span class="mono c-red" style="font-weight:700;">微台 +${od.retail.tmf.ratioPct}% ／ 小台 +${od.retail.mtx.ratioPct}%</span>
+              </div>
+              <div class="c-2" style="font-size:12.5px;">微台散戶淨多 ${fmtS(od.retail.tmf.netOI)} 口（市場 OI ${fmt(od.retail.tmf.marketOI)}）、小台散戶淨多 ${fmtS(od.retail.mtx.netOI)} 口。${od.retail.tmf.note || ''}</div>
+            </div>
+          ` : '';
+          setHtml('micro-inst-cards', `
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
+                <strong>外資大台淨未平倉與單日變化</strong>
+                <span class="mono"><span class="c-down">${fmt(od.foreign.txNetOI)}</span>（單日 <span class="c-up">${fmtS(od.foreign.txDailyChange)}</span> 回補）</span>
+              </div>
+              <div class="c-2" style="font-size:12.5px;">日盤重挫當日外資回補 ${fmt(od.foreign.txDailyChange)} 口空單、現貨賣超 ${od.foreign.spotBillion} 億、匯率收 ${od.fxUsdTwd?.rate ?? 33.120}，屬有節制調節而非恐慌全面倒貨。</div>
+            </div>
+            ${retailBox}
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
+                <strong>投信期貨淨多 ${fmtS(od.trust?.txNetOI || 0)} 口（獨立解讀）</strong>
+                <span class="badge">00631L 被動曝險為主</span>
+              </div>
+              <div class="c-2" style="font-size:12.5px;">${od.trust?.note || '投信多單主為槓桿 ETF 被動曝險，非替外資對鎖。'}</div>
+            </div>
+          `);
+        }
+
+        if (od.basis) {
+          setTxt('micro-basis-title', `正價差 ${fmtS(od.basis.points, 2)} 套利機制與波動帶解讀`);
+          setHtml('micro-basis-badge', `年化價差率 ~${od.basis.annualized29dPct}%<span class="tip-icon">?</span>`);
+          setHtml('micro-basis-cards', `
+            <div class="box">
+              <div style="font-weight:700; margin-bottom:4px;">套利盤流向：空期貨、買現貨 → ${od.basis.over250RuleTriggered ? '已觸發 >250 點下移支撐規則' : '收斂時壓抑期貨反彈'}</div>
+              <div class="c-2" style="font-size:12.5px;">日盤正價差 ${fmtS(od.basis.points, 2)} 點（+${od.basis.pct}%），${od.basis.arbitrageNote || ''}。</div>
+            </div>
+            <div class="box">
+              <div style="font-weight:700; margin-bottom:4px;">VIX ${od.vix?.value ?? 37.42} 單日 1σ 波動帶：${fmt(lo1)} ～ ${fmt(up1)}（±${fmt(od.vix?.implied1SigmaPts || 918)} 點）</div>
+              <div class="c-2" style="font-size:12.5px;">公式：${fmt(txClose)} × (${od.vix?.value ?? 37.42}% ÷ √252) ≈ ±${fmt(od.vix?.implied1SigmaPts || 918)} 點。停損須留 ${eng.stopBufferPts || '220–260'} 點緩衝並嚴格縮倉。</div>
+            </div>
+          `);
+        }
+
+        // 10) Tab 3 Heavyweights & Risk Sizing defaults
+        if (data.marketDate) setTxt('weights-kicker', `VERIFIED HEAVYWEIGHT POINT IMPACT & INSTITUTIONAL FLOWS (${data.marketDate})`);
+        if (od.twseInst && od.heavyweights?.TSM_ADR) {
+          const ti = od.twseInst;
+          const adr = od.heavyweights.TSM_ADR;
+          const fx = od.fxUsdTwd?.rate ?? 33.120;
+          const liveAdrLine = adr.livePrice
+            ? `23:14 盤中 US$${adr.livePrice} (${fmtS(adr.liveChgPct, 2)}%) → 折 NT$${fmt(adr.liveTwdEquivalent)}（溢價 +${adr.livePremiumPct}%）`
+            : `TSM ${adr.close} × 匯率 ${fx} ÷ 5 vs 2330 收盤 ${od.heavyweights['2330']?.close ?? 2145}`;
+          setHtml('weights-strip', `
+            <div class="box" data-tip-title="${data.marketDate} 三大法人現貨終值" data-tip="資料來源：TWSE 證交所 BFI82U 終值。大盤總成交值 ${fmt(od.taiex?.turnoverBillion || 7313.93, 2)} 億元，三大法人合計 ${fmtS(ti.totalBillion, 2)} 億元（外資 ${ti.foreignBillion}、投信 ${ti.trustBillion}、自營 ${fmtS(ti.dealerBillion, 2)}）。">
+              <div class="c-3" style="font-size:11.5px;">${(data.marketDate || '12/22').slice(5).replace('-', '/')} 三大法人現貨終值 <span class="tip-icon">?</span></div>
+              <div class="mono ${ti.totalBillion < 0 ? 'c-down' : 'c-up'}" style="font-size:18px; font-weight:700; margin-top:2px;">${fmtS(ti.totalBillion, 2)} 億元</div>
+              <div class="c-2" style="font-size:12px;">外資 ${ti.foreignBillion} 億｜投信 ${ti.trustBillion} 億｜成交值 ${fmt(od.taiex?.turnoverBillion || 7313.93, 0)} 億</div>
+            </div>
+            <div class="box" data-tip-title="TSM ADR 折算與溢價率（採用 ${od.fxUsdTwd?.date || '12/22'} 匯率 ${fx}）" data-tip="1 股 ADR = 5 股台積電。昨收 $358.04 折算 NT$${fmt(adr.twdEquivalent)}（+${adr.premiumPct}%）；23:14 盤中跌至 $${adr.livePrice || adr.close}，溢價壓縮至 +${adr.livePremiumPct || adr.premiumPct}%。">
+              <div class="c-3" style="font-size:11.5px;">TSM ADR 折算與即時溢價（匯率 ${fx}）<span class="tip-icon">?</span></div>
+              <div class="mono ${adr.liveChgPct < 0 ? 'c-gold' : 'c-up'}" style="font-size:18px; font-weight:700; margin-top:2px;">+${adr.livePremiumPct ?? adr.premiumPct}%（折 NT$ ${fmt(adr.liveTwdEquivalent ?? adr.twdEquivalent)}）</div>
+              <div class="c-2" style="font-size:12px;">${liveAdrLine}</div>
+            </div>
+            <div class="box" data-tip-title="台積電單檔影響有多大？" data-tip="2330 佔加權權重達 44.01%，每漲跌 1 元約影響加權與台指期 7.93 點。">
+              <div class="c-3" style="font-size:11.5px;">2330 台積電點數貢獻 <span class="tip-icon">?</span></div>
+              <div class="mono c-down" style="font-size:18px; font-weight:700; margin-top:2px;">收 ${fmt(od.heavyweights['2330']?.close ?? 2145)} (${fmtS(od.heavyweights['2330']?.change ?? -50)}) ≈ -397 點</div>
+              <div class="c-2" style="font-size:12px;">權重 44.01%｜每 1 元 ≈ 7.93 點｜點擊下方可跳轉個股 K 線</div>
+            </div>
+          `);
+        }
+        if (Array.isArray(data.heavyweightsTable) && data.heavyweightsTable.length) {
+          HEAVYWEIGHTS = data.heavyweightsTable;
+        }
+        const stopInput = document.getElementById('f-stoppts');
+        if (stopInput && Number.isFinite(invDiff) && Math.abs(invDiff) >= 50) {
+          stopInput.value = String(Math.abs(invDiff));
+        }
+
+        // 11) Tab 5 Discipline Guardrails, Checklist & Audit Logs
+        if (data.targetDate) {
+          setTxt('disc-kicker', `TODAY'S RISK GUARDRAILS · ${data.targetDate.replace(/-/g, '/')}`);
+          const logDateEl = document.getElementById('log-date');
+          if (logDateEl) logDateEl.value = data.targetDate;
+          LS_CHK = `txa_v3_checks_${data.targetDate.replace(/-/g, '')}`;
+          try { checkedSet = new Set(JSON.parse(localStorage.getItem(LS_CHK) || '[]')); } catch (_) { checkedSet = new Set(); }
+        }
+        if (eng.positionCapPct) {
+          const capHigh = String(eng.positionCapPct).split('-').pop();
+          setTxt('disc-cap-val', `≤ ${capHigh}%`);
+          setTxt('disc-cap-sub', `${eng.riskLabel || '風控縮倉'}`);
+        }
+        setTxt('disc-inv-val', fmt(invPrice));
+
+        if (Array.isArray(data.checklist) && data.checklist.length) {
+          CHECKLIST_ITEMS = data.checklist;
+        }
+        if (Array.isArray(data.auditLogs) && data.auditLogs.length) {
+          const existingDates = new Set(auditLogs.map((l) => `${l.date}|${l.script}`));
+          const hasUserCustom = (() => { try { return Boolean(localStorage.getItem(LS_LOG)); } catch (_) { return false; } })();
+          if (!hasUserCustom) {
+            auditLogs = data.auditLogs.slice();
+          } else {
+            const toPrepend = data.auditLogs.filter((l) => !existingDates.has(`${l.date}|${l.script}`));
+            if (toPrepend.length) auditLogs = [...toPrepend, ...auditLogs];
+          }
+        }
+      }
+
+      // Async Boot: Fetch ./data/latest.json first, fallback gracefully to embedded defaults on file://
+      async function boot() {
+        try {
+          const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const latest = await res.json();
+            applyLatestData(latest);
+          }
+        } catch (_) {
+          // Offline / file:// fallback silently uses embedded defaults
+        }
+        renderKPIs();
+        updateOverviewChart();
+        renderVerticalStrikeChart();
+        updateSellerMath();
+        renderHeavyweights();
+        updateFuturesSizing();
+        renderWallStreet();
+        renderChecklist();
+        renderAuditLogs();
+        renderStockTab('2330');
+      }
+
+      boot();
     })();
   </script>
 </body>
