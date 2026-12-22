@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAtTaipei": "2026-12-22 15:18:00 UTC+8",
+  "marketDate": "2026-12-22",
+  "targetDate": "2026-12-23",
+  "officialData": {
+    "tx202701": { "close": 38952, "change": -940, "changePct": -2.36, "nightMorningClose": 39880, "settlement": 38926, "oi": 123728 },
+    "taiex": { "close": 38667.49, "change": -853.20, "changePct": -2.16 },
+    "basis": { "points": 284.51, "pct": 0.736, "annualized29dPct": 9.26, "arbitrageNote": "空期貨買現貨，收斂時壓抑期貨漲幅或補跌" },
+    "vix": { "value": 37.42, "implied1SigmaPts": 918, "lower1Sigma": 38034, "upper1Sigma": 39870 },
+    "foreign": { "spotBillion": -158.11, "txNetOI": -105166, "txDailyChange": 2322, "txOnlyMtxEquivalent": -420664 },
+    "trust": { "txNetOI": 100254, "note": "主為槓桿型 ETF（00631L）被動曝險，非替外資對鎖" },
+    "top10AllContracts": { "prev": 17139, "curr": 15033, "dailyChange": -2106 },
+    "options": {
+      "oiPcRatio": { "prev": 56.04, "curr": 61.35, "dailyChangePctPt": 5.31, "direction": "UP" },
+      "volPcRatio": { "prev": 90.04, "curr": 85.16, "dailyChangePctPt": -4.88, "direction": "DOWN" },
+      "atm10PctCallWall": { "strike": 40000, "oi": 5199 },
+      "atm10PctPutWall": { "strike": 38000, "oi": 2802 },
+      "allContractsFarCallOutlier": 42900
+    },
+    "fxUsdTwd": { "date": "2026-12-21", "rate": 33.032 },
+    "heavyweights": {
+      "2330": { "date": "2026-12-22", "close": 2145, "change": -50 },
+      "2454": { "date": "2026-12-22", "close": 3730 },
+      "2317": { "date": "2026-12-22", "close": 225.5 },
+      "2382": { "date": "2026-12-22", "close": 286.5 },
+      "TSM_ADR": { "date": "2026-12-21", "close": 358.04, "twdEquivalent": 2365.36, "premiumPct": 10.27 },
+      "NVDA": { "date": "2026-12-21", "close": 141.44 }
+    },
+    "keyEvents": [
+      { "time": "2026-12-23 13:00-13:30", "event": "台指週選擇權結算" },
+      { "time": "2026-12-23 21:30", "event": "美國核心 PCE（預期 0.2%、前值 0.3%）與美國 GDP 終值" },
+      { "time": "2026-12-25", "event": "台股與美股休市" }
+    ]
+  },
+  "engines": {
+    "directionScore": -32,
+    "riskRegime": "RED",
+    "positionCapPct": "30-40",
+    "convictionLevel": "L2",
+    "invalidationPrice": 39180
+  }
+}
