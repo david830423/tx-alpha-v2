@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TX-ALPHA v5｜台指期 MXF1! 戰情室 × 年度財經日曆 × 30日戰績覆盤</title>
+  <title>TX-ALPHA v6｜台指期 MXF1! 戰情室 × 前15大權值 × 逆勢黑馬 × 會員自選終端</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c182c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23f0b94b'%3ETX%CE%B1%3C/text%3E%3C/svg%3E" />
   <style>
     /* ==========================================================================
@@ -754,15 +754,31 @@
     .pf-news-card.bear { border-left-color: var(--down); }
     .pf-news-card.both { border-left-color: var(--gold); }
 
+    /* Tab 5: Counter-Trend Dark Horse Stocks (5 Industries x 5) */
+    .dh-leader-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .dh-leader-tile {
+      padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: border-color .15s, transform .15s;
+    }
+    .dh-leader-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .dh-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .dh-card {
+      padding: 15px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card);
+      border-top: 3px solid var(--up); display: flex; flex-direction: column; gap: 10px;
+    }
+    .dh-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .dh-metric-box { padding: 7px 9px; border-radius: 8px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .persistent-chat-wrap { margin-top: 22px; }
+
     .footer {
       border-top: 1px solid var(--border); padding: 20px 0 32px;
       font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
     @media (max-width: 1080px) {
-      .engine-grid, .gauge-row, .cal-summary-grid, .pf-diag-grid { grid-template-columns: 1fr; }
+      .engine-grid, .gauge-row, .cal-summary-grid, .pf-diag-grid, .dh-grid { grid-template-columns: 1fr; }
       .kpi-grid, .quote-strip, .sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stats-6-grid, .pf-kpi-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stats-6-grid, .pf-kpi-5, .dh-leader-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .pf-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cal-months-bar { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .fin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -773,8 +789,9 @@
       .container { padding: 0 14px; }
       .card { padding: 16px 14px; }
       .brand-sub { display: none; }
-      .events-row, .kpi-grid, .scenario-grid, .sr-strip, .quote-strip, .news-grid, .sector-grid, .fin-grid, .cal-summary-grid, .pf-diag-grid, .pf-form-grid { grid-template-columns: 1fr; }
-      .stats-6-grid, .pf-kpi-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .events-row, .kpi-grid, .scenario-grid, .sr-strip, .quote-strip, .news-grid, .sector-grid, .fin-grid, .cal-summary-grid, .pf-diag-grid, .pf-form-grid, .dh-grid { grid-template-columns: 1fr; }
+      .stats-6-grid, .pf-kpi-5, .dh-leader-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dh-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .cal-months-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .cal-grid { gap: 3px; }
       .cal-cell { min-height: 54px; padding: 4px; }
@@ -791,18 +808,22 @@
 <body>
   <div id="global-tooltip" class="global-tooltip" role="tooltip"></div>
 
-  <div id="app" class="app" data-theme="light" data-polarity="tw">
-    <!-- ==================== TOPBAR & 8-TAB NAV ==================== -->
+  <div id="app" class="app" data-theme="light" data-polarity="tw" data-lang="zh">
+    <!-- ==================== TOPBAR & 10-TAB LOGICAL NAV ==================== -->
     <header class="topbar">
       <div class="container">
         <div class="topbar-row">
           <div class="brand">
             <div class="brand-mark">TXα</div>
             <span class="brand-name">TX-ALPHA</span>
-            <span class="brand-sub">台指期 MXF1! 戰情室 × 年度日曆 × 30日覆盤 × 會員專屬持股終端 v5</span>
+            <span class="brand-sub">台指期 MXF1! 戰情室 × 前15大權值 × 逆勢黑馬 × 會員自選終端 v6</span>
           </div>
 
           <div class="topbar-controls">
+            <div class="seg" role="group" aria-label="語言切換">
+              <button id="btn-lang-zh" type="button" class="seg-btn active">繁中</button>
+              <button id="btn-lang-en" type="button" class="seg-btn">EN</button>
+            </div>
             <div class="seg" role="group" aria-label="盤前盤後切換">
               <button id="btn-pre" type="button" class="seg-btn active-gold">盤前 07:30</button>
               <button id="btn-post" type="button" class="seg-btn">盤後 15:15</button>
@@ -834,16 +855,17 @@
           </div>
         </div>
 
-        <nav class="nav-strip" role="tablist" aria-label="九大功能分頁">
+        <nav class="nav-strip" role="tablist" aria-label="十大功能分頁">
           <button class="nav-tab" role="tab" data-tab="live" aria-selected="true"><span class="nav-live-dot"></span>1. 即時盤中戰情室<span class="nav-new">LIVE</span></button>
-          <button class="nav-tab" role="tab" data-tab="overview" aria-selected="false">2. 決策總覽</button>
+          <button class="nav-tab" role="tab" data-tab="overview" aria-selected="false">2. 盤前決策總覽</button>
           <button class="nav-tab" role="tab" data-tab="micro" aria-selected="false">3. 期權與籌碼微結構</button>
-          <button class="nav-tab" role="tab" data-tab="weights" aria-selected="false">4. 權值貢獻 × 籌碼點數</button>
-          <button class="nav-tab" role="tab" data-tab="wallstreet" aria-selected="false">5. 大摩／小摩 × 川普雷達</button>
-          <button class="nav-tab" role="tab" data-tab="calendar" aria-selected="false">6. 年度財經會議行事曆<span class="nav-new">NEW</span></button>
-          <button class="nav-tab" role="tab" data-tab="discipline" aria-selected="false">7. 覆盤戰績與賺賠比</button>
-          <button class="nav-tab" role="tab" data-tab="stocks" aria-selected="false">8. 台美個股深度分析<span class="nav-new">TV級</span></button>
-          <button class="nav-tab" role="tab" data-tab="portfolio" aria-selected="false">9. 我的自選持股與分析<span class="nav-new">VIP</span></button>
+          <button class="nav-tab" role="tab" data-tab="weights" aria-selected="false">4. 前15大權值 × 點數</button>
+          <button class="nav-tab" role="tab" data-tab="darkhorse" aria-selected="false">5. 逆勢黑馬 × 產業挖掘<span class="nav-new">NEW</span></button>
+          <button class="nav-tab" role="tab" data-tab="stocks" aria-selected="false">6. 台美個股深度分析<span class="nav-new">TV級</span></button>
+          <button class="nav-tab" role="tab" data-tab="portfolio" aria-selected="false">7. 我的自選持股與分析<span class="nav-new">VIP</span></button>
+          <button class="nav-tab" role="tab" data-tab="wallstreet" aria-selected="false">8. 大摩／小摩 × 川普雷達</button>
+          <button class="nav-tab" role="tab" data-tab="calendar" aria-selected="false">9. 年度財經會議行事曆</button>
+          <button class="nav-tab" role="tab" data-tab="discipline" aria-selected="false">10. 覆盤戰績與賺賠比</button>
         </nav>
       </div>
     </header>
@@ -963,38 +985,6 @@
               >資金撤出 AI／PCB → 躲進記憶體與防禦股<span class="tip-icon">?</span></span>
             </div>
             <div id="live-sector-grid" class="sector-grid"></div>
-          </div>
-
-          <!-- Full Width: "Stock Master By Your Side" Interactive AI Chatbot -->
-          <div id="master-chat-card" class="card" style="border-color:var(--gold-border);">
-            <div class="card-hd">
-              <div>
-                <div class="kicker c-gold">AI MARKET MASTER COPILOT · LIVE DATA-GROUNDED Q&amp;A</div>
-                <h2>隨身股票大師 AI 對話室（直接發問盤勢原因、關卡、族群與個股）</h2>
-              </div>
-              <span class="badge badge-gold">已即時連動 MXF1! 37,616 ＋ 8 大板塊 ＋ 15 檔財報</span>
-            </div>
-
-            <div class="chip-row" id="chat-quick-prompts" style="margin-bottom:10px;">
-              <button type="button" class="chip" data-q="今天大跌超過 1,300 點的原因是什麼？">今天大跌原因是什麼？</button>
-              <button type="button" class="chip" data-q="小台指 MXF1! 現在 37,616 可以抄底嗎？支撐壓力在哪？">MXF1! 37,616 可以抄底嗎？</button>
-              <button type="button" class="chip" data-q="台積電跌到 2,075 還能抱嗎？財報跟 ADR 怎麼看？">台積電 2,075 怎麼看？</button>
-              <button type="button" class="chip" data-q="聯發科 3,570 跟台達電 1,015 怎麼評估？">聯發科／台達電怎麼看？</button>
-              <button type="button" class="chip" data-q="今天哪些族群上漲？哪些族群下跌？資金跑去哪？">哪些族群上漲／下跌？</button>
-              <button type="button" class="chip" data-q="外資、大單跟微台散戶現在在做什麼？">大單跟散戶現在在做什麼？</button>
-              <button type="button" class="chip" data-q="今晚 21:30 美國核心 PCE 要怎麼防範？">今晚核心 PCE 怎麼應對？</button>
-            </div>
-
-            <div class="chat-shell">
-              <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
-              <form id="chat-form" class="chat-input-bar">
-                <input id="chat-input" class="input" style="flex:1; min-width:220px;" type="text" placeholder="直接問股票大師：例如「今天為什麼大跌？」「2308 台達電跌破千元會怎樣？」「記憶體還能追嗎？」「大摩小摩最近買什麼？」" />
-                <button type="submit" class="btn btn-primary">送出提問</button>
-              </form>
-              <div class="c-3" style="font-size:11px;">
-                合規聲明：AI 股票大師僅根據全站即時公開行情、新聞、籌碼與財報結構提供客觀盤勢解析與風險控管框架，不構成個別有價證券買賣推介或獲利保證。
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1403,20 +1393,28 @@
              TAB 3: 權值貢獻 × 籌碼點數（全真實數據、零空白表 + 白話大小微台口數計算器）
              ================================================================ -->
         <section id="tab-weights" class="hidden stack">
-          <!-- Verified Heavyweight Point Contribution & Institutional Impact Table -->
+          <!-- Verified Top 15 Heavyweight Point Contribution & Institutional Impact Table -->
           <div class="card">
-            <div class="card-hd">
+            <div class="card-hd" style="margin-bottom:10px;">
               <div>
-                <div id="weights-kicker" class="kicker">VERIFIED HEAVYWEIGHT POINT IMPACT &amp; INSTITUTIONAL FLOWS (2026-12-22)</div>
-                <h2>台股核心權值股對台指期點數貢獻與多空影響</h2>
+                <div id="weights-kicker" class="kicker">TWSE TOP 15 HEAVYWEIGHTS · INDEX WEIGHT &amp; POINT IMPACT (2026/11/30–12/23)</div>
+                <h2>台股前 15 大核心權值股對台指期點數貢獻與多空影響（合計權重 66.24%）</h2>
               </div>
               <div style="width:300px; max-width:100%;">
-                <input id="weight-search" class="input" type="text" placeholder="搜尋權值股（如：2330、台積電adr、2454、鴻海）" />
+                <input id="weight-search" class="input" type="text" placeholder="搜尋前15大權值股（如：2330、台光電、奇鋐、富邦金）" />
               </div>
             </div>
 
+            <div class="chip-row" id="weight-filter-chips" style="margin-bottom:12px;">
+              <button type="button" class="chip active" data-wf="ALL">全部前 15 大權值 (66.24%)</button>
+              <button type="button" class="chip" data-wf="TECH">電子／AI 半導體權值 (10檔)</button>
+              <button type="button" class="chip" data-wf="FIN">金融／電信／傳產撐盤 (5檔)</button>
+              <button type="button" class="chip" data-wf="BULL">逆勢撐盤／偏多承接</button>
+              <button type="button" class="chip" data-wf="BEAR">短線下跌拖累</button>
+            </div>
+
             <!-- Real Market Breadth & TSM ADR Formula Strip -->
-            <div id="weights-strip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-bottom:14px;">
+            <div id="weights-strip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-bottom:14px;">
               <div class="box" data-tip-title="12/22 三大法人現貨實況" data-tip="資料來源：TWSE 證交所 2026/12/22 盤後統計。大盤總成交值 7,313.93 億元，三大法人終值合計賣超 178.59 億元，其中外資賣超 158.11 億元、投信 -20.60 億元。">
                 <div class="c-3" style="font-size:11.5px;">12/22 三大法人現貨合計 <span class="tip-icon">?</span></div>
                 <div class="mono c-down" style="font-size:18px; font-weight:700; margin-top:2px;">-178.59 億元</div>
@@ -1427,20 +1425,21 @@
                 <div class="mono c-up" style="font-size:18px; font-weight:700; margin-top:2px;">+10.57%（折 NT$ 2,372）</div>
                 <div class="c-2" style="font-size:12px;">TSM 358.04 × 匯率 33.120 ÷ 5 vs 2330 收盤 2,145</div>
               </div>
-              <div class="box" data-tip-title="台積電單檔影響有多大？" data-tip="2330 佔加權權重達 44.01%，每漲跌 1 元約影響加權與台指期 7.93 點。12/22 單日下跌 50 元，直接拖累大盤約 -397 點，佔當天總跌幅 -853 點的 46.5%！">
-                <div class="c-3" style="font-size:11.5px;">2330 台積電 12/22 點數貢獻 <span class="tip-icon">?</span></div>
-                <div class="mono c-down" style="font-size:18px; font-weight:700; margin-top:2px;">約 -397 點（佔大盤跌幅 46%）</div>
-                <div class="c-2" style="font-size:12px;">權重 44.01%｜每 1 元 ≈ 7.93 點｜點擊下方可跳轉個股 K 線</div>
+              <div class="box" data-tip-title="台積電單檔影響有多大？" data-tip="2330 佔加權權重達 44.02%，每漲跌 1 元約影響加權與台指期 7.93 點。前 15 大權值股合計佔加權指數高達 66.24%！">
+                <div class="c-3" style="font-size:11.5px;">前 15 大權值合計佔比 <span class="tip-icon">?</span></div>
+                <div class="mono c-gold" style="font-size:18px; font-weight:700; margin-top:2px;">66.24%（前5大 55.31%）</div>
+                <div class="c-2" style="font-size:12px;">2330 單檔 44.02%｜前 10 大 61.52%｜點擊個股可跳 K 線</div>
               </div>
             </div>
 
-            <!-- Desktop Verified Table (Zero Empty Columns!) -->
+            <!-- Desktop Verified Top 15 Table -->
             <div class="table-wrap desktop-only">
               <table class="qtable">
                 <thead>
                   <tr>
+                    <th style="width:52px;">排名</th>
                     <th>權值標的</th>
-                    <th>官方收盤價</th>
+                    <th>最新參考價</th>
                     <th>大盤權重</th>
                     <th>對台指期預估點數影響</th>
                     <th>最新公開法人籌碼實況</th>
@@ -1512,6 +1511,60 @@
               <div class="c-3" style="font-size:11.5px;">
                 註：本頁全部採用 TWSE／證交所公開收盤、權值比例與法人進出統計，不呈現無免費即時源之空白券商分點表格。
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: 逆勢黑馬 × 產業挖掘（五大核心產業 × 各 5 檔逆勢黑馬股 = 25 檔深度基本面拆解）
+             ================================================================ -->
+        <section id="tab-darkhorse" class="hidden stack">
+          <div class="card">
+            <div class="card-hd" style="margin-bottom:10px;">
+              <div>
+                <div class="kicker">COUNTER-TREND DARK HORSE RADAR · 5 INDUSTRIES × 5 EMERGING LEADERS (2026 Q3/Q4 VERIFIED)</div>
+                <h2>逆勢上漲新興黑馬股挖掘：五大產業 × 各 5 檔深度拆解（上漲原因／訂單／毛利利潤）</h2>
+                <div class="c-2" style="font-size:12.5px; margin-top:4px;">
+                  大盤急殺測試支撐時，真正有<strong>漲價權、長單能見度與高毛利爆發</strong>的黑馬股往往率先逆勢表態。本頁依 2026 Q3/Q4 公開財報與法說實績，於五大核心產業各精選 <strong>5 檔代表性逆勢黑馬（共 25 檔）</strong>，完整拆解上漲主因、在手訂單與毛利率／EPS 結構。
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <label class="c-2" style="font-size:12px;">排序依據：</label>
+                <select id="dh-sort" class="select" style="min-width:170px;">
+                  <option value="alpha">按逆勢超額強勢 (Alpha)</option>
+                  <option value="gm">按毛利率由高到低</option>
+                  <option value="order">按訂單能見度年份</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 5 Industries Top Leader Strip -->
+            <div style="font-size:12px; font-weight:700; margin-bottom:7px;" class="c-2">五大產業最強逆勢代表（點擊任一張卡片直接篩選該產業 5 檔黑馬）：</div>
+            <div id="dh-leader-grid" class="dh-leader-grid" style="margin-bottom:14px;"></div>
+
+            <!-- Industry Filter Chips -->
+            <div class="chip-row" id="dh-industry-chips">
+              <button type="button" class="chip active" data-dhi="ALL">全部 5 大產業（25 檔黑馬）</button>
+              <button type="button" class="chip" data-dhi="MEM">1. 記憶體漲價超級循環 (5)</button>
+              <button type="button" class="chip" data-dhi="CCL">2. 高階 CCL／PCB ＆ 被動漲價 (5)</button>
+              <button type="button" class="chip" data-dhi="CPO">3. CoWoS 設備／矽光子 CPO (5)</button>
+              <button type="button" class="chip" data-dhi="PWR">4. 重電能源／AI 液冷互連 (5)</button>
+              <button type="button" class="chip" data-dhi="DEF">5. 金融避風港／高息防禦 (5)</button>
+            </div>
+          </div>
+
+          <!-- Dark Horse Deep Analysis Cards Grid -->
+          <div class="card">
+            <div class="card-hd" style="margin-bottom:10px;">
+              <div>
+                <div class="kicker">ORDER BOOK · GROSS MARGIN · COUNTER-TREND CATALYST MATRIX</div>
+                <h3 id="dh-grid-title">全部五大產業逆勢黑馬清單（共 25 檔）</h3>
+              </div>
+              <span id="dh-count-badge" class="badge badge-gold mono">25 檔已查證</span>
+            </div>
+            <div id="dh-card-grid" class="dh-grid"></div>
+            <div class="c-3" style="font-size:11.5px; margin-top:12px; line-height:1.55;">
+              資料與合規說明：各檔財報毛利率、營益率與法說訂單能見度均彙整自 2026 Q3/Q4 公開資訊觀測站與法說會資料；逆勢強勢指標（Alpha）係相對加權大盤當日表現之客觀比較，僅供產業基本面研究參考，不構成個別股票買進推介。
             </div>
           </div>
         </section>
@@ -1991,7 +2044,7 @@
                 <div class="kicker">MEMBER PERSONAL PORTFOLIO · COST TRACKER · TAILORED NEWS &amp; AI DIAGNOSTICS</div>
                 <h2>我的自選持股庫 × 專屬相關新聞 × 成本位置 AI 深度健檢</h2>
                 <div class="c-2" style="font-size:12.5px; margin-top:4px;">
-                  輸入你的<strong>台股（張數／均價）或美股（股數／均價）</strong>，系統自動保存在本機瀏覽器，並在本頁<strong>即時過濾出「只與你手上股票相關的新聞」</strong>，結合你的<strong>持有成本 vs 支撐／壓力位</strong>產出專屬客觀風控分析。
+                  支援<strong>台股整張（張）</strong>、<strong>台股零股（股數，非整張）</strong>與<strong>美股（股）</strong>！輸入持有量與均價後自動保存本機，即時過濾只與你持股相關的新聞，並結合成本位置產出專屬 AI 健檢。
                 </div>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -2003,24 +2056,34 @@
             <!-- Add / Edit Holding Form -->
             <form id="pf-add-form" class="box" style="margin-bottom:14px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-                <strong id="pf-form-title" style="font-size:13px;">＋ 新增或更新我的持股（輸入同代碼將自動更新該檔張數與均價）</strong>
-                <span class="badge mono" style="font-size:11px;">美股自動以 USD/TWD 33.120 折合台幣彙整</span>
+                <strong id="pf-form-title" style="font-size:13px;">＋ 新增或更新我的持股（支援台股整張／台股零股／美股，輸入同代碼將自動更新）</strong>
+                <span class="badge mono" style="font-size:11px;">台股零股直接填股數｜美股自動以 33.120 折合台幣</span>
               </div>
               <div class="pf-form-grid">
                 <div>
                   <label class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">股票代碼或名稱（台／美股）</label>
-                  <input id="pf-symbol" list="pf-symbol-list" type="text" class="input mono" placeholder="例：2330、2317、NVDA、0050" required style="width:100%;" />
+                  <input id="pf-symbol" list="pf-symbol-list" type="text" class="input mono" placeholder="例：2330、0050、2383、NVDA" required style="width:100%;" />
                   <datalist id="pf-symbol-list">
                     <option value="2330">2330 台積電（台股）</option>
                     <option value="2454">2454 聯發科（台股）</option>
-                    <option value="2308">2308 台達電（台股）</option>
                     <option value="2317">2317 鴻海（台股）</option>
+                    <option value="2308">2308 台達電（台股）</option>
+                    <option value="3711">3711 日月光投控（台股）</option>
+                    <option value="2383">2383 台光電（台股）</option>
+                    <option value="3017">3017 奇鋐（台股）</option>
                     <option value="2382">2382 廣達（台股）</option>
                     <option value="2881">2881 富邦金（台股）</option>
+                    <option value="2882">2882 國泰金（台股）</option>
+                    <option value="2891">2891 中信金（台股）</option>
+                    <option value="2412">2412 中華電（台股）</option>
+                    <option value="2303">2303 聯電（台股）</option>
                     <option value="2408">2408 南亞科（台股）</option>
+                    <option value="2344">2344 華邦電（台股）</option>
+                    <option value="2327">2327 國巨（台股）</option>
+                    <option value="1519">1519 華城（台股）</option>
+                    <option value="4576">4576 大銀微系統（台股）</option>
                     <option value="2603">2603 長榮（台股）</option>
-                    <option value="3231">3231 緯創（台股）</option>
-                    <option value="0050">0050 元大台灣50（ETF）</option>
+                    <option value="0050">0050 元大台灣50（熱門零股ETF）</option>
                     <option value="00631L">00631L 元大台灣50正2（槓桿ETF）</option>
                     <option value="NVDA">NVDA 輝達（美股）</option>
                     <option value="TSM">TSM 台積電 ADR（美股）</option>
@@ -2034,14 +2097,15 @@
                   </datalist>
                 </div>
                 <div>
-                  <label class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">市場單位</label>
+                  <label class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">市場與單位</label>
                   <select id="pf-market" class="select" style="width:100%;">
-                    <option value="TW">台股（張＝1,000股）</option>
+                    <option value="TW">台股整張（張＝1,000股）</option>
+                    <option value="TW_ODD">台股零股（股數，非整張）</option>
                     <option value="US">美股（股 USD）</option>
                   </select>
                 </div>
                 <div>
-                  <label id="pf-qty-label" class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">持有張數（可填小數）</label>
+                  <label id="pf-qty-label" class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">持有張數（整張）</label>
                   <input id="pf-qty" type="number" step="0.001" min="0.001" class="input mono" placeholder="例：2" required style="width:100%;" />
                 </div>
                 <div>
@@ -2049,8 +2113,8 @@
                   <input id="pf-cost" type="number" step="0.01" min="0.01" class="input mono" placeholder="例：1980" required style="width:100%;" />
                 </div>
                 <div>
-                  <label class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">名稱／現價備註（內建自動帶入）</label>
-                  <input id="pf-note" type="text" class="input" placeholder="策略標籤，例：核心長抱／AI 波段" style="width:100%;" />
+                  <label class="c-2" style="font-size:11.5px; display:block; margin-bottom:4px;">策略備註（選填）</label>
+                  <input id="pf-note" type="text" class="input" placeholder="例：定期定額零股／AI 波段" style="width:100%;" />
                 </div>
                 <div>
                   <button type="submit" class="btn btn-primary" style="width:100%; white-space:nowrap;">＋ 加入／更新</button>
@@ -2168,17 +2232,54 @@
           </div>
         </section>
 
+        <!-- ==================== PERSISTENT AI STOCK MASTER (BOTTOM OF EVERY TAB) ==================== -->
+        <div class="persistent-chat-wrap">
+          <div id="master-chat-card" class="card" style="border-color:var(--gold-border);">
+            <div class="card-hd">
+              <div>
+                <div class="kicker c-gold">PERSISTENT AI MARKET MASTER COPILOT · ALWAYS AT THE BOTTOM OF EVERY TAB</div>
+                <h2>隨身股票大師 AI 對話室（常駐各分頁底部，原地直接提問不跳頁）</h2>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span id="chat-context-pill" class="badge">目前分頁：1. 即時盤中戰情室</span>
+                <span class="badge badge-gold">已連動 MXF1! ＋ 前15大權值 ＋ 25檔黑馬 ＋ 我的自選持股</span>
+              </div>
+            </div>
+
+            <div class="chip-row" id="chat-quick-prompts" style="margin-bottom:10px;">
+              <button type="button" class="chip" data-q="今天大跌超過 1,300 點的原因是什麼？">今天大跌原因是什麼？</button>
+              <button type="button" class="chip" data-q="小台指 MXF1! 現在 37,616 可以抄底嗎？支撐壓力在哪？">MXF1! 37,616 可以抄底嗎？</button>
+              <button type="button" class="chip" data-q="請幫我做我的持股全投組總健檢與集中度風險分析">健檢我的自選持股</button>
+              <button type="button" class="chip" data-q="今天逆勢上漲的五大產業黑馬股有哪些？毛利率與訂單最強是誰？">逆勢黑馬股有哪些？</button>
+              <button type="button" class="chip" data-q="台積電跌到 2,075 還能抱嗎？財報跟 ADR 怎麼看？">台積電 2,075 怎麼看？</button>
+              <button type="button" class="chip" data-q="今天哪些族群上漲？哪些族群下跌？資金跑去哪？">哪些族群上漲／下跌？</button>
+              <button type="button" class="chip" data-q="今晚 21:30 美國核心 PCE 要怎麼防範？">今晚核心 PCE 怎麼應對？</button>
+            </div>
+
+            <div class="chat-shell">
+              <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+              <form id="chat-form" class="chat-input-bar">
+                <input id="chat-input" class="input" style="flex:1; min-width:220px;" type="text" placeholder="在任何分頁都能直接問：例如「今天為什麼大跌？」「2408 南亞科毛利率為何這麼高？」「健檢我的持股」「1519 華城訂單看到哪一年？」" />
+                <button type="submit" class="btn btn-primary">送出提問</button>
+              </form>
+              <div class="c-3" style="font-size:11px;">
+                合規聲明：AI 股票大師僅根據全站即時公開行情、新聞、籌碼與財報結構提供客觀盤勢解析與風險控管框架，不構成個別有價證券買賣推介或獲利保證。
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </main>
 
-    <button id="btn-chat-fab" type="button" class="chat-fab" aria-label="開啟隨身股票大師對話">
+    <button id="btn-chat-fab" type="button" class="chat-fab" aria-label="捲動至本頁底部隨身股票大師">
       <span class="nav-live-dot" style="background:#f0b94b; box-shadow:0 0 0 3px rgba(240,185,75,0.28);"></span>
       問股票大師 AI
     </button>
 
     <footer class="container">
       <div class="footer">
-        <span class="mono">TX-ALPHA v5 · TAIFEX MXF1! LIVE DESK / ANNUAL MACRO CALENDAR / 30D AUDIT TERMINAL</span>
+        <span class="mono">TX-ALPHA v6 · TAIFEX MXF1! / TOP-15 WEIGHTS / 25 DARK HORSES / ODD-LOT PORTFOLIO / BILINGUAL EN·ZH</span>
         <span>本平台所有數據、技術儀表與 AI 對話僅供客觀量化研究與風險控管參考，不構成任何個別證券或期貨買賣推介。</span>
       </div>
     </footer>
@@ -2361,54 +2462,143 @@
         }
       ];
 
+      let weightFilterMode = 'ALL';
       let HEAVYWEIGHTS = [
         {
-          code: '2330', name: '台積電', aliases: ['2330', '台積電', 'tsmc'], mkt: 'TWSE',
-          price: 'NT$ 2,145', change: '-50 (-2.28%)', weight: '44.01%',
-          ptsImpact: '每 1 元 ≈ 7.93 點（12/22 拖累約 -397 點）',
-          flow: '12/21 外資曾買超；12/22 隨大盤賣壓收黑 -50 元',
+          rank: 1, group: 'TECH', dir: 'BEAR', code: '2330', name: '台積電', aliases: ['2330', '台積電', 'tsmc'], mkt: 'TWSE',
+          price: 'NT$ 2,075', change: '12/23 盤中 -70 (-3.26%)', weight: '44.02%',
+          ptsImpact: '每 1 元 ≈ 7.93 點（盤中拖累約 -555 點）',
+          flow: '12/22 外資現貨調節；2027/03/11 起季配息升至 9 元',
           verdict: '短線偏空拖累', vCls: 'badge-bear',
-          note: '單檔貢獻近半大盤跌幅，明日開盤能否站回 2,160 是台指止跌關鍵。'
+          note: '佔加權權重逾四成四，單檔決定大盤過半漲跌點數，關鍵支撐看 2,020–2,050。'
         },
         {
-          code: '2454', name: '聯發科', aliases: ['2454', '聯發科', 'mediatek'], mkt: 'TWSE',
-          price: 'NT$ 3,730', change: '12/22 官方收盤', weight: '4.74%',
-          ptsImpact: '每 1 元 ≈ 0.49 點（每 1% ≈ 18.3 點）',
-          flow: '12/21 外資買超核心權值；12/22 轉區間觀望',
-          verdict: '中性震盪', vCls: 'badge-gold',
-          note: '台灣第二大權值股，高價股震盪幅度大，牽動電子期與 IC 設計族群情緒。'
+          rank: 2, group: 'TECH', dir: 'BEAR', code: '2454', name: '聯發科', aliases: ['2454', '聯發科', 'mediatek'], mkt: 'TWSE',
+          price: 'NT$ 3,570', change: '12/23 盤中 -160 (-4.29%)', weight: '4.15%',
+          ptsImpact: '每 1 元 ≈ 0.43 點（每 1% ≈ 16.0 點）',
+          flow: '高價 IC 設計獲利了結，留意 3,480 月線法人承接',
+          verdict: '短線下跌拖累', vCls: 'badge-bear',
+          note: '台灣第二大權值股，牽動高價電子與 ASIC 族群情緒，中線看 2027 TPU/ASIC 放量。'
         },
         {
-          code: '2317', name: '鴻海', aliases: ['2317', '鴻海', 'foxconn'], mkt: 'TWSE',
-          price: 'NT$ 225.5', change: '12/22 官方收盤', weight: '~2.47%',
-          ptsImpact: '每 1 元 ≈ 4.24 點（每 1% ≈ 9.6 點）',
-          flow: '12/22 獲投信逆勢買超前十承接（老 AI 護盤）',
-          verdict: '偏多有撐', vCls: 'badge-bull',
-          note: '投信連日承接提供下檔支撐，與美股 NVDA、AAPL 走勢高度連動。'
+          rank: 3, group: 'TECH', dir: 'BULL', code: '2317', name: '鴻海', aliases: ['2317', '鴻海', 'foxconn'], mkt: 'TWSE',
+          price: 'NT$ 222.5', change: '12/23 盤中 -3.0 (-1.33%)', weight: '2.65%',
+          ptsImpact: '每 1 元 ≈ 4.55 點（每 1% ≈ 10.2 點）',
+          flow: '投信連日逆勢買超護盤（GB300 AI 機櫃受惠）',
+          verdict: '相對抗跌有撐', vCls: 'badge-bull',
+          note: '跌幅顯著小於大盤與台積電，215–218 具備投信買盤防守支撐。'
         },
         {
-          code: '2382', name: '廣達', aliases: ['2382', '廣達', 'quanta'], mkt: 'TWSE',
-          price: 'NT$ 286.5', change: '12/22 官方收盤', weight: '~0.88%',
-          ptsImpact: '每 1 元 ≈ 1.18 點（每 1% ≈ 3.4 點）',
-          flow: '12/21–12/22 連獲投信買超前十名加碼',
-          verdict: '偏多有撐', vCls: 'badge-bull',
-          note: 'AI 伺服器指標股，投信持續買進有助緩和電子股跌勢。'
+          rank: 4, group: 'TECH', dir: 'BEAR', code: '2308', name: '台達電', aliases: ['2308', '台達電', 'delta'], mkt: 'TWSE',
+          price: 'NT$ 1,015', change: '12/23 盤中 -30 (-2.87%)', weight: '2.45%',
+          ptsImpact: '每 1 元 ≈ 0.91 點（每 1% ≈ 9.5 點）',
+          flow: 'AI 液冷電源核心權值，今日回測 1,000 元整數保衛戰',
+          verdict: '測試千元支撐', vCls: 'badge-gold',
+          note: '晉升前四大權值股；800V 高瓦數 AI 電源與液冷長單明確，觀察千元關卡量縮承接。'
         },
         {
-          code: 'TSM', name: '台積電 ADR', aliases: ['台積電adr', '台積電 adr', 'tsm adr', 'tsm'], mkt: 'NYSE',
-          price: 'US$ 358.04', change: '溢價 +10.27% (12/21)', weight: '跨市錨點',
+          rank: 5, group: 'TECH', dir: 'BEAR', code: '3711', name: '日月光投控', aliases: ['3711', '日月光', 'ase'], mkt: 'TWSE',
+          price: 'NT$ 196.5', change: '12/23 盤中 -4.5 (-2.24%)', weight: '2.04%',
+          ptsImpact: '每 1 元 ≈ 3.96 點（每 1% ≈ 7.9 點）',
+          flow: 'CoWoS 先進封測外溢受惠股，隨半導體族群同步修正',
+          verdict: '隨費半整理', vCls: 'badge-bear',
+          note: '台股前五大權值（前5大合計 55.31%），先進封裝資本支出擴張支撐中線評價。'
+        },
+        {
+          rank: 6, group: 'FIN', dir: 'BULL', code: '1303', name: '南亞', aliases: ['1303', '南亞', 'nanya'], mkt: 'TWSE',
+          price: 'NT$ 62.4', change: '12/23 盤中 +0.9 (+1.46%)', weight: '1.38%',
+          ptsImpact: '每 1 元 ≈ 8.42 點（每 1% ≈ 5.3 點）',
+          flow: '電子重挫時低基期塑化＋電子材料（銅箔／玻纖）逆勢撐盤',
+          verdict: '逆勢撐盤偏多', vCls: 'badge-bull',
+          note: '兼具高階電子材料漲價與傳產防禦屬性，電子急跌時常扮演加權指數穩盤角色。'
+        },
+        {
+          rank: 7, group: 'FIN', dir: 'BULL', code: '2881', name: '富邦金', aliases: ['2881', '富邦金', 'fubon'], mkt: 'TWSE',
+          price: 'NT$ 92.8', change: '12/23 盤中 +0.6 (+0.65%)', weight: '1.32%',
+          ptsImpact: '每 1 元 ≈ 5.45 點（每 1% ≈ 5.1 點）',
+          flow: '金融權值龍頭！台幣貶至 33.120 提供壽險匯兌利益緩衝',
+          verdict: '金融避風港', vCls: 'badge-bull',
+          note: '大盤重挫千點之際逆勢收紅，為外資與官股最常用來對沖電子跌幅的穩盤工具。'
+        },
+        {
+          rank: 8, group: 'FIN', dir: 'BULL', code: '2882', name: '國泰金', aliases: ['2882', '國泰金', 'cathay'], mkt: 'TWSE',
+          price: 'NT$ 71.6', change: '12/23 盤中 +0.4 (+0.56%)', weight: '1.24%',
+          ptsImpact: '每 1 元 ≈ 6.64 點（每 1% ≈ 4.8 點）',
+          flow: '受惠美債殖利率高檔與壽險投資收益回溫，官股護盤重心',
+          verdict: '金融防禦撐盤', vCls: 'badge-bull',
+          note: '與富邦金合計佔大盤權重 2.56%，雙金翻紅能有效緩衝台指期下殺速度。'
+        },
+        {
+          rank: 9, group: 'TECH', dir: 'BULL', code: '2383', name: '台光電', aliases: ['2383', '台光電', 'emc'], mkt: 'TWSE',
+          price: 'NT$ 1,460', change: '12/23 盤中 +25 (+1.74%)', weight: '1.16%',
+          ptsImpact: '每 1 元 ≈ 0.30 點（每 1% ≈ 4.5 點）',
+          flow: '2026 Q3 單季 EPS 40.47 元創天量！AI 銅箔基板全球霸主',
+          verdict: '逆勢抗跌強權值', vCls: 'badge-bull',
+          note: '憑藉 2026 Q3 毛利年增 +203% 爆發力擠身台股前十大權值，急跌仍見法人低接。'
+        },
+        {
+          rank: 10, group: 'FIN', dir: 'BULL', code: '2891', name: '中信金', aliases: ['2891', '中信金', 'ctbc'], mkt: 'TWSE',
+          price: 'NT$ 41.2', change: '12/23 盤中 +0.35 (+0.86%)', weight: '1.11%',
+          ptsImpact: '每 1 元 ≈ 10.3 點（每 1% ≈ 4.3 點）',
+          flow: '銀行存放利差與財管手續費穩健成長，高息 ETF 買盤護體',
+          verdict: '防禦偏多有撐', vCls: 'badge-bull',
+          note: '前十大權值合計已達 61.52%；中信金低波動高息特性在 VIX 紅燈期極具避險價值。'
+        },
+        {
+          rank: 11, group: 'FIN', dir: 'BULL', code: '2412', name: '中華電', aliases: ['2412', '中華電', 'cht'], mkt: 'TWSE',
+          price: 'NT$ 126.5', change: '12/23 盤中 +0.5 (+0.40%)', weight: '1.02%',
+          ptsImpact: '每 1 元 ≈ 3.10 點（每 1% ≈ 3.9 點）',
+          flow: '電信防禦之王，結合 AI IDC 機房與低軌衛星題材',
+          verdict: '低波動避險首選', vCls: 'badge-bull',
+          note: '台股最具防禦力的非金融權值股，當日逆勢守紅，展現資金轉進防禦型資產訊號。'
+        },
+        {
+          rank: 12, group: 'TECH', dir: 'BULL', code: '3017', name: '奇鋐', aliases: ['3017', '奇鋐', 'avc'], mkt: 'TWSE',
+          price: 'NT$ 1,125', change: '12/23 盤中 +10 (+0.90%)', weight: '0.98%',
+          ptsImpact: '每 1 元 ≈ 0.33 點（每 1% ≈ 3.8 點）',
+          flow: '液冷散熱龍頭！2026 毛利率大增逾 8 個百分點、ASIC 雙面散熱受惠',
+          verdict: 'AI 散熱抗跌領袖', vCls: 'badge-bull',
+          note: '新晉台股前 12 大權值股，AI 伺服器液冷滲透率飆升使其在電子修正中展現韌性。'
+        },
+        {
+          rank: 13, group: 'TECH', dir: 'BEAR', code: '3037', name: '欣興', aliases: ['3037', '欣興', 'unimicron'], mkt: 'TWSE',
+          price: 'NT$ 218.0', change: '12/23 盤中 -5.5 (-2.46%)', weight: '0.94%',
+          ptsImpact: '每 1 元 ≈ 1.65 點（每 1% ≈ 3.6 點）',
+          flow: 'ABF 載板龍頭，受 AI 大尺寸晶片封裝帶動但短線隨大盤拉回',
+          verdict: '區間回測整理', vCls: 'badge-gold',
+          note: 'CoWoS 與 AI 載板需求長線向上，短線留意 210 元前低支撐是否量縮止穩。'
+        },
+        {
+          rank: 14, group: 'TECH', dir: 'BULL', code: '2303', name: '聯電', aliases: ['2303', '聯電', 'umc'], mkt: 'TWSE',
+          price: 'NT$ 52.6', change: '12/23 盤中 +0.8 (+1.54%)', weight: '0.90%',
+          ptsImpact: '每 1 元 ≈ 6.56 點（每 1% ≈ 3.5 點）',
+          flow: '2026 Q4 稼動率站上 91–93%、毛利率 34–36% 且釋出 2027 漲價訊號',
+          verdict: '漲價＋高息抗跌', vCls: 'badge-bull',
+          note: '成熟製程報價止跌回升＋高現金殖利率保護，成為半導體中少數逆勢翻紅權值股。'
+        },
+        {
+          rank: 15, group: 'TECH', dir: 'BEAR', code: '2382', name: '廣達', aliases: ['2382', '廣達', 'quanta'], mkt: 'TWSE',
+          price: 'NT$ 280.0', change: '12/23 盤中 -6.5 (-2.27%)', weight: '0.88%',
+          ptsImpact: '每 1 元 ≈ 1.21 點（每 1% ≈ 3.4 點）',
+          flow: '12/21–12/22 曾獲投信加碼；12/23 隨 NVDA 回檔測試 272 支撐',
+          verdict: '中性回測支撐', vCls: 'badge-gold',
+          note: '北美雲端 AI 伺服器出貨風向球，前 15 大權值合計佔加權指數高達 66.24%！'
+        },
+        {
+          rank: '跨市', group: 'TECH', dir: 'BULL', code: 'TSM', name: '台積電 ADR', aliases: ['台積電adr', '台積電 adr', 'tsm adr', 'tsm'], mkt: 'NYSE',
+          price: 'US$ 358.04', change: '溢價 +10.57% (12/22)', weight: '跨市錨點',
           ptsImpact: 'ADR 每變動 ±1% ≈ 影響台指 ±170 點',
-          flow: '折算台幣 2,365.36（匯率 33.032），高於台股 2,145',
+          flow: '折算台幣 2,372（匯率 33.120），高於台北現股提供溢價保護',
           verdict: '偏多溢價保護', vCls: 'badge-bull',
-          note: 'ADR 維持逾 10% 溢價對台積電有下檔支撐，但須防美股補跌收斂溢價。'
+          note: 'ADR 維持逾 10% 溢價對台積電有下檔緩衝，但須防美股補跌收斂溢價。'
         },
         {
-          code: 'NVDA', name: 'NVIDIA 輝達', aliases: ['nvda', 'nvidia', '輝達'], mkt: 'NASDAQ',
-          price: 'US$ 141.44', change: '12/21 美股收盤', weight: 'AI 領先指標',
-          ptsImpact: '間接牽動 2330 / 2317 / 2382 開盤跳空',
-          flow: '大摩（4.23%）與小摩（5.70%）Q3 13F 雙雙加碼為第一大重倉',
-          verdict: '中線偏多・短線高波動', vCls: 'badge-gold',
-          note: '華爾街核心重倉但近期波動劇烈，為台股 AI 權值股隔夜開盤風向球。'
+          rank: '跨市', group: 'TECH', dir: 'BEAR', code: 'NVDA', name: 'NVIDIA 輝達', aliases: ['nvda', 'nvidia', '輝達'], mkt: 'NASDAQ',
+          price: 'US$ 134.93', change: '12/22 收 -6.51 (-4.60%)', weight: 'AI 領先指標',
+          ptsImpact: '直接牽動 2330 / 2317 / 2382 / 3017 開盤跳空',
+          flow: '12/22 重挫 -4.60% 引發台股 AI 權值今日賣壓；Q3 13F 仍為大摩／小摩核心重倉',
+          verdict: '短線承壓・高波動', vCls: 'badge-bear',
+          note: '美股 AI 領袖回檔是今天台股科技權值殺盤主因，關注今晚 21:30 美國核心 PCE。'
         }
       ];
 
@@ -2767,11 +2957,17 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
 
       function renderHeavyweights() {
         const norm = (document.getElementById('weight-search').value || '').trim().toLowerCase().replace(/\s+/g, '');
-        let list = HEAVYWEIGHTS;
+        let list = HEAVYWEIGHTS.filter((item) => {
+          if (weightFilterMode === 'TECH') return item.group === 'TECH';
+          if (weightFilterMode === 'FIN') return item.group === 'FIN';
+          if (weightFilterMode === 'BULL') return item.dir === 'BULL';
+          if (weightFilterMode === 'BEAR') return item.dir === 'BEAR';
+          return true;
+        });
         if (norm) {
-          const scored = HEAVYWEIGHTS.map((item) => {
+          const scored = list.map((item) => {
             let best = 0;
-            for (const c of [item.code, item.name, ...item.aliases]) {
+            for (const c of [item.code, item.name, ...(item.aliases || [])]) {
               const cn = c.toLowerCase().replace(/\s+/g, '');
               if (cn === norm) best = Math.max(best, 1000 + cn.length);
               else if (cn.includes(norm) || norm.includes(cn)) best = Math.max(best, cn.length);
@@ -2789,13 +2985,14 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
 
         document.getElementById('weights-tbody').innerHTML = list.length ? list.map((w) => `
           <tr>
+            <td class="mono" style="font-weight:700; color:${typeof w.rank === 'number' && w.rank <= 5 ? 'var(--gold)' : 'var(--text-3)'};">${typeof w.rank === 'number' ? '#' + w.rank : (w.rank || '—')}</td>
             <td>
               <button type="button" class="btn btn-sm" style="padding:3px 8px;" data-jump-stock="${w.code}">
                 <strong class="mono">${w.code}</strong> ${w.name}
               </button>
             </td>
             <td class="mono"><strong>${w.price}</strong><div class="c-3" style="font-size:11.5px;">${w.change}</div></td>
-            <td class="mono">${w.weight}</td>
+            <td class="mono"><strong>${w.weight}</strong></td>
             <td class="mono" style="font-size:12px;">${w.ptsImpact}</td>
             <td class="c-2" style="font-size:12.5px;">${w.flow}</td>
             <td>
@@ -2803,15 +3000,15 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
               <div class="c-2" style="font-size:12px; margin-top:4px;">${w.note}</div>
             </td>
           </tr>
-        `).join('') : '<tr><td colspan="6" class="c-3">查無符合標的</td></tr>';
+        `).join('') : '<tr><td colspan="7" class="c-3">查無符合標的</td></tr>';
 
         document.getElementById('weights-mobile').innerHTML = list.length ? list.map((w) => `
           <div class="m-card">
             <div class="m-row">
-              <strong><span class="mono">${w.code}</span> ${w.name}</strong>
+              <strong><span class="mono c-gold">${typeof w.rank === 'number' ? '#' + w.rank : (w.rank || '')}</span> <span class="mono">${w.code}</span> ${w.name}</strong>
               <span class="badge ${w.vCls}">${w.verdict}</span>
             </div>
-            <div class="m-row"><span class="c-2">收盤價／權重</span><strong class="mono">${w.price}（${w.weight}）</strong></div>
+            <div class="m-row"><span class="c-2">參考價／權重</span><strong class="mono">${w.price}（${w.weight}）</strong></div>
             <div class="m-row"><span class="c-2">對台指影響</span><span class="mono" style="text-align:right;">${w.ptsImpact}</span></div>
             <div class="c-2" style="font-size:12px; margin-top:4px;">籌碼：${w.flow}｜${w.note}</div>
           </div>
@@ -3309,23 +3506,47 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       /* ========================================================================
          5. TAB NAVIGATION & INTERACTION WIRING
          ======================================================================== */
+      const TAB_LABEL_MAP = {
+        live: '1. 即時盤中戰情室',
+        overview: '2. 盤前決策總覽',
+        micro: '3. 期權與籌碼微結構',
+        weights: '4. 前15大權值 × 點數',
+        darkhorse: '5. 逆勢黑馬 × 產業挖掘',
+        stocks: '6. 台美個股深度分析',
+        portfolio: '7. 我的自選持股與分析',
+        wallstreet: '8. 大摩／小摩 × 川普雷達',
+        calendar: '9. 年度財經會議行事曆',
+        discipline: '10. 覆盤戰績與賺賠比'
+      };
       let activeTabId = 'live';
       function switchTab(id) {
         activeTabId = id;
         document.querySelectorAll('.nav-tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
-        ['live', 'overview', 'micro', 'weights', 'wallstreet', 'calendar', 'discipline', 'stocks', 'portfolio'].forEach((t) => {
+        ['live', 'overview', 'micro', 'weights', 'darkhorse', 'stocks', 'portfolio', 'wallstreet', 'calendar', 'discipline'].forEach((t) => {
           const el = document.getElementById(`tab-${t}`);
           if (el) el.classList.toggle('hidden', t !== id);
         });
+        const ctxPill = document.getElementById('chat-context-pill');
+        if (ctxPill) ctxPill.textContent = `目前分頁：${TAB_LABEL_MAP[id] || id}`;
         requestAnimationFrame(() => {
           if (typeof redrawVisibleCanvases === 'function') redrawVisibleCanvases();
           if (id === 'discipline') drawEquityCurve(getFilteredAuditLogs());
           if (id === 'portfolio' && typeof renderPortfolioTab === 'function') renderPortfolioTab();
+          if (id === 'darkhorse' && typeof renderDarkHorses === 'function') renderDarkHorses();
+          if (typeof applyI18n === 'function' && app.dataset.lang === 'en') applyI18n('en');
         });
       }
 
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('#weight-filter-chips .chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          weightFilterMode = btn.dataset.wf;
+          document.querySelectorAll('#weight-filter-chips .chip').forEach((c) => c.classList.toggle('active', c === btn));
+          renderHeavyweights();
+          if (typeof applyI18n === 'function' && app.dataset.lang === 'en') applyI18n('en');
+        });
       });
 
       let ACTIVE_META = {
@@ -3890,7 +4111,16 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           `);
         }
         if (Array.isArray(data.heavyweightsTable) && data.heavyweightsTable.length) {
-          HEAVYWEIGHTS = data.heavyweightsTable;
+          data.heavyweightsTable.forEach((inc) => {
+            const existing = HEAVYWEIGHTS.find((h) => h.code === inc.code);
+            if (existing) {
+              Object.assign(existing, {
+                price: inc.price || existing.price,
+                change: inc.change || existing.change,
+                flow: inc.flow || existing.flow
+              });
+            }
+          });
         }
         const stopInput = document.getElementById('f-stoppts');
         if (stopInput && Number.isFinite(invDiff) && Math.abs(invDiff) >= 50) {
@@ -4869,7 +5099,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         if ((low.includes('全投組') || low.includes('我的持股') || low.includes('我的庫存') || low.includes('持股健檢')) && typeof getPortfolioSummary === 'function') {
           const ps = getPortfolioSummary();
           if (!ps.items.length) {
-            return '<strong>【大師投組健檢】</strong>你目前在「9. 我的自選持股與分析」尚未加入任何持股，建議先輸入代碼、張數與平均成本，我就能幫你做即時風險與成本健檢！';
+            return '<strong>【大師投組健檢】</strong>你目前在「7. 我的自選持股與分析」尚未加入任何持股，建議先輸入代碼、整張／零股與平均成本，我就能幫你做即時風險與成本健檢！';
           }
           const top = ps.items.slice().sort((a, b) => b.valueTwd - a.valueTwd)[0];
           const worst = ps.items.slice().sort((a, b) => a.pnlPct - b.pnlPct)[0];
@@ -4878,7 +5108,26 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             `• <strong>總市值與帳面損益：</strong>折合台幣約 <strong>NT$ ${fmt(Math.round(ps.totalValueTwd))}</strong>（投入成本 NT$ ${fmt(Math.round(ps.totalCostTwd))}），未實現損益 <strong>${fmtS(Math.round(ps.totalPnlTwd))} 元（${fmtS(ps.totalPnlPct.toFixed(2))}%）</strong>；今日盤中預估影響約 <strong>${fmtS(Math.round(ps.todayDeltaTwd))} 元</strong>。<br/>` +
             `• <strong>集中度與波動警示：</strong>最大權重股為 <strong>${top.symbol} ${top.name}</strong>（佔比 <strong>${top.weightPct.toFixed(1)}%</strong>），AI／半導體曝險達 <strong>${ps.techPct.toFixed(1)}%</strong>。今日 VIX 37.42 亮紅燈，${ps.techPct >= 65 ? '建議留意科技股高度同向波動風險，反彈至壓力區可評估適度降檔或對沖' : '配置尚稱均衡，嚴守各檔支撐防守線即可'}。<br/>` +
             `• <strong>強弱焦點：</strong>帳面最強為 <strong>${best.symbol} ${best.name}</strong>（${fmtS(best.pnlPct.toFixed(2))}%）；最需留意成本防守為 <strong>${worst.symbol} ${worst.name}</strong>（${fmtS(worst.pnlPct.toFixed(2))}%，關鍵支撐 ${worst.support}）。<br/>` +
-            `• <strong>下一步操作：</strong>可直接至「9. 我的自選持股與分析」點選任一持股，我會依你的實際均價與張數給出逐檔操作劇本。`;
+            `• <strong>下一步操作：</strong>可直接至「7. 我的自選持股與分析」點選任一持股，我會依你的實際均價與整張／零股給出逐檔操作劇本。`;
+        }
+
+        // 0.5) Check if asking about Counter-Trend Dark Horses (general or specific stock)
+        if (typeof DARK_HORSES !== 'undefined') {
+          const hitDH = DARK_HORSES.find((d) => low.includes(d.code.toLowerCase()) || low.includes(d.name.toLowerCase()));
+          if (hitDH && (low.includes('黑馬') || low.includes('毛利') || low.includes('訂單') || low.includes('逆勢') || !STOCK_DB[hitDH.code])) {
+            return `<strong>【大師逆勢黑馬深評｜${hitDH.code} ${hitDH.name}（${hitDH.indLabel}）】</strong><br/>` +
+              `• <strong>逆勢強勢表現：</strong>今日 ${fmtS(hitDH.chgPct.toFixed(2))}%（相對加權大盤超額強勢 Alpha <strong>+${hitDH.alpha.toFixed(2)}%</strong>），參考價 ${hitDH.price}。<br/>` +
+              `• <strong>逆勢上漲核心原因：</strong>${hitDH.why}<br/>` +
+              `• <strong>在手訂單與能見度：</strong>${hitDH.orders}（能見度至 ${hitDH.orderYear} 年）。<br/>` +
+              `• <strong>利潤與獲利結構：</strong>毛利率 <strong>${hitDH.gm}</strong>｜營益率 <strong>${hitDH.opm}</strong>｜EPS 動能：<strong>${hitDH.eps}</strong>。<br/>` +
+              `• <strong>風險與支撐紀律：</strong>${hitDH.risk}`;
+          }
+          if (low.includes('黑馬') || (low.includes('逆勢') && (low.includes('哪') || low.includes('推薦') || low.includes('分析')))) {
+            const top5 = ['MEM', 'CCL', 'CPO', 'PWR', 'DEF'].map((k) => DARK_HORSES.filter((d) => d.ind === k).sort((a, b) => b.alpha - a.alpha)[0]).filter(Boolean);
+            return `<strong>【大師精選｜今日五大產業最強逆勢黑馬代表】</strong><br/>` +
+              top5.map((d) => `• <strong>${d.indLabel}｜${d.code} ${d.name}</strong>：今日 ${fmtS(d.chgPct.toFixed(2))}%（Alpha +${d.alpha.toFixed(1)}%），毛利率 <strong>${d.gm}</strong>｜${d.why}`).join('<br/>') +
+              `<br/>• <strong>檢視全部 25 檔：</strong>請切換至「5. 逆勢黑馬 × 產業挖掘」，各產業皆有 5 檔完整訂單、毛利與風險拆解！`;
+          }
         }
 
         // 1) Check if asking about a specific stock in STOCK_DB or member's custom portfolio
@@ -5113,28 +5362,30 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           btn.addEventListener('click', () => askStockMaster(btn.dataset.q));
         });
 
-        // Floating FAB -> Jump to Tab 1 Master Chat
+        // Helper: Scroll smoothly to persistent Master Chat at bottom of CURRENT tab (never switches tabs!)
+        window.__focusMasterChat = function (promptText) {
+          const card = document.getElementById('master-chat-card');
+          if (promptText) askStockMaster(promptText);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (chatInput) chatInput.focus({ preventScroll: true });
+        };
+
+        // Floating FAB -> Scroll smoothly to bottom of CURRENT tab (no tab jump!)
         const fab = document.getElementById('btn-chat-fab');
         if (fab && !fab.dataset.bound) {
           fab.dataset.bound = '1';
           fab.addEventListener('click', () => {
-            switchTab('live');
-            const card = document.getElementById('master-chat-card');
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            if (chatInput) chatInput.focus();
+            window.__focusMasterChat();
           });
         }
 
-        // Tab 7 "Ask Master about this stock" & Chart Mode Toggle
+        // Tab 6 "Ask Master about this stock" -> stays on Tab 6 & scrolls to bottom chat
         const askStockBtn = document.getElementById('btn-ask-master-stock');
         if (askStockBtn && !askStockBtn.dataset.bound) {
           askStockBtn.dataset.bound = '1';
           askStockBtn.addEventListener('click', () => {
             const st = resolveStock(currentStockKey);
-            switchTab('live');
-            askStockMaster(`請大師深度分析 ${st.code} ${st.name} 目前價位、財報估值、技術指標與支撐壓力`);
-            const card = document.getElementById('master-chat-card');
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            window.__focusMasterChat(`請大師深度分析 ${st.code} ${st.name} 目前價位、財報估值、技術指標與支撐壓力`);
           });
         }
         const stModeBtn = document.getElementById('btn-st-chart-mode');
@@ -5577,7 +5828,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
       /* ========================================================================
          9. MEMBER CUSTOM PORTFOLIO ENGINE (HOLDINGS, COST, LOTS, TAILORED NEWS & AI DIAGNOSTICS)
          ======================================================================== */
-      const LS_PORTFOLIO_V5 = 'txa_v5_portfolio';
+      const LS_PORTFOLIO_V6 = 'txa_v6_portfolio';
       const PF_FX_RATE = 33.120; // 2026/12/22 CBC official USD/TWD
       const PF_ALLOC_COLORS = ['#1d4ed8', '#0e9f6e', '#d97706', '#7c3aed', '#e02424', '#0891b2', '#db2777', '#4f46e5'];
 
@@ -5586,20 +5837,36 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         '2454': { name: '聯發科', market: 'TW', price: 3570, chgPct: -4.29, support: 3480, resist: 3820, sector: '半導體／AI', tv: 'TWSE:2454', macroLink: '受費半修正與 ASIC 獲利了結影響回測 3,570；中長線焦點在 2027 TPU/ASIC 放量與天璣旗艦出貨。' },
         '2308': { name: '台達電', market: 'TW', price: 1015, chgPct: -2.87, support: 1000, resist: 1085, sector: 'AI 伺服器／零組件', tv: 'TWSE:2308', macroLink: '今日測試千元整數關卡，AI 液冷散熱與 800V 機櫃電源長線趨勢明確，留意千元量縮承接。' },
         '2317': { name: '鴻海', market: 'TW', price: 222.5, chgPct: -1.33, support: 215, resist: 238, sector: 'AI 伺服器／零組件', tv: 'TWSE:2317', macroLink: '相對抗跌權值股；GB300 AI 伺服器機櫃放量與墨西哥產能調配為關稅敏感度核心觀察點。' },
+        '3711': { name: '日月光投控', market: 'TW', price: 196.5, chgPct: -2.24, support: 188, resist: 212, sector: '半導體／AI', tv: 'TWSE:3711', macroLink: '台股前五大權值，CoWoS 先進封測外溢訂單明確。' },
+        '1303': { name: '南亞', market: 'TW', price: 62.4, chgPct: +1.46, support: 59, resist: 66.5, sector: '航運／傳產', tv: 'TWSE:1303', macroLink: '電子材料（銅箔／玻纖）漲價＋傳產防禦雙題材，電子急殺時具撐盤效果。' },
+        '2383': { name: '台光電', market: 'TW', price: 1460, chgPct: +1.74, support: 1380, resist: 1560, sector: '半導體／AI', tv: 'TWSE:2383', macroLink: '2026 Q3 單季 EPS 40.47 元創高，全球 AI CCL 霸主逆勢抗跌。' },
+        '3017': { name: '奇鋐', market: 'TW', price: 1125, chgPct: +0.90, support: 1060, resist: 1210, sector: 'AI 伺服器／零組件', tv: 'TWSE:3017', macroLink: 'AI 液冷散熱龍頭，2026 毛利率大增逾 8 個百分點。' },
+        '3037': { name: '欣興', market: 'TW', price: 218.0, chgPct: -2.46, support: 210, resist: 236, sector: '半導體／AI', tv: 'TWSE:3037', macroLink: 'ABF 高階載板龍頭，觀察 210 元支撐承接力道。' },
+        '2303': { name: '聯電', market: 'TW', price: 52.6, chgPct: +1.54, support: 50.0, resist: 56.5, sector: '半導體／AI', tv: 'TWSE:2303', macroLink: '2026 Q4 稼動率 91–93%、毛利率 34–36% 且釋出 2027 漲價訊號。' },
         '2382': { name: '廣達', market: 'TW', price: 280.0, chgPct: -2.27, support: 272, resist: 302, sector: 'AI 伺服器／零組件', tv: 'TWSE:2382', macroLink: '北美雲端大廠（MSFT/META/GOOGL）資本支出風向指標，回測 272–275 區間留意法人接手力道。' },
         '2881': { name: '富邦金', market: 'TW', price: 92.8, chgPct: +0.65, support: 90.0, resist: 96.5, sector: '金融保險', tv: 'TWSE:2881', macroLink: '電子重挫時的資金避風港！今日逆勢小紅，受惠美債高殖利率與台幣偏弱（33.12）匯兌緩衝。' },
-        '2408': { name: '南亞科', market: 'TW', price: 44.2, chgPct: +2.15, support: 41.5, resist: 48.0, sector: '半導體／AI', tv: 'TWSE:2408', macroLink: '受惠 Micron 財報後 DDR5／HBM 循環落底題材，今日記憶體族群逆勢抗跌，留意量能延續性。' },
+        '2882': { name: '國泰金', market: 'TW', price: 71.6, chgPct: +0.56, support: 69.0, resist: 75.0, sector: '金融保險', tv: 'TWSE:2882', macroLink: '官股與外資防禦撐盤雙金之一，高殖利率與美債收益保護。' },
+        '2891': { name: '中信金', market: 'TW', price: 41.2, chgPct: +0.86, support: 39.5, resist: 43.5, sector: '金融保險', tv: 'TWSE:2891', macroLink: '銀行利差與財管手續費穩健成長，高息 ETF 買盤護體。' },
+        '2412': { name: '中華電', market: 'TW', price: 126.5, chgPct: +0.40, support: 123, resist: 131, sector: '航運／傳產', tv: 'TWSE:2412', macroLink: '低 Beta 電信防禦之王，兼具 AI IDC 機房與低軌衛星題材。' },
+        '2408': { name: '南亞科', market: 'TW', price: 144.2, chgPct: +3.85, support: 132, resist: 158, sector: '半導體／AI', tv: 'TWSE:2408', macroLink: '2026 Q3 毛利率飆至 85.7%、單季 EPS 25.40 元，DRAM 漲價超級循環領頭羊。' },
+        '2344': { name: '華邦電', market: 'TW', price: 68.5, chgPct: +3.42, support: 63.0, resist: 74.5, sector: '半導體／AI', tv: 'TWSE:2344', macroLink: '2026 Q3 毛利率 70.6%、EPS 7.58 元，NOR Flash 缺貨看至 2027。' },
+        '2337': { name: '旺宏', market: 'TW', price: 54.8, chgPct: +2.95, support: 50.5, resist: 60.0, sector: '半導體／AI', tv: 'TWSE:2337', macroLink: '2026 Q3 營收創歷史新高、毛利率 70.5%、EPS 5.52 元由虧轉盈。' },
+        '2327': { name: '國巨', market: 'TW', price: 782.0, chgPct: +2.48, support: 745, resist: 830, sector: 'AI 伺服器／零組件', tv: 'TWSE:2327', macroLink: '2026 Q3 毛利率 41.0%、稼動率 95%+，AI 被動元件佔比達 19.8%。' },
+        '1519': { name: '華城', market: 'TW', price: 892.0, chgPct: +2.65, support: 845, resist: 955, sector: '航運／傳產', tv: 'TWSE:1519', macroLink: '2026 Q3 毛利率 45.0%、營益率 30.01%，北美變壓器訂單看至 2030 年。' },
+        '1503': { name: '士電', market: 'TW', price: 248.5, chgPct: +2.10, support: 235, resist: 268, sector: '航運／傳產', tv: 'TWSE:1503', macroLink: '在手變壓器訂單突破 600 億，能見度直達 2029 年。' },
+        '4576': { name: '大銀微系統', market: 'TW', price: 186.5, chgPct: +4.18, support: 172, resist: 202, sector: '半導體／AI', tv: 'TWSE:4576', macroLink: '外資連買逆勢強勢股，打入 CoWoS 與矽光子精密定位設備供應鏈。' },
+        '3081': { name: '聯亞', market: 'TW', price: 428.0, chgPct: +3.15, support: 398, resist: 465, sector: '半導體／AI', tv: 'TPEX:3081', macroLink: '800G/1.6T 矽光子雷射磊晶片龍頭，2026 Q3 財報創高。' },
         '2603': { name: '長榮', market: 'TW', price: 218.5, chgPct: +1.16, support: 208, resist: 232, sector: '航運／傳產', tv: 'TWSE:2603', macroLink: '電子急殺下高殖利率航運股具防禦性，但須留意美國關稅政策與 2027 運價淡季波動。' },
         '3231': { name: '緯創', market: 'TW', price: 112.5, chgPct: -2.60, support: 108, resist: 122, sector: 'AI 伺服器／零組件', tv: 'TWSE:3231', macroLink: '高度連動 NVDA GPU 基板與 AI 伺服器出貨節奏，短線隨費半震盪回測季線支撐。' },
-        '0050': { name: '元大台灣50', market: 'TW', price: 268.4, chgPct: -2.95, support: 260, resist: 282, sector: '大盤／槓桿 ETF', tv: 'TWSE:0050', macroLink: '台積電權重逾 55%，今日同步隨加權與台積電回檔；分批佈局首重 VIX 降回 25 下方與外資現貨轉買。' },
+        '0050': { name: '元大台灣50', market: 'TW', price: 268.4, chgPct: -2.95, support: 260, resist: 282, sector: '大盤／槓桿 ETF', tv: 'TWSE:0050', macroLink: '台股最熱門零股存股 ETF（台積電權重逾 55%）；分批佈局首重 VIX 降回 25 下方與外資現貨轉買。' },
         '00631L': { name: '元大台灣50正2', market: 'TW', price: 342.0, chgPct: -6.10, support: 325, resist: 378, sector: '大盤／槓桿 ETF', tv: 'TWSE:00631L', macroLink: '2 倍台指期槓桿曝險！高 VIX（37.42）下波動耗損加劇，嚴格控管資金比重並避開正價差過大追高。' },
         'NVDA': { name: '輝達 NVIDIA', market: 'US', price: 134.93, chgPct: -4.60, support: 128, resist: 148, sector: '半導體／AI', tv: 'NASDAQ:NVDA', macroLink: '12/22 回檔 -4.60% 領跌費半，拖累今日台股 AI 供應鏈；聚焦今晚 21:30 美國核心 PCE 與 2027/03 GTC。' },
         'TSM': { name: '台積電 ADR', market: 'US', price: 358.04, chgPct: -2.15, support: 342, resist: 376, sector: '半導體／AI', tv: 'NYSE:TSM', macroLink: '相對台北現股仍維持約 +10% 溢價緩衝，若美盤能守穩 345 美元有助台積電現股 2,020–2,050 止穩。' },
         'ARM': { name: '安謀 ARM', market: 'US', price: 187.13, chgPct: -3.12, support: 175, resist: 205, sector: '半導體／AI', tv: 'NASDAQ:ARM', macroLink: '高估值矽智財龍頭，對美債 10 年期殖利率與 PCE 通膨數據高度敏感。' },
-        'GOOGL': { name: 'Alphabet (Google)', market: 'US', price: 286.02, chgPct: +0.05, support: 274, resist: 298, sector: '半導體／AI', tv: 'NASDAQ:GOOGL', macroLink: '雲端 AI 與 TPU 自研晶片動能強勁，屬美股大型科技中最抗跌標的之一（參考第 5 分頁小摩 13F 追蹤）。' },
+        'GOOGL': { name: 'Alphabet (Google)', market: 'US', price: 286.02, chgPct: +0.05, support: 274, resist: 298, sector: '半導體／AI', tv: 'NASDAQ:GOOGL', macroLink: '雲端 AI 與 TPU 自研晶片動能強勁，屬美股大型科技中最抗跌標的之一（參考第 8 分頁小摩 13F 追蹤）。' },
         'META': { name: 'Meta Platforms', market: 'US', price: 732.04, chgPct: -0.92, support: 705, resist: 765, sector: '半導體／AI', tv: 'NASDAQ:META', macroLink: '2027 AI 伺服器資本支出大客戶，對台灣廣達／緯創／台達電具直接拉貨風向指標意義。' },
         'AAPL': { name: '蘋果 Apple', market: 'US', price: 341.54, chgPct: -0.14, support: 332, resist: 356, sector: 'AI 伺服器／零組件', tv: 'NASDAQ:AAPL', macroLink: '相對抗跌現金牛；關稅豁免與台積電 2nm 首發大客戶地位為關鍵護城河。' },
-        'TSLA': { name: '特斯拉 Tesla', market: 'US', price: 392.16, chgPct: -2.85, support: 372, resist: 425, sector: '其他個股', tv: 'NASDAQ:TSLA', macroLink: '高波動事件股，受川普政策、FSD 自駕與馬斯克動態驅動（連動第 5 分頁政策雷達）。' },
+        'TSLA': { name: '特斯拉 Tesla', market: 'US', price: 392.16, chgPct: -2.85, support: 372, resist: 425, sector: '其他個股', tv: 'NASDAQ:TSLA', macroLink: '高波動事件股，受川普政策、FSD 自駕與馬斯克動態驅動（連動第 8 分頁政策雷達）。' },
         'MSFT': { name: '微軟 Microsoft', market: 'US', price: 442.80, chgPct: -0.68, support: 430, resist: 465, sector: '半導體／AI', tv: 'NASDAQ:MSFT', macroLink: 'Azure AI 資本支出主引擎，防禦力高於純晶片股。' },
         'AMD': { name: '超微 AMD', market: 'US', price: 124.60, chgPct: -3.45, support: 118, resist: 138, sector: '半導體／AI', tv: 'NASDAQ:AMD', macroLink: 'MI350／MI400 資料中心市佔爭奪期，短線弱勢整理需留意 118 美元前低防守。' }
       };
@@ -5609,12 +5876,12 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         { time: '12/23 09:45', symbols: ['2330', 'TSM'], sectors: ['半導體／AI'], impact: 'bull', title: '台積電 2nm 良率超預期，且 2027/03/11 季配息正式調升至 9.0 元', summary: '基本面與現金殖利率雙重支撐仍在！12/10 已完成 7 元除息並將於 2027/01/07 發放，2027 Q1 起季配息再升至 9 元，急跌時長線價值買盤支撐力強。', source: '台積電公開資訊觀測站' },
         { time: '12/23 10:35', symbols: ['2454', 'ARM'], sectors: ['半導體／AI'], impact: 'bear', title: '聯發科盤中重挫 -4.29% 測 3,570 元，高價 IC 設計獲利了結賣壓湧現', summary: '隨美股費半與 ARM 同步拉回，外資短線減碼高估值 IC 設計股。觀察 3,480 元月線關鍵支撐是否出現量縮下影線。', source: 'TWSE 盤中資金監控' },
         { time: '12/23 08:30', symbols: ['2454', 'GOOGL'], sectors: ['半導體／AI'], impact: 'bull', title: '雲端大廠自研 AI ASIC 需求持續上修，聯發科 2027 營運成長引擎不變', summary: 'Alphabet TPU 與北美 CSP 客製化晶片訂單能見度延伸至 2027 下半年，短線修正屬估值消化而非基本面反轉。', source: '外資半導體研究彙整' },
-        { time: '12/23 11:05', symbols: ['2308', '2317', '2382', '3231'], sectors: ['AI 伺服器／零組件'], impact: 'bear', title: '台達電回測 1,000 元整數保衛戰，AI 伺服器族群受 NVDA 回檔拖累', summary: 'NVDA 昨夜 -4.60% 引發台廠 AI 伺服器供應鏈同步降溫，但鴻海（-1.33%）跌幅明顯小於大盤，呈現組裝權值相對抗跌格局。', source: 'TWSE 盤中類股追蹤' },
-        { time: '12/23 07:50', symbols: ['2317', '2308', '2382', 'NVDA'], sectors: ['AI 伺服器／零組件', '半導體／AI'], impact: 'bull', title: 'GB300 液冷機櫃 2027 Q1 放量出貨，鴻海、台達電、廣達營收能見度高', summary: 'AI 資料中心高瓦數機櫃單價大幅提升，台達電液冷電源與鴻海整機櫃市佔率優勢明確，拉回測試支撐區反而是檢視基本面承接的良機。', source: '供應鏈法說與法人追蹤' },
+        { time: '12/23 11:05', symbols: ['2308', '2317', '2382', '3231', '3017'], sectors: ['AI 伺服器／零組件'], impact: 'bear', title: '台達電回測 1,000 元整數保衛戰，AI 伺服器族群受 NVDA 回檔拖累', summary: 'NVDA 昨夜 -4.60% 引發台廠 AI 伺服器供應鏈同步降溫，但鴻海（-1.33%）與奇鋐（+0.90%）明顯抗跌，呈現高階液冷與組裝權值韌性。', source: 'TWSE 盤中類股追蹤' },
+        { time: '12/23 07:50', symbols: ['2317', '2308', '2382', '3017', '2383', 'NVDA'], sectors: ['AI 伺服器／零組件', '半導體／AI'], impact: 'bull', title: 'GB300 液冷機櫃 2027 Q1 放量出貨，台光電 Q3 EPS 40.47 元領軍高階材料', summary: 'AI 資料中心高瓦數機櫃單價大幅提升，台光電 CCL、奇鋐液冷與台達電電源市佔率優勢明確，拉回測試支撐區反而是檢視基本面承接的良機。', source: '供應鏈法說與法人追蹤' },
         { time: '12/23 06:15', symbols: ['NVDA', 'AMD', 'TSM', '2330', '2317', '2382', '3231'], sectors: ['半導體／AI', 'AI 伺服器／零組件'], impact: 'bear', title: '美股 NVDA 收跌 -4.60% 至 134.93 美元，今晚 21:30 美國核心 PCE 成關鍵變盤點', summary: 'Fed 12/09 鷹派縮減 2027 降息路徑後，市場對今晚 21:30 美國 11 月核心 PCE（預期 0.2%）高度戒備。若數據高於預期，科技股仍有二次測底風險。', source: '美股盤後／BEA 財經日曆' },
-        { time: '12/23 10:50', symbols: ['2881', '2603'], sectors: ['金融保險', '航運／傳產'], impact: 'bull', title: '電子重挫逾千點之際，富邦金（+0.65%）與長榮（+1.16%）逆勢翻紅成避風港', summary: '資金由高 Beta 半導體撤出轉往高息金融與傳產龍頭停泊；台幣貶至 33.120 亦對壽險金控海外資產提供正向匯兌評價緩衝。', source: 'TWSE 盤中資金輪動' },
-        { time: '12/23 10:15', symbols: ['2408'], sectors: ['半導體／AI'], impact: 'bull', title: '記憶體族群逆勢抗跌，南亞科勁揚 +2.15% 成為盤面少數亮點', summary: '受惠 Micron 財報驗證 HBM 與高階 DDR5 供需改善，資金短線轉進低基期記憶體族群避險，留意 48 元前壓獲利了結賣壓。', source: 'TWSE 盤中焦點股' },
-        { time: '12/23 09:20', symbols: ['00631L', '0050'], sectors: ['大盤／槓桿 ETF'], impact: 'bear', title: 'TAIFEX VIX 飆升至 37.42 亮紅燈，槓桿 ETF（00631L）單日波動放大逾 6%', summary: '高波動環境下槓桿型 ETF 每日再平衡損耗加劇，且昨日正價差高達 +284.51 點今日快速收斂，持有槓桿 ETF 須嚴守倉位上限與風控紀律。', source: 'TAIFEX／TX-ALPHA 風控引擎' },
+        { time: '12/23 10:50', symbols: ['2881', '2882', '2891', '2603', '2412'], sectors: ['金融保險', '航運／傳產'], impact: 'bull', title: '電子重挫逾千點之際，富邦金、中信金、長榮與中華電逆勢翻紅成避風港', summary: '資金由高 Beta 半導體撤出轉往高息金融與傳產龍頭停泊；台幣貶至 33.120 亦對壽險金控海外資產提供正向匯兌評價緩衝。', source: 'TWSE 盤中資金輪動' },
+        { time: '12/23 10:15', symbols: ['2408', '2344', '2337', '2327', '1519', '1503', '4576'], sectors: ['半導體／AI', '航運／傳產'], impact: 'bull', title: '漲價＋長單黑馬逆勢抗跌：南亞科毛利率 85.7%、華城北美訂單看至 2030', summary: '具備實質漲價權與長約保護的記憶體（南亞科／華邦電／旺宏）、被動元件（國巨）、重電（華城／士電）與 CoWoS 設備（大銀微）逆勢走強。', source: 'TWSE 盤中焦點股' },
+        { time: '12/23 09:20', symbols: ['00631L', '0050'], sectors: ['大盤／槓桿 ETF'], impact: 'bear', title: 'TAIFEX VIX 飆升至 37.42 亮紅燈，槓桿 ETF（00631L）波動放大逾 6%，0050 零股低接量增', summary: '高波動環境下槓桿型 ETF 每日再平衡損耗加劇；反觀原型 0050 盤中零股成交量明顯放大，分批紀律承接優於單筆重押。', source: 'TAIFEX／TX-ALPHA 風控引擎' },
         { time: '12/22 22:30', symbols: ['GOOGL', 'META', 'MSFT', 'AAPL'], sectors: ['半導體／AI', 'AI 伺服器／零組件'], impact: 'bull', title: '美股大型雲端巨頭抗跌表現優於晶片股，GOOGL 與 AAPL 幾近收平', summary: '在費半大跌之際，軟體與雲端現金流龍頭（GOOGL +0.05%、AAPL -0.14%）展現強大防禦力，亦印證小摩 13F 持續重倉配置大型科技核心的邏輯。', source: '美股收盤／SEC 13F 追蹤' },
         { time: '12/22 23:10', symbols: ['TSLA'], sectors: ['其他個股'], impact: 'both', title: 'Tesla 回檔 -2.85% 至 392.16 美元，關注川普政策與 2027 Q1 交付數據', summary: '高波動事件驅動標的，372 美元為前波多空關鍵分水嶺，建議避開重大總經數據前過度槓桿操作。', source: '美股市場快訊' },
         { time: '12/23 07:30', symbols: ['ALL_MACRO'], sectors: ['ALL'], impact: 'both', title: '【大盤聯動必看】今晚 21:30 美國核心 PCE ＆ 12/25 聖誕休市前外資控倉降風險', summary: '外資昨日現貨賣超 -158.11 億且期貨淨空 -105,166 口，加上週五台美股聖誕休市，短線市場流動性下降容易放大震幅，所有持股均宜以既定支撐線紀律應對。', source: 'TX-ALPHA 每日總經雷達' }
@@ -5625,6 +5892,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         { symbol: '2454', market: 'TW', name: '聯發科', qty: 1, cost: 3650, price: 3570, chgPct: -4.29, support: 3480, resist: 3820, sector: '半導體／AI', note: 'AI ASIC 波段' },
         { symbol: '2317', market: 'TW', name: '鴻海', qty: 5, cost: 215, price: 222.5, chgPct: -1.33, support: 215, resist: 238, sector: 'AI 伺服器／零組件', note: 'GB300 機櫃受惠' },
         { symbol: '2308', market: 'TW', name: '台達電', qty: 1, cost: 960, price: 1015, chgPct: -2.87, support: 1000, resist: 1085, sector: 'AI 伺服器／零組件', note: 'AI 液冷電源核心' },
+        { symbol: '0050', market: 'TW_ODD', name: '元大台灣50', qty: 350, cost: 256.0, price: 268.4, chgPct: -2.95, support: 260, resist: 282, sector: '大盤／槓桿 ETF', note: '定期定額台股零股存股' },
         { symbol: 'NVDA', market: 'US', name: '輝達 NVIDIA', qty: 30, cost: 128.5, price: 134.93, chgPct: -4.60, support: 128, resist: 148, sector: '半導體／AI', note: '美股 AI 算力核心' }
       ];
 
@@ -5633,7 +5901,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
 
       function loadPortfolio() {
         try {
-          const raw = localStorage.getItem(LS_PORTFOLIO_V5);
+          const raw = localStorage.getItem(LS_PORTFOLIO_V6);
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed)) return parsed;
@@ -5642,7 +5910,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         return DEFAULT_PORTFOLIO.map((x) => ({ ...x }));
       }
       function savePortfolio(list) {
-        try { localStorage.setItem(LS_PORTFOLIO_V5, JSON.stringify(list)); } catch (_) {}
+        try { localStorage.setItem(LS_PORTFOLIO_V6, JSON.stringify(list)); } catch (_) {}
       }
 
       function enrichHolding(h) {
@@ -5659,7 +5927,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         const sector = h.sector || (cat ? cat.sector : '其他個股');
         const macroLink = (cat && cat.macroLink) || `此自訂持股歸類於「${sector}」，建議同步對照第 1 分頁即時板塊輪動與今晚 21:30 美國核心 PCE 波動風險。`;
 
-        const shares = market === 'TW' ? qty * 1000 : qty;
+        const shares = market === 'TW' ? qty * 1000 : qty; // TW_ODD and US both store exact share counts!
         const fx = market === 'US' ? PF_FX_RATE : 1;
         const valueOrig = shares * price;
         const costOrig = shares * cost;
@@ -5670,6 +5938,11 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         const pnlTwd = pnlOrig * fx;
         const prevPrice = price / (1 + chgPct / 100);
         const todayDeltaTwd = (price - prevPrice) * shares * fx;
+
+        const marketBadge = market === 'TW_ODD' ? '台股零股' : (market === 'TW' ? '台股整張' : '美股');
+        const qtyLabel = market === 'TW'
+          ? `${qty} 張（${fmt(Math.round(shares))} 股）`
+          : (market === 'TW_ODD' ? `${fmt(Math.round(qty))} 股（零股 ${(qty / 1000).toFixed(3)} 張）` : `${qty} 股（美股）`);
 
         // Objective Cost-vs-Structure Status Engine (Compliant Research Language)
         let statusLabel = '';
@@ -5699,10 +5972,11 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         return {
           symbol: sym,
           market,
+          marketBadge,
           name,
           qty,
           shares,
-          qtyLabel: market === 'TW' ? `${qty} 張（${fmt(Math.round(shares))} 股）` : `${qty} 股（美股）`,
+          qtyLabel,
           cost,
           price,
           costDisplay: market === 'US' ? `US$ ${cost.toFixed(2)}` : `NT$ ${fmt(cost)}`,
@@ -5760,7 +6034,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
 
         const ps = getPortfolioSummary();
         const items = ps.items;
-        document.getElementById('pf-count-badge').textContent = `共 ${items.length} 檔持股（已保存於本機）`;
+        document.getElementById('pf-count-badge').textContent = `共 ${items.length} 檔持股（含整張／零股／美股）`;
 
         // 1) 5 KPI Cards
         const pnlCls = ps.totalPnlTwd >= 0 ? 'c-up' : 'c-down';
@@ -5770,12 +6044,12 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           : (ps.techPct >= 55 ? { label: '中高科技曝險', cls: 'c-gold', tip: '科技權值為主軸，適合搭配大盤支撐線或金融／現金部位做波動平衡。' } : { label: '結構相對均衡', cls: 'c-up', tip: '跨產業分散度良好，單一族群衝擊可控。' });
 
         kpiEl.innerHTML = `
-          <div class="stat-tile" data-tip="將你所有台股（張數×1,000×現價）與美股（股數×現價×匯率33.12）合併折算的總市值。">
+          <div class="stat-tile" data-tip="將你所有台股整張（張×1,000）、台股零股（股數）與美股（股×匯率33.12）合併折算的總市值。">
             <span class="c-2" style="font-size:11.5px;">總持股市值（TWD）<span class="tip-q">?</span></span>
             <strong class="mono" style="font-size:20px;">NT$ ${fmt(Math.round(ps.totalValueTwd))}</strong>
-            <span class="c-3" style="font-size:11px;">含台美股合計（匯率 33.12）</span>
+            <span class="c-3" style="font-size:11px;">整張＋零股＋美股合計</span>
           </div>
-          <div class="stat-tile" data-tip="依你輸入的各檔持有張數／股數與平均成本換算的總投入本金。">
+          <div class="stat-tile" data-tip="依你輸入的各檔整張／零股股數與平均成本換算的總投入本金。">
             <span class="c-2" style="font-size:11.5px;">總投入成本<span class="tip-q">?</span></span>
             <strong class="mono" style="font-size:20px;">NT$ ${fmt(Math.round(ps.totalCostTwd))}</strong>
             <span class="c-3" style="font-size:11px;">${items.length} 檔自選庫存</span>
@@ -5802,7 +6076,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           allocStrip.innerHTML = '';
           allocLegend.innerHTML = '';
           document.getElementById('pf-sector-summary').textContent = '尚無持股';
-          tbody.innerHTML = '<tr><td colspan="9" class="c-3" style="text-align:center; padding:22px;">你目前尚未加入任何持股，請在上方表單輸入股票代碼、持有張數與均價（或點擊「重設示範組合」）。</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="9" class="c-3" style="text-align:center; padding:22px;">你目前尚未加入任何持股，請在上方表單輸入股票代碼、整張／零股與均價（或點擊「重設示範組合」）。</td></tr>';
           mobEl.innerHTML = '<div class="box c-3" style="text-align:center;">尚無持股，請先在上方新增股票。</div>';
           newsSymEl.innerHTML = '';
           newsListEl.innerHTML = '<div class="box c-3">加入你的持股後，這裡將自動篩選只與你持股相關的最新新聞。</div>';
@@ -5822,10 +6096,11 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         tbody.innerHTML = sorted.map((it) => {
           const pc = it.pnlTwd >= 0 ? 'c-up' : 'c-down';
           const dc = it.chgPct >= 0 ? 'c-up' : 'c-down';
+          const oddStyle = it.market === 'TW_ODD' ? 'border-color:var(--gold-border); color:var(--gold);' : '';
           return `
             <tr>
               <td>
-                <div style="font-weight:700;"><span class="mono">${it.symbol}</span> ${it.name} <span class="badge" style="font-size:10px; margin-left:4px;">${it.market === 'TW' ? '台股' : '美股'}</span></div>
+                <div style="font-weight:700;"><span class="mono">${it.symbol}</span> ${it.name} <span class="badge" style="font-size:10px; margin-left:4px; ${oddStyle}">${it.marketBadge}</span></div>
                 <div class="c-3" style="font-size:11px;">${it.sector} · ${it.note}</div>
               </td>
               <td class="num mono">${it.qtyLabel}</td>
@@ -5849,10 +6124,11 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         mobEl.innerHTML = sorted.map((it) => {
           const pc = it.pnlTwd >= 0 ? 'c-up' : 'c-down';
           const dc = it.chgPct >= 0 ? 'c-up' : 'c-down';
+          const oddStyle = it.market === 'TW_ODD' ? 'border-color:var(--gold-border); color:var(--gold);' : '';
           return `
             <div class="mob-card">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-                <div><strong class="mono">${it.symbol}</strong> <strong>${it.name}</strong> <span class="badge" style="font-size:10px;">${it.market === 'TW' ? '台股' : '美股'}</span></div>
+                <div><strong class="mono">${it.symbol}</strong> <strong>${it.name}</strong> <span class="badge" style="font-size:10px; ${oddStyle}">${it.marketBadge}</span></div>
                 <span class="badge ${it.statusCls}">${it.statusLabel}</span>
               </div>
               <div class="mob-row"><span class="c-2">持有量 / 均價</span><span class="mono">${it.qtyLabel} · ${it.costDisplay}</span></div>
@@ -5860,7 +6136,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
               <div class="mob-row"><span class="c-2">總市值 / 權重</span><span class="mono">NT$ ${fmt(Math.round(it.valueTwd))} (${it.weightPct.toFixed(1)}%)</span></div>
               <div class="mob-row"><span class="c-2">未實現損益</span><span class="mono ${pc}" style="font-weight:700;">${fmtS(Math.round(it.pnlTwd))} 元 (${fmtS(it.pnlPct.toFixed(2))}%)</span></div>
               <div style="display:flex; gap:6px; margin-top:8px;">
-                <button type="button" class="btn btn-sm" data-pf-edit="${it.symbol}" style="flex:1;">編輯成本／張數</button>
+                <button type="button" class="btn btn-sm" data-pf-edit="${it.symbol}" style="flex:1;">編輯成本／股數</button>
                 <button type="button" class="btn btn-sm" data-pf-del="${it.symbol}" style="color:var(--down);">刪除</button>
               </div>
             </div>
@@ -5879,7 +6155,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             document.getElementById('pf-qty').value = found.qty;
             document.getElementById('pf-cost').value = found.cost;
             document.getElementById('pf-note').value = found.note || '';
-            syncPortfolioFormHint();
+            syncPortfolioFormHint(true);
             document.getElementById('pf-add-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
             document.getElementById('pf-cost').focus();
           });
@@ -5963,6 +6239,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                     <strong class="mono" style="font-size:16px;">${it.symbol}</strong>
                     <strong style="font-size:15px;">${it.name}</strong>
+                    <span class="badge" style="font-size:10px;">${it.marketBadge}</span>
                     <span class="badge ${it.statusCls}">${it.statusLabel}</span>
                   </div>
                   <div class="c-3" style="font-size:11.5px; margin-top:2px;">持有 ${it.qtyLabel} ｜ 佔投組 ${it.weightPct.toFixed(1)}% ｜ ${it.note}</div>
@@ -5996,14 +6273,14 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
               </div>
 
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-                <button type="button" class="btn btn-sm" data-pf-jump-k="${it.symbol}" style="flex:1;">📊 開啟第 8 分頁 K 線與 TV 儀表</button>
+                <button type="button" class="btn btn-sm" data-pf-jump-k="${it.symbol}" style="flex:1;">📊 開啟第 6 分頁 K 線與 TV 儀表</button>
                 <button type="button" class="btn btn-primary btn-sm" data-pf-ask="${it.symbol}" style="flex:1;">🤖 問股票大師這檔怎麼處理</button>
               </div>
             </div>
           `;
         }).join('');
 
-        // Wire jump to Tab 8 & ask AI Master
+        // Wire jump to Tab 6 K-line & ask persistent bottom AI Master (NO tab jump!)
         document.querySelectorAll('[data-pf-jump-k]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const sym = btn.dataset.pfJumpK;
@@ -6019,36 +6296,61 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             const sym = btn.dataset.pfAsk;
             const it = items.find((x) => x.symbol === sym);
             if (!it) return;
-            switchTab('live');
-            const card = document.getElementById('master-chat-card');
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            askStockMaster(`請幫我健檢我手上的 ${it.symbol} ${it.name}（持有 ${it.qtyLabel}，平均成本 ${it.costDisplay}）現在該注意什麼風險與價位？`);
+            window.__focusMasterChat(`請幫我健檢我手上的 ${it.symbol} ${it.name}（持有 ${it.qtyLabel}，平均成本 ${it.costDisplay}）現在該注意什麼風險與價位？`);
           });
         });
+        if (typeof applyI18n === 'function' && app.dataset.lang === 'en') applyI18n('en');
       }
 
-      function syncPortfolioFormHint() {
-        const symInp = document.getElementById('pf-symbol');
+      function updatePfQtyControl() {
         const mktSel = document.getElementById('pf-market');
         const qtyLbl = document.getElementById('pf-qty-label');
+        const qtyInp = document.getElementById('pf-qty');
+        if (!mktSel || !qtyLbl || !qtyInp) return;
+        if (mktSel.value === 'TW_ODD') {
+          qtyLbl.textContent = '持有零股股數（例：150 股）';
+          qtyInp.step = '1';
+          qtyInp.min = '1';
+          qtyInp.placeholder = '例：150';
+        } else if (mktSel.value === 'US') {
+          qtyLbl.textContent = '持有股數（美股股數）';
+          qtyInp.step = '0.01';
+          qtyInp.min = '0.01';
+          qtyInp.placeholder = '例：30';
+        } else {
+          qtyLbl.textContent = '持有張數（整張＝1,000股）';
+          qtyInp.step = '0.001';
+          qtyInp.min = '0.001';
+          qtyInp.placeholder = '例：2';
+        }
+      }
+
+      function syncPortfolioFormHint(preserveMarket) {
+        const symInp = document.getElementById('pf-symbol');
+        const mktSel = document.getElementById('pf-market');
         const extra = document.getElementById('pf-custom-extra');
         const hint = document.getElementById('pf-form-hint');
         if (!symInp || !mktSel) return;
         const sym = symInp.value.trim().toUpperCase();
         const cat = PORTFOLIO_CATALOG[sym];
         if (cat) {
-          mktSel.value = cat.market;
+          if (!preserveMarket) {
+            if (cat.market === 'US') mktSel.value = 'US';
+            else if (mktSel.value === 'US') mktSel.value = 'TW'; // Keep TW_ODD if user already selected odd-lot!
+          }
           if (extra) extra.classList.add('hidden');
-          if (hint) hint.innerHTML = `✓ 已自動辨識內建標的：<strong>${sym} ${cat.name}</strong>（最新參考價 <strong class="mono">${cat.market === 'US' ? 'US$ ' : 'NT$ '}${cat.price}</strong>，關鍵支撐 <span class="mono">${cat.support}</span> ／ 壓力 <span class="mono">${cat.resist}</span>），輸入持有量與均價即可加入專屬健檢！`;
+          if (hint) hint.innerHTML = `✓ 已辨識標的：<strong>${sym} ${cat.name}</strong>（最新參考價 <strong class="mono">${cat.market === 'US' ? 'US$ ' : 'NT$ '}${cat.price}</strong>，支撐 <span class="mono">${cat.support}</span> ／ 壓力 <span class="mono">${cat.resist}</span>）。台股可自由切換「整張」或「台股零股」！`;
         } else if (sym.length >= 2) {
-          if (/^\d/.test(sym)) mktSel.value = 'TW';
-          else if (/^[A-Z]+$/.test(sym)) mktSel.value = 'US';
+          if (!preserveMarket) {
+            if (/^\d/.test(sym) && mktSel.value === 'US') mktSel.value = 'TW';
+            else if (/^[A-Z]+$/.test(sym)) mktSel.value = 'US';
+          }
           if (extra) extra.classList.remove('hidden');
-          if (hint) hint.innerHTML = `偵測到自訂代碼 <strong class="mono">${sym}</strong>：可於下方選填中文股名、最新參考市價與產業族群，系統仍會為你計算損益、支撐壓力帶並串聯同族群與大盤關鍵新聞。`;
+          if (hint) hint.innerHTML = `偵測到自訂代碼 <strong class="mono">${sym}</strong>：可於下方選填中文股名、最新參考市價與產業族群，並可選擇台股整張／台股零股／美股。`;
         } else {
           if (extra) extra.classList.add('hidden');
         }
-        if (qtyLbl) qtyLbl.textContent = mktSel.value === 'US' ? '持有股數（美股股數）' : '持有張數（1張＝1,000股）';
+        updatePfQtyControl();
       }
 
       function initPortfolioTab() {
@@ -6057,15 +6359,12 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         const mktSel = document.getElementById('pf-market');
         if (symInp && !symInp.dataset.bound) {
           symInp.dataset.bound = '1';
-          symInp.addEventListener('input', syncPortfolioFormHint);
-          symInp.addEventListener('change', syncPortfolioFormHint);
+          symInp.addEventListener('input', () => syncPortfolioFormHint(false));
+          symInp.addEventListener('change', () => syncPortfolioFormHint(false));
         }
         if (mktSel && !mktSel.dataset.bound) {
           mktSel.dataset.bound = '1';
-          mktSel.addEventListener('change', () => {
-            const qtyLbl = document.getElementById('pf-qty-label');
-            if (qtyLbl) qtyLbl.textContent = mktSel.value === 'US' ? '持有股數（美股股數）' : '持有張數（1張＝1,000股）';
-          });
+          mktSel.addEventListener('change', updatePfQtyControl);
         }
         if (form && !form.dataset.bound) {
           form.dataset.bound = '1';
@@ -6082,19 +6381,20 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             const customName = document.getElementById('pf-custom-name').value.trim();
             const customPrice = Number(document.getElementById('pf-custom-price').value);
             const customSector = document.getElementById('pf-custom-sector').value;
+            const resolvedMarket = market === 'TW_ODD' ? 'TW_ODD' : (cat ? cat.market : market);
 
             const entry = {
               symbol: sym,
-              market: cat ? cat.market : market,
+              market: resolvedMarket,
               name: cat ? cat.name : (customName || sym),
               qty,
               cost,
               price: cat ? cat.price : (customPrice > 0 ? customPrice : cost),
               chgPct: cat ? cat.chgPct : 0,
-              support: cat ? cat.support : Number(((customPrice > 0 ? customPrice : cost) * 0.94).toFixed(market === 'US' ? 2 : 1)),
-              resist: cat ? cat.resist : Number(((customPrice > 0 ? customPrice : cost) * 1.08).toFixed(market === 'US' ? 2 : 1)),
+              support: cat ? cat.support : Number(((customPrice > 0 ? customPrice : cost) * 0.94).toFixed(resolvedMarket === 'US' ? 2 : 1)),
+              resist: cat ? cat.resist : Number(((customPrice > 0 ? customPrice : cost) * 1.08).toFixed(resolvedMarket === 'US' ? 2 : 1)),
               sector: cat ? cat.sector : customSector,
-              note: note || '會員自選持股'
+              note: note || (resolvedMarket === 'TW_ODD' ? '台股零股存股' : '會員自選持股')
             };
 
             const list = loadPortfolio();
@@ -6104,6 +6404,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             savePortfolio(list);
 
             form.reset();
+            updatePfQtyControl();
             document.getElementById('pf-custom-extra').classList.add('hidden');
             pfSelectedSymbol = 'ALL';
             renderPortfolioTab();
@@ -6124,10 +6425,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         if (askAllBtn && !askAllBtn.dataset.bound) {
           askAllBtn.dataset.bound = '1';
           askAllBtn.addEventListener('click', () => {
-            switchTab('live');
-            const card = document.getElementById('master-chat-card');
-            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            askStockMaster('請幫我做我的持股全投組總健檢與集中度風險分析');
+            window.__focusMasterChat('請幫我做我的持股全投組總健檢與集中度風險分析');
           });
         }
 
@@ -6135,7 +6433,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         if (resetBtn && !resetBtn.dataset.bound) {
           resetBtn.dataset.bound = '1';
           resetBtn.addEventListener('click', () => {
-            if (!confirm('確定要重設為預設 5 檔示範持股組合嗎？（目前自訂持股將被覆蓋）')) return;
+            if (!confirm('確定要重設為預設 6 檔示範持股組合（含台股整張、台股零股與美股）嗎？')) return;
             savePortfolio(DEFAULT_PORTFOLIO.map((x) => ({ ...x })));
             pfSelectedSymbol = 'ALL';
             pfNewsImpactFilter = 'ALL';
@@ -6149,9 +6447,9 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           expBtn.addEventListener('click', () => {
             const ps = getPortfolioSummary();
             const rows = [
-              ['代碼', '名稱', '市場', '持有張數/股數', '平均成本', '最新現價', '總市值(TWD)', '未實現損益(TWD)', '報酬率(%)', '權重(%)', '關鍵支撐', '上檔壓力', '成本狀態', '備註'],
+              ['代碼', '名稱', '市場類型', '持有張數/股數', '換算總股數', '平均成本', '最新現價', '總市值(TWD)', '未實現損益(TWD)', '報酬率(%)', '權重(%)', '關鍵支撐', '上檔壓力', '成本狀態', '備註'],
               ...ps.items.map((it) => [
-                it.symbol, it.name, it.market, it.qty, it.cost, it.price,
+                it.symbol, it.name, it.marketBadge, it.qty, Math.round(it.shares), it.cost, it.price,
                 Math.round(it.valueTwd), Math.round(it.pnlTwd), it.pnlPct.toFixed(2),
                 it.weightPct.toFixed(1), it.support, it.resist, it.statusLabel, it.note
               ])
@@ -6169,7 +6467,637 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           });
         }
 
+        updatePfQtyControl();
         renderPortfolioTab();
+      }
+
+      /* ========================================================================
+         10. COUNTER-TREND DARK HORSE ENGINE (5 INDUSTRIES × 5 REAL STOCKS = 25)
+         ======================================================================== */
+      const DH_INDUSTRY_META = {
+        MEM: { title: '記憶體漲價超級循環', badge: '記憶體／HBM' },
+        CCL: { title: '高階 CCL／PCB ＆ 被動漲價', badge: '材料／漲價鏈' },
+        CPO: { title: 'CoWoS 設備／矽光子 CPO', badge: '設備／矽光子' },
+        PWR: { title: '重電能源／AI 液冷互連', badge: '重電／散熱' },
+        DEF: { title: '金融避風港／高息防禦', badge: '金融／防禦' }
+      };
+
+      // Relative Alpha calculated against TAIEX intraday -2.28% (2026/12/23)
+      const DARK_HORSES = [
+        // 1. Memory Price Super-Cycle (5)
+        {
+          ind: 'MEM', indLabel: '記憶體漲價循環', code: '2408', name: '南亞科', price: 'NT$ 144.2', chgPct: +3.85, alpha: 6.13,
+          gm: '85.7%', gmNum: 85.7, opm: '68.4%', eps: 'Q3 25.40 / 前三季 49.28', orderYear: 2027,
+          why: 'DRAM 報價啟動結構性飆漲！2026 Q3 ASP 單季大漲逾六成，完全靠漲價驅動毛利率衝破 85.7%，在科技權值重挫日成為資金避風港。',
+          orders: 'LTA 長約覆蓋率達 50–70%，Q4 ASP 仍有續漲空間，美光法說預告 2027–2028 供給持續吃緊。',
+          risk: '支撐觀察 132 元；須留意高盛示警 2027 下半年 DRAM 擴產後漲勢趨緩的循環拐點。'
+        },
+        {
+          ind: 'MEM', indLabel: '記憶體漲價循環', code: '2344', name: '華邦電', price: 'NT$ 68.5', chgPct: +3.42, alpha: 5.70,
+          gm: '70.6%', gmNum: 70.6, opm: '46.2%', eps: 'Q3 7.58 元（年增爆發）', orderYear: 2027,
+          why: '2026 Q3 營收 823.3 億年增 +278.2%，客製化記憶體（CMS）年增 +620%、NOR Flash 缺貨題材帶動外資逆勢掃貨。',
+          orders: '公司法說看好缺貨延續至 2027 年，預估 2027 年 NOR Flash 位元需求再成長 +67%。',
+          risk: '支撐觀察 63.0 元；短線漲幅擴大後留意追高震盪，以 10 日線作紀律防守。'
+        },
+        {
+          ind: 'MEM', indLabel: '記憶體漲價循環', code: '2337', name: '旺宏', price: 'NT$ 54.8', chgPct: +2.95, alpha: 5.23,
+          gm: '70.5%', gmNum: 70.5, opm: '42.8%', eps: 'Q3 5.52 元（由虧轉盈）', orderYear: 2027,
+          why: '2026 Q3 營收 242 億創公司成立以來單季歷史新高（年增 +195%），成功由虧轉盈並站上七成高毛利率。',
+          orders: '車用、工控與 AI 邊緣端高密度 NOR Flash 急單湧現，ASP 上揚完全抵銷位元出貨季減。',
+          risk: '支撐觀察 50.5 元；留意記憶體族群高波動與高檔隔日沖賣壓。'
+        },
+        {
+          ind: 'MEM', indLabel: '記憶體漲價循環', code: '8299', name: '群聯', price: 'NT$ 685.0', chgPct: +2.40, alpha: 4.68,
+          gm: '37.8%', gmNum: 37.8, opm: '21.5%', eps: 'Q3 14.20 元（企業級放量）', orderYear: 2027,
+          why: 'AI 資料中心 Enterprise SSD 企業級控制晶片放量＋低價 NAND 庫存受惠，毛利率明顯優於消費性儲存廠。',
+          orders: 'aiDAPTIV+ 地端 AI 推論方案與北美雲端大廠企業級 PCIe Gen5 SSD 訂單延續至 2027。',
+          risk: '支撐觀察 648 元；須同步追蹤 NAND 報價 2027 下半年供需變化。'
+        },
+        {
+          ind: 'MEM', indLabel: '記憶體漲價循環', code: '3260', name: '威剛', price: 'NT$ 128.5', chgPct: +2.15, alpha: 4.43,
+          gm: '28.5%', gmNum: 28.5, opm: '18.2%', eps: 'Q3 6.85 元（庫存紅利）', orderYear: 2027,
+          why: '低價 DRAM／NAND 庫存部位豐厚，高階 DDR5 與工控模組隨上游報價調漲，獲利彈性與高殖利率兼具。',
+          orders: 'AI PC 換機潮與工控伺服器高容量模組拉貨回溫，營收維持雙位數年成長。',
+          risk: '支撐觀察 120 元；模組廠景氣敏感度高，若現貨價反轉須嚴守停利。'
+        },
+
+        // 2. High-End CCL / PCB & Passive Component Price Hikes (5)
+        {
+          ind: 'CCL', indLabel: 'CCL／被動漲價鏈', code: '2383', name: '台光電', price: 'NT$ 1,460', chgPct: +1.74, alpha: 4.02,
+          gm: '42.6%', gmNum: 42.6, opm: '31.8%', eps: 'Q3 40.47 元（年增 +262%）', orderYear: 2028,
+          why: '全球第一大 AI 伺服器銅箔基板（CCL）龍頭！2026 Q3 單季大賺四個股本、毛利年增 +203%，逆勢挺進台股前十大權值。',
+          orders: 'M8／M9 等級超低損耗 CCL 產能全面滿載，已拍板新擴產大計對應 2027–2028 AI 伺服器與 800G 交換器。',
+          risk: '支撐觀察 1,380 元；高價千金股波動大，留意法人季底調節與原物料銅價變動。'
+        },
+        {
+          ind: 'CCL', indLabel: 'CCL／被動漲價鏈', code: '6274', name: '台燿', price: 'NT$ 312.0', chgPct: +2.85, alpha: 5.13,
+          gm: '31.4%', gmNum: 31.4, opm: '21.9%', eps: 'Q3 12.88 元（創單季新高）', orderYear: 2027,
+          why: 'CCL 二哥 2026 Q3 單季 EPS 衝上 12.88 元創歷史新高！受惠 10–12 月高階 CCL 第二波漲價循環。',
+          orders: '北美 CSP 自研 AI ASIC 主板與 800G 網通交換器高速材料滲透率持續提升，產能利用率滿載。',
+          risk: '支撐觀察 292 元；須留意與同業高階認證進度及大盤電子權值系統性拉回。'
+        },
+        {
+          ind: 'CCL', indLabel: 'CCL／被動漲價鏈', code: '2327', name: '國巨', price: 'NT$ 782.0', chgPct: +2.48, alpha: 4.76,
+          gm: '41.0%', gmNum: 41.0, opm: '29.5%', eps: 'Q3 5.83 / 前三季 14.32', orderYear: 2027,
+          why: '連 7 季營收走揚！2026 Q3 營收 495.3 億年增 +49.7%，高階 AI 應用 MLCC／鉭電容佔比升至 19.8%，稼動率衝上 95%+。',
+          orders: 'AI 伺服器高耐壓被動元件＋車用工控長單滿手，具備強大定價權且本益比相對 AI 晶片低估。',
+          risk: '支撐觀察 745 元；留意匯率波動與消費性電子庫存消化速度。'
+        },
+        {
+          ind: 'CCL', indLabel: 'CCL／被動漲價鏈', code: '3042', name: '晶技', price: 'NT$ 138.5', chgPct: +1.92, alpha: 4.20,
+          gm: '35.5%', gmNum: 35.5, opm: '22.4%', eps: '前三季 5.04 元（毛利擴張）', orderYear: 2027,
+          why: '石英頻率元件漲價龍頭！2026 Q3 營收季增 +13.4%、毛利率站上 35.53%，AI 應用年增逾 70%、車用年增逾 40%。',
+          orders: 'AI 伺服器高速時脈元件與車用電子認證門檻高，單價與毛利顯著優於傳統手機元件。',
+          risk: '支撐觀察 131 元；中小型零組件股量能較小，切忌急拉追價。'
+        },
+        {
+          ind: 'CCL', indLabel: 'CCL／被動漲價鏈', code: '1815', name: '富喬', price: 'NT$ 46.8', chgPct: +3.65, alpha: 5.93,
+          gm: '29.2%', gmNum: 29.2, opm: '17.6%', eps: 'Q3 1.48 元（漲價轉強）', orderYear: 2027,
+          why: '2026 Q4 高階 Low-Dk 電子級玻纖布啟動第二波喊漲三成！成為 AI 伺服器 CCL 最上游關鍵缺料黑馬。',
+          orders: 'AI 伺服器與 800G 交換器帶動 Low-Dk 玻纖布供不應求，一線 CCL 大廠長單鎖定產能。',
+          risk: '支撐觀察 43.0 元；上游原物料漲價股波動劇烈，嚴守漲價能否持續轉嫁驗證。'
+        },
+
+        // 3. CoWoS Equipment & Silicon Photonics CPO (5)
+        {
+          ind: 'CPO', indLabel: 'CoWoS／矽光子 CPO', code: '4576', name: '大銀微系統', price: 'NT$ 186.5', chgPct: +4.18, alpha: 6.46,
+          gm: '39.4%', gmNum: 39.4, opm: '18.9%', eps: 'Q3 2.85 元（營收創高）', orderYear: 2027,
+          why: '12 月大盤重挫千點時最耀眼逆勢黑馬！外資連買逾十日，奈米級精密定位平台同步打入 CoWoS 與矽光子設備供應鏈。',
+          orders: '半導體先進封裝與晶圓檢測設備大廠拉貨強勁，在手訂單能見度延伸至 2027 下半年。',
+          risk: '支撐觀察 172 元；短線乖離偏大，宜等回測均線量縮承接，不追高殺低。'
+        },
+        {
+          ind: 'CPO', indLabel: 'CoWoS／矽光子 CPO', code: '3081', name: '聯亞', price: 'NT$ 428.0', chgPct: +3.15, alpha: 5.43,
+          gm: '48.2%', gmNum: 48.2, opm: '27.6%', eps: 'Q3 創單季獲利新高', orderYear: 2028,
+          why: '2026 Q3 財報創單季新高！為 800G／1.6T 矽光子光通訊雷射磊晶片核心供應商，直接受惠 AI 資料中心光互連大爆發。',
+          orders: '北美雲端大廠矽光子 CW Laser 磊晶片長單排至 2027–2028，產品組合優化推升毛利跳升。',
+          risk: '支撐觀察 398 元；高本益比光通訊股對美債殖利率敏感，嚴控部位上限。'
+        },
+        {
+          ind: 'CPO', indLabel: 'CoWoS／矽光子 CPO', code: '3363', name: '上詮', price: 'NT$ 294.0', chgPct: +2.75, alpha: 5.03,
+          gm: '10.7%', gmNum: 10.65, opm: '-4.3%', eps: '毛利率由 0.2% 跳升至 10.65%', orderYear: 2028,
+          why: 'CPO 共同封裝光學光纖陣列（FAU）核心夥伴！2026 Q3 毛利率由 0.23% 單季暴衝至 10.65%，轉虧為盈拐點浮現。',
+          orders: '緊密配合晶圓代工龍頭開發次世代 CPO 光學封裝，2027 下半年進入小量試產至 2028 放量。',
+          risk: '支撐觀察 272 元；目前仍屬題材轉獲利拐點期，波動極高僅適合輕倉紀律操作。'
+        },
+        {
+          ind: 'CPO', indLabel: 'CoWoS／矽光子 CPO', code: '6187', name: '萬潤', price: 'NT$ 462.0', chgPct: +2.20, alpha: 4.48,
+          gm: '51.8%', gmNum: 51.8, opm: '33.5%', eps: 'Q3 7.90 元（CoWoS 核心）', orderYear: 2028,
+          why: '台積電 10/15 法說預告 2027 資本支出上看 800–900 億美元！萬潤 CoWoS 點膠／AOI／貼合設備毛利率站穩五成以上。',
+          orders: 'CoWoS-L 與 SoIC 新世代先進封裝機台交貨排程滿載至 2027–2028，大廠擴廠剛性需求明確。',
+          risk: '支撐觀察 435 元；設備入帳具季別波動性，須追蹤月營收認列節奏。'
+        },
+        {
+          ind: 'CPO', indLabel: 'CoWoS／矽光子 CPO', code: '2360', name: '致茂', price: 'NT$ 448.0', chgPct: +1.85, alpha: 4.13,
+          gm: '58.4%', gmNum: 58.4, opm: '31.2%', eps: 'Q3 6.45 元（雙引擎成長）', orderYear: 2028,
+          why: '高毛利 58%+ 測試設備霸主！同時吃下 AI 伺服器高瓦數電源量測、半導體 SLT 測試與 CPO 光學測試三大剛需。',
+          orders: 'AI 晶片功耗飆升帶動高階系統級測試（SLT）與 CPO 測試機台訂單雙位數跳增。',
+          risk: '支撐觀察 422 元；外資持股比例高，須留意全球科技股估值同步修正風險。'
+        },
+
+        // 4. Heavy Power Grid & AI Liquid Cooling / High-Speed Interconnect (5)
+        {
+          ind: 'PWR', indLabel: '重電能源／AI 散熱', code: '1519', name: '華城', price: 'NT$ 892.0', chgPct: +2.65, alpha: 4.93,
+          gm: '45.0%', gmNum: 45.0, opm: '30.0%', eps: 'Q3 4.55 / 前三季賺一股本', orderYear: 2030,
+          why: '重電毛利王！2026 Q3 毛利率飆上 45.0%、營益率 30.01%、稅後純益年增 +45% 創同期新高，擺脫純電子殺盤干擾。',
+          orders: '北美高壓變壓器在手訂單破 200 億元，AI 資料中心缺電潮讓訂單能見度一路旺到 2030 年！',
+          risk: '支撐觀察 845 元；留意美國關稅變動與新廠擴產後訂單轉營收的認列進度。'
+        },
+        {
+          ind: 'PWR', indLabel: '重電能源／AI 散熱', code: '1503', name: '士電', price: 'NT$ 248.5', chgPct: +2.10, alpha: 4.38,
+          gm: '26.8%', gmNum: 26.8, opm: '16.5%', eps: 'Q3 2.95 元（營收創同期高）', orderYear: 2029,
+          why: '法說揭露在手變壓器訂單正式突破 600 億元！T4 新廠規格直攻 345kV／200MVA AI 資料中心大型變壓器。',
+          orders: '台電強韌電網＋半導體建廠＋北美 AI 電力基建三箭齊發，訂單已排到 2029 年以後。',
+          risk: '支撐觀察 235 元；銅與矽鋼片原物料價格波動可能短期影響單季毛利率。'
+        },
+        {
+          ind: 'PWR', indLabel: '重電能源／AI 散熱', code: '1513', name: '中興電', price: 'NT$ 176.5', chgPct: +1.65, alpha: 3.93,
+          gm: '27.6%', gmNum: 27.6, opm: '18.6%', eps: 'Q3 2.38 元（穩健成長）', orderYear: 2028,
+          why: '台電強韌電網 345kV GIS 氣體絕緣開關市佔龍頭，2026 Q3 毛利率穩守 27.6%、營益率 18.58%，受美股費半衝擊極小。',
+          orders: '在手電網與儲能訂單逾 400 億元，內需剛性強、受國際地緣關稅衝擊低。',
+          risk: '支撐觀察 168 元；屬穩健趨勢股，急漲爆量時不宜追價。'
+        },
+        {
+          ind: 'PWR', indLabel: '重電能源／AI 散熱', code: '3017', name: '奇鋐', price: 'NT$ 1,125', chgPct: +0.90, alpha: 3.18,
+          gm: '31.5%', gmNum: 31.5, opm: '21.8%', eps: 'Q3 14.60 元（毛利大增8%）', orderYear: 2028,
+          why: 'AI 液冷散熱龍頭並晉升台股前 12 大權值！水冷板＋快接頭＋ASIC 雙面金屬散熱帶動毛利率年增逾 8 個百分點。',
+          orders: 'GB300 與北美四大 CSP 2027 液冷機櫃市佔第一，越南擴產有效分散關稅風險。',
+          risk: '支撐觀察 1,060 元；高價 AI 權值股需觀察美股 NVDA 是否止穩。'
+        },
+        {
+          ind: 'PWR', indLabel: '重電能源／AI 散熱', code: '3665', name: '貿聯-KY', price: 'NT$ 698.0', chgPct: +1.45, alpha: 3.73,
+          gm: '33.8%', gmNum: 33.8, opm: '18.4%', eps: 'Q3 10.25 元（高速線束爆發）', orderYear: 2028,
+          why: 'AI 機櫃高速銅纜（AEC）與 800V 高電流電源線束獨佔優勢，產品單價跳升帶動毛利率逐季走高。',
+          orders: 'Credo AEC 高速連接線與資料中心電源互連長單直達 2027–2028，工業自動化同步回溫。',
+          risk: '支撐觀察 660 元；留意北美資料中心傳輸架構由銅轉光的長期演進節奏。'
+        },
+
+        // 5. Financials, Mature Foundry & High-Yield Defense (5)
+        {
+          ind: 'DEF', indLabel: '金融／高息防禦', code: '2303', name: '聯電', price: 'NT$ 52.6', chgPct: +1.54, alpha: 3.82,
+          gm: '35.2%', gmNum: 35.2, opm: '24.6%', eps: 'Q3 1.42 元（稼動率 93%）', orderYear: 2027,
+          why: '成熟製程報價落底反攻！2026 Q4 稼動率站上 91–93%、毛利率穩守 34–36% 並釋出 2027 漲價訊號，高殖利率抗跌。',
+          orders: '22／28nm 特殊製程與歐美車用／網通去中化轉單穩健，訂單能見度回升至 2027 上半年。',
+          risk: '支撐觀察 50.0 元；須留意中國成熟製程擴產對中低階節點之競爭壓力。'
+        },
+        {
+          ind: 'DEF', indLabel: '金融／高息防禦', code: '2603', name: '長榮', price: 'NT$ 218.5', chgPct: +1.16, alpha: 3.44,
+          gm: '36.5%', gmNum: 36.5, opm: '31.0%', eps: '高淨現金＋高殖利率保護', orderYear: 2027,
+          why: '電子權值大殺千點時資金轉進低本益比、高現金殖利率傳產龍頭停泊，逆勢上漲 +1.16%。',
+          orders: '長約護體＋紅海繞道效應支撐運價底線，帳上淨現金水位厚實具高股息想像空間。',
+          risk: '支撐觀察 208 元；須留意 2027 美國關稅落地與新船下水對淡季運價之影響。'
+        },
+        {
+          ind: 'DEF', indLabel: '金融／高息防禦', code: '2891', name: '中信金', price: 'NT$ 41.2', chgPct: +0.86, alpha: 3.14,
+          gm: '48.0%', gmNum: 48.0, opm: '38.5%', eps: '銀行利差＋財管雙位數成長', orderYear: 2027,
+          why: 'Fed 鷹派放緩降息反而有利銀行外幣放款利差！高股息 ETF 持續鎖碼成為大盤紅燈期資金避風港。',
+          orders: '財富管理手續費與海外分子行獲利創高，營運不受單一科技產業景氣循環影響。',
+          risk: '支撐觀察 39.5 元；屬防禦型配置，爆發力不如科技黑馬但下檔極穩。'
+        },
+        {
+          ind: 'DEF', indLabel: '金融／高息防禦', code: '2881', name: '富邦金', price: 'NT$ 92.8', chgPct: +0.65, alpha: 2.93,
+          gm: '46.5%', gmNum: 46.5, opm: '36.0%', eps: '金控獲利王・匯兌正向緩衝', orderYear: 2027,
+          why: '台幣貶至 33.120 緩解壽險避險成本，加上官股與避險資金進駐，大盤重挫日逆勢收紅撐盤。',
+          orders: '壽險經常性收益率與北富銀獲利穩步向上，為外資對沖電子空單的核心多頭配置。',
+          risk: '支撐觀察 90.0 元；須追蹤美債 10 年期殖利率劇烈波動對壽險淨值評價之影響。'
+        },
+        {
+          ind: 'DEF', indLabel: '金融／高息防禦', code: '2412', name: '中華電', price: 'NT$ 126.5', chgPct: +0.40, alpha: 2.68,
+          gm: '37.2%', gmNum: 37.2, opm: '21.5%', eps: '穩健現金牛＋AI IDC 新動能', orderYear: 2028,
+          why: '全市場最低 Beta 避險權值！VIX 飆至 37.42 亮紅燈時波動率僅大盤四分之一，展現純防禦價值。',
+          orders: '5G 穩定月租現金流疊加企業 AI IDC 機房建置與低軌衛星地面通訊標案，能見度看至 2028。',
+          risk: '支撐觀察 123 元；適合避險停泊，多頭急漲行情時跑輸電子權值。'
+        }
+      ];
+
+      let dhIndustryFilter = 'ALL';
+      let dhSortBy = 'alpha';
+
+      function renderDarkHorses() {
+        const leaderEl = document.getElementById('dh-leader-grid');
+        const gridEl = document.getElementById('dh-card-grid');
+        const titleEl = document.getElementById('dh-grid-title');
+        const countEl = document.getElementById('dh-count-badge');
+        if (!leaderEl || !gridEl) return;
+
+        // 1) Top Leader Strip (1 strongest dark horse per industry)
+        leaderEl.innerHTML = ['MEM', 'CCL', 'CPO', 'PWR', 'DEF'].map((indKey) => {
+          const best = DARK_HORSES.filter((d) => d.ind === indKey).sort((a, b) => b.alpha - a.alpha)[0];
+          const active = dhIndustryFilter === indKey;
+          return `
+            <div class="dh-leader-tile" data-dh-pick="${indKey}" style="${active ? 'border-color:var(--accent); background:var(--accent-soft);' : ''}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                <span class="badge" style="font-size:10px;">${DH_INDUSTRY_META[indKey].badge}</span>
+                <span class="mono c-up" style="font-weight:700; font-size:12px;">${fmtS(best.chgPct.toFixed(2))}%</span>
+              </div>
+              <div style="font-weight:700; font-size:13.5px;"><span class="mono">${best.code}</span> ${best.name}</div>
+              <div class="c-2 mono" style="font-size:11px;">Alpha +${best.alpha.toFixed(1)}% ｜ 毛利 ${best.gm}</div>
+            </div>
+          `;
+        }).join('');
+
+        leaderEl.querySelectorAll('[data-dh-pick]').forEach((tile) => {
+          tile.addEventListener('click', () => {
+            dhIndustryFilter = tile.dataset.dhPick;
+            document.querySelectorAll('#dh-industry-chips .chip').forEach((c) => c.classList.toggle('active', c.dataset.dhi === dhIndustryFilter));
+            renderDarkHorses();
+          });
+        });
+
+        // 2) Filter & Sort Cards
+        let list = dhIndustryFilter === 'ALL' ? DARK_HORSES.slice() : DARK_HORSES.filter((d) => d.ind === dhIndustryFilter);
+        if (dhSortBy === 'gm') list.sort((a, b) => b.gmNum - a.gmNum);
+        else if (dhSortBy === 'order') list.sort((a, b) => b.orderYear - a.orderYear || b.alpha - a.alpha);
+        else list.sort((a, b) => b.alpha - a.alpha);
+
+        if (titleEl) {
+          titleEl.textContent = dhIndustryFilter === 'ALL'
+            ? `全部五大產業逆勢黑馬清單（共 ${list.length} 檔）`
+            : `${DH_INDUSTRY_META[dhIndustryFilter].title} — 精選 5 檔逆勢黑馬深度拆解`;
+        }
+        if (countEl) countEl.textContent = `${list.length} 檔已查證`;
+
+        gridEl.innerHTML = list.map((d) => `
+          <div class="dh-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="badge">${d.indLabel}</span>
+                  <strong class="mono" style="font-size:16px;">${d.code}</strong>
+                  <strong style="font-size:15.5px;">${d.name}</strong>
+                </div>
+                <div class="c-3 mono" style="font-size:11.5px; margin-top:2px;">參考價 ${d.price} ｜ 訂單能見度至 ${d.orderYear} 年</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono c-up" style="font-size:16px; font-weight:800;">${fmtS(d.chgPct.toFixed(2))}%</div>
+                <span class="badge b-up mono" style="font-size:10.5px;">逆勢 Alpha +${d.alpha.toFixed(1)}%</span>
+              </div>
+            </div>
+
+            <div class="dh-metrics">
+              <div class="dh-metric-box">
+                <div class="c-3" style="font-size:10.5px;">最新毛利率 (GM)</div>
+                <strong class="mono c-up" style="font-size:14px;">${d.gm}</strong>
+              </div>
+              <div class="dh-metric-box">
+                <div class="c-3" style="font-size:10.5px;">營業利益率 (OPM)</div>
+                <strong class="mono" style="font-size:14px;">${d.opm}</strong>
+              </div>
+              <div class="dh-metric-box">
+                <div class="c-3" style="font-size:10.5px;">獲利 EPS 動能</div>
+                <strong class="mono" style="font-size:11.5px;">${d.eps}</strong>
+              </div>
+            </div>
+
+            <div class="box" style="padding:10px 12px; font-size:12.5px; line-height:1.58; display:flex; flex-direction:column; gap:5px;">
+              <div><strong>▲ 逆勢上漲主因：</strong>${d.why}</div>
+              <div><strong>📦 訂單與客戶結構：</strong>${d.orders}</div>
+              <div class="c-2"><strong>🛡 風險與支撐紀律：</strong>${d.risk}</div>
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:auto;">
+              <button type="button" class="btn btn-sm" data-dh-k="${d.code}" style="flex:1;">📊 看 K 線</button>
+              <button type="button" class="btn btn-sm" data-dh-addpf="${d.code}" style="flex:1;">＋ 加入自選股</button>
+              <button type="button" class="btn btn-primary btn-sm" data-dh-ask="${d.code}" style="flex:1.2;">🤖 問股票大師</button>
+            </div>
+          </div>
+        `).join('');
+
+        gridEl.querySelectorAll('[data-dh-k]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.dhK;
+            switchTab('stocks');
+            const inp = document.getElementById('stock-input');
+            if (inp) inp.value = code;
+            renderStockTab(code);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+        gridEl.querySelectorAll('[data-dh-addpf]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.dhAddpf;
+            const d = DARK_HORSES.find((x) => x.code === code);
+            switchTab('portfolio');
+            const symEl = document.getElementById('pf-symbol');
+            const costEl = document.getElementById('pf-cost');
+            const noteEl = document.getElementById('pf-note');
+            if (symEl) symEl.value = code;
+            if (d && costEl) costEl.value = Number(String(d.price).replace(/[^0-9.]/g, '')) || '';
+            if (d && noteEl) noteEl.value = `${d.indLabel}黑馬（毛利${d.gm}）`;
+            syncPortfolioFormHint(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+        gridEl.querySelectorAll('[data-dh-ask]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.dhAsk;
+            const d = DARK_HORSES.find((x) => x.code === code);
+            if (!d) return;
+            window.__focusMasterChat(`請深入分析逆勢黑馬股 ${d.code} ${d.name} 的上漲原因、在手訂單、毛利率與風險支撐`);
+          });
+        });
+
+        if (typeof applyI18n === 'function' && app.dataset.lang === 'en') applyI18n('en');
+      }
+
+      function initDarkHorseTab() {
+        document.querySelectorAll('#dh-industry-chips .chip').forEach((btn) => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            dhIndustryFilter = btn.dataset.dhi;
+            document.querySelectorAll('#dh-industry-chips .chip').forEach((c) => c.classList.toggle('active', c === btn));
+            renderDarkHorses();
+          });
+        });
+        const sortSel = document.getElementById('dh-sort');
+        if (sortSel && !sortSel.dataset.bound) {
+          sortSel.dataset.bound = '1';
+          sortSel.addEventListener('change', () => {
+            dhSortBy = sortSel.value;
+            renderDarkHorses();
+          });
+        }
+        renderDarkHorses();
+      }
+
+      /* ========================================================================
+         11. REVERSIBLE BILINGUAL TRANSLATION ENGINE (繁中 ZH ↔ EN)
+         ======================================================================== */
+      const LS_LANG_V6 = 'txa_v6_lang';
+      const origTextMap = new WeakMap();
+      const origPhMap = new WeakMap();
+
+      const EN_PHRASE_PAIRS = [
+        ['台指期 MXF1! 戰情室 × 前15大權值 × 逆勢黑馬 × 會員自選終端 v6', 'Taiwan MXF1! Live Desk · Top 15 Weights · Dark Horses · Portfolio v6'],
+        ['1. 即時盤中戰情室', '1. Live Trading Desk'],
+        ['2. 盤前決策總覽', '2. Pre-Market Overview'],
+        ['3. 期權與籌碼微結構', '3. Options & Flow'],
+        ['4. 前15大權值 × 點數', '4. Top 15 Weights'],
+        ['5. 逆勢黑馬 × 產業挖掘', '5. Dark Horse Screener'],
+        ['6. 台美個股深度分析', '6. TW/US Stock Analysis'],
+        ['7. 我的自選持股與分析', '7. My Portfolio & News'],
+        ['8. 大摩／小摩 × 川普雷達', '8. Wall St & Policy'],
+        ['9. 年度財經會議行事曆', '9. Macro Calendar'],
+        ['10. 覆盤戰績與賺賠比', '10. 30D Review & R:R'],
+        ['隨身股票大師 AI 對話室（常駐各分頁底部，原地直接提問不跳頁）', 'Persistent AI Market Master Copilot (Stays at Bottom of Every Tab)'],
+        ['已連動 MXF1! ＋ 前15大權值 ＋ 25檔黑馬 ＋ 我的自選持股', 'Live Linked: MXF1! + Top 15 Weights + 25 Dark Horses + My Portfolio'],
+        ['台股前 15 大核心權值股對台指期點數貢獻與多空影響（合計權重 66.24%）', 'Taiwan Top 15 Weighted Stocks — TAIEX / TXF Point Impact (66.24% Total Weight)'],
+        ['逆勢上漲新興黑馬股挖掘：五大產業 × 各 5 檔深度拆解（上漲原因／訂單／毛利利潤）', 'Counter-Trend Dark Horse Screener: 5 Industries × 5 Leaders (Catalyst / Orders / Margins)'],
+        ['我的自選持股庫 × 專屬相關新聞 × 成本位置 AI 深度健檢', 'My Custom Portfolio · Tailored Stock News · AI Cost-Position Diagnostics'],
+        ['專屬我的持股 — 相關新聞與催化情報（自動過濾無關雜訊）', 'Portfolio-Tailored News Radar (Zero Unrelated Noise)'],
+        ['逐檔會員專屬 AI 成本位置健檢與風控劇本', 'Per-Stock AI Cost-Position & Risk Diagnostics'],
+        ['我的持股明細、成本報酬與資金權重分佈', 'Holdings Ledger, Cost Return & Capital Allocation'],
+        ['2026–2027 年度重大財經會議行事曆 × 利多／利空影響總覽', '2026–2027 Annual Macro Event Calendar & Bull/Bear Impact'],
+        ['每日盤前劇本 × 盤後追蹤覆盤表（支援 1 個月實戰戰績、勝率與預計賺賠比）', '30-Day Daily Script & Post-Market Audit Log (Win Rate, Planned R:R & Equity Curve)'],
+        ['期貨口數風險計算器（算出你最多能下幾口大台／小台／微台）', 'Futures Position-Sizing Risk Calculator (TX / MXF / TMF Contracts)'],
+        ['大摩（Morgan Stanley）／小摩（JPMorgan）近一年實戰買賣與避險時間線', 'Morgan Stanley & JPMorgan 12-Month 13F Buy/Hedge Timeline'],
+        ['全部 5 大產業（25 檔黑馬）', 'All 5 Industries (25 Dark Horses)'],
+        ['1. 記憶體漲價超級循環 (5)', '1. Memory Price Super-Cycle (5)'],
+        ['2. 高階 CCL／PCB ＆ 被動漲價 (5)', '2. High-End CCL/PCB & Passives (5)'],
+        ['3. CoWoS 設備／矽光子 CPO (5)', '3. CoWoS Equip & Silicon Photonics (5)'],
+        ['4. 重電能源／AI 液冷互連 (5)', '4. Power Grid & AI Liquid Cooling (5)'],
+        ['5. 金融避風港／高息防禦 (5)', '5. Financials & High-Yield Defense (5)'],
+        ['全部前 15 大權值 (66.24%)', 'All Top 15 Weights (66.24%)'],
+        ['電子／AI 半導體權值 (10檔)', 'Tech / AI Semis (10)'],
+        ['金融／電信／傳產撐盤 (5檔)', 'Financials / Telecom / Ind. (5)'],
+        ['逆勢撐盤／偏多承接', 'Counter-Trend Support'],
+        ['短線下跌拖累', 'Short-Term Drag'],
+        ['台股整張（張＝1,000股）', 'TW Full Lot (1 Lot = 1,000 sh)'],
+        ['台股零股（股數，非整張）', 'TW Odd-Lot (Exact Shares)'],
+        ['美股（股 USD）', 'US Equity (Shares, USD)'],
+        ['台股零股', 'TW Odd-Lot'],
+        ['台股整張', 'TW Full Lot'],
+        ['美股', 'US Stock'],
+        ['盤前 07:30', 'Pre-Mkt 07:30'],
+        ['盤後 15:15', 'Post-Mkt 15:15'],
+        ['紅漲綠跌', 'TW Red↑'],
+        ['綠漲紅跌', 'US Green↑'],
+        ['亮色', 'Light'],
+        ['深色', 'Dark'],
+        ['12/23 盤中同步', '12/23 Live Sync'],
+        ['官方資料時間戳（UTC+8）', 'Official Data Timestamps (UTC+8)'],
+        ['問股票大師 AI', 'Ask AI Master'],
+        ['送出提問', 'Ask AI'],
+        ['目前分頁：', 'Current Tab: '],
+        ['今天大跌原因是什麼？', 'Why is Taiwan down today?'],
+        ['MXF1! 37,616 可以抄底嗎？', 'MXF1! 37,616 support/resist?'],
+        ['健檢我的自選持股', 'Audit My Portfolio'],
+        ['逆勢黑馬股有哪些？', 'Top Dark Horse Stocks?'],
+        ['台積電 2,075 怎麼看？', 'TSMC 2,075 outlook?'],
+        ['哪些族群上漲／下跌？', 'Sector winners & losers?'],
+        ['今晚核心 PCE 怎麼應對？', 'How to handle Core PCE tonight?'],
+        ['總持股市值（TWD）', 'Total Value (TWD)'],
+        ['總投入成本', 'Total Cost Basis'],
+        ['未實現總損益', 'Unrealized P&L'],
+        ['今日單日預估影響', 'Est. Today Impact'],
+        ['投組集中度體檢', 'Concentration Risk'],
+        ['高度集中警戒', 'High Concentration Alert'],
+        ['中高科技曝險', 'Elevated Tech Exposure'],
+        ['結構相對均衡', 'Balanced Allocation'],
+        ['股票代碼／名稱', 'Symbol / Name'],
+        ['持有張數／股數', 'Lots / Shares'],
+        ['平均成本', 'Avg Cost'],
+        ['最新現價（日漲跌）', 'Last Price (1D %)'],
+        ['總市值（TWD）', 'Market Value (TWD)'],
+        ['未實現損益', 'Unrealized P&L'],
+        ['投組權重', 'Weight'],
+        ['成本位置狀態', 'Cost Status'],
+        ['操作', 'Actions'],
+        ['編輯', 'Edit'],
+        ['刪除', 'Delete'],
+        ['排名', 'Rank'],
+        ['權值標的', 'Weighted Stock'],
+        ['最新參考價', 'Last Ref Price'],
+        ['大盤權重', 'Index Weight'],
+        ['對台指期預估點數影響', 'Est. TXF Point Impact'],
+        ['最新公開法人籌碼實況', 'Institutional Flow Snapshot'],
+        ['多空影響解讀', 'Directional Verdict'],
+        ['最新毛利率 (GM)', 'Gross Margin (GM)'],
+        ['營業利益率 (OPM)', 'Operating Margin'],
+        ['獲利 EPS 動能', 'EPS Momentum'],
+        ['▲ 逆勢上漲主因：', '▲ Counter-Trend Catalyst: '],
+        ['📦 訂單與客戶結構：', '📦 Order Book & Clients: '],
+        ['🛡 風險與支撐紀律：', '🛡 Risk & Support Line: '],
+        ['📊 看 K 線', '📊 K-Line Chart'],
+        ['＋ 加入自選股', '+ Add to Portfolio'],
+        ['🤖 問股票大師', '🤖 Ask AI Master'],
+        ['🤖 請股票大師做全投組總健檢', '🤖 Run Full Portfolio AI Audit'],
+        ['🤖 問股票大師這檔怎麼處理', '🤖 Ask AI Master About This Stock'],
+        ['📊 開啟第 6 分頁 K 線與 TV 儀表', '📊 Open Tab 6 K-Line & TV Gauges'],
+        ['⬇ 匯出持股健檢 CSV', '⬇ Export Portfolio CSV'],
+        ['重設示範組合', 'Reset Demo Portfolio'],
+        ['＋ 加入／更新', '+ Add / Update'],
+        ['全部新聞', 'All News'],
+        ['僅看利多催化', 'Bullish Only'],
+        ['僅看利空警戒', 'Bearish Alerts'],
+        ['全部我的持股', 'All My Holdings'],
+        ['排序依據：', 'Sort By: '],
+        ['按逆勢超額強勢 (Alpha)', 'Counter-Trend Alpha (High→Low)'],
+        ['按毛利率由高到低', 'Gross Margin (High→Low)'],
+        ['按訂單能見度年份', 'Order Visibility Year'],
+        ['出手勝率 (Win Rate)', 'Win Rate'],
+        ['平均預計賺賠比', 'Avg Planned R:R'],
+        ['實際賺賠比', 'Realized R:R'],
+        ['單筆期望值', 'Expectancy (R)'],
+        ['獲利因子 (PF)', 'Profit Factor'],
+        ['累積淨點數 / MDD', 'Cum. Net Pts / MDD'],
+        ['檢視：當月全部事件', 'View: Full Month'],
+        ['檢視：當週聚焦事件', 'View: This Week'],
+        ['⬇ 匯出本月 .ics', '⬇ Export Month .ics'],
+        ['⬇ 匯出全年 .ics', '⬇ Export Year .ics'],
+        ['📅 ＋ 新增到我的 Google 行事曆 ↗', '📅 + Add to My Google Calendar ↗'],
+        ['◀ 上個月', '◀ Prev'],
+        ['下個月 ▶', 'Next ▶'],
+        ['回到本月 (12月)', 'Today (Dec)'],
+        ['全部事件', 'All Events'],
+        ['僅看利多', 'Bullish Only'],
+        ['僅看利空', 'Bearish Only'],
+        ['高波動雙向', 'High Volatility'],
+        ['▲ 利多催化', '▲ Bullish Catalyst'],
+        ['▼ 利空警戒', '▼ Bearish Risk'],
+        ['⚡ 高波動關鍵', '⚡ High Volatility'],
+        ['獲利豐厚・評估移動保護', 'Strong Gain · Trail Stop'],
+        ['成本上方・嚴守保護線', 'Above Cost · Protect Gain'],
+        ['回檔測試・緊盯支撐', 'Pullback · Watch Support'],
+        ['跌破支撐・嚴控風險', 'Below Support · Risk Control'],
+        ['AI 成本位置診斷：', 'AI Cost-Position Diagnosis: '],
+        ['市場／法人焦點：', 'Market & Flow Focus: '],
+        ['支撐觀察：', 'Support: '],
+        ['壓力觀察：', 'Resistance: '],
+        ['你的均價', 'Your Cost'],
+        ['目前現價', 'Current Price'],
+        ['均價', 'Cost'],
+        ['現價', 'Now'],
+        ['市場與單位', 'Market & Unit'],
+        ['股票代碼或名稱（台／美股）', 'Ticker or Name (TW / US)'],
+        ['持有張數（整張＝1,000股）', 'Lots (1 Lot = 1,000 shares)'],
+        ['持有零股股數（例：150 股）', 'Odd-Lot Shares (e.g. 150)'],
+        ['持有股數（美股股數）', 'US Shares Held'],
+        ['持有平均成本', 'Avg Cost Price'],
+        ['策略備註（選填）', 'Strategy Note (Optional)'],
+        ['台積電', 'TSMC'],
+        ['聯發科', 'MediaTek'],
+        ['鴻海', 'Hon Hai'],
+        ['台達電', 'Delta Elec.'],
+        ['日月光投控', 'ASE Tech'],
+        ['台光電', 'EMC'],
+        ['奇鋐', 'AVC'],
+        ['欣興', 'Unimicron'],
+        ['聯電', 'UMC'],
+        ['廣達', 'Quanta'],
+        ['富邦金', 'Fubon Fin.'],
+        ['國泰金', 'Cathay Fin.'],
+        ['中信金', 'CTBC Fin.'],
+        ['中華電', 'Chunghwa Tel.'],
+        ['南亞科', 'Nanya Tech'],
+        ['華邦電', 'Winbond'],
+        ['旺宏', 'Macronix'],
+        ['群聯', 'Phison'],
+        ['威剛', 'ADATA'],
+        ['台燿', 'TUC'],
+        ['國巨', 'Yageo'],
+        ['晶技', 'TXC'],
+        ['富喬', 'Fulltech'],
+        ['大銀微系統', 'HIWIN Mikro'],
+        ['聯亞', 'LandMark'],
+        ['上詮', 'FOCI'],
+        ['萬潤', 'All Ring'],
+        ['致茂', 'Chroma'],
+        ['華城', 'Fortune Elec.'],
+        ['士電', 'Shihlin Elec.'],
+        ['中興電', 'CHEM'],
+        ['貿聯-KY', 'BizLink'],
+        ['長榮', 'Evergreen'],
+        ['南亞', 'Nan Ya'],
+        ['元大台灣50', 'Yuanta TW50 ETF'],
+        ['輝達 NVIDIA', 'NVIDIA'],
+        ['本平台所有數據、技術儀表與 AI 對話僅供客觀量化研究與風險控管參考，不構成任何個別證券或期貨買賣推介。', 'All market data, technical gauges, and AI commentary are for objective quantitative research & risk management only—not individualized investment advice.'],
+        ['合規聲明：AI 股票大師僅根據全站即時公開行情、新聞、籌碼與財報結構提供客觀盤勢解析與風險控管框架，不構成個別有價證券買賣推介或獲利保證。', 'Compliance: AI Market Master provides objective research & risk frameworks grounded in public market data only—not personalized trade recommendations.'],
+        ['TV級', 'TV'],
+        ['張', ' lots'],
+        ['股', ' sh'],
+        ['點', ' pts'],
+        ['元', ' TWD']
+      ];
+
+      function translateTextToEn(zh) {
+        if (!zh || !/[\u4e00-\u9fff]/.test(zh)) return zh;
+        let out = zh;
+        for (let i = 0; i < EN_PHRASE_PAIRS.length; i++) {
+          const [src, dst] = EN_PHRASE_PAIRS[i];
+          if (out.includes(src)) out = out.split(src).join(dst);
+        }
+        return out;
+      }
+
+      function applyI18n(lang) {
+        const root = document.getElementById('app');
+        if (!root) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            const tag = p.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+            if (p.id === 'btn-lang-zh' || p.id === 'btn-lang-en') return NodeFilter.FILTER_REJECT;
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const nodes = [];
+        let cur;
+        while ((cur = walker.nextNode())) nodes.push(cur);
+
+        nodes.forEach((n) => {
+          if (!origTextMap.has(n)) {
+            if (lang === 'en' && /[\u4e00-\u9fff]/.test(n.nodeValue)) origTextMap.set(n, n.nodeValue);
+            else if (lang === 'zh') origTextMap.set(n, n.nodeValue);
+          }
+          const base = origTextMap.get(n);
+          if (base === undefined) return;
+          if (lang === 'en') {
+            const tr = translateTextToEn(base);
+            if (n.nodeValue !== tr) n.nodeValue = tr;
+          } else {
+            if (n.nodeValue !== base) n.nodeValue = base;
+          }
+        });
+
+        root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+          if (!origPhMap.has(el)) origPhMap.set(el, el.getAttribute('placeholder') || '');
+          const base = origPhMap.get(el);
+          el.setAttribute('placeholder', lang === 'en' ? translateTextToEn(base) : base);
+        });
+      }
+
+      function setLang(lang) {
+        const target = lang === 'en' ? 'en' : 'zh';
+        app.dataset.lang = target;
+        document.documentElement.lang = target === 'en' ? 'en' : 'zh-Hant';
+        const btnZh = document.getElementById('btn-lang-zh');
+        const btnEn = document.getElementById('btn-lang-en');
+        if (btnZh) btnZh.classList.toggle('active', target === 'zh');
+        if (btnEn) btnEn.classList.toggle('active', target === 'en');
+        try { localStorage.setItem(LS_LANG_V6, target); } catch (_) {}
+        applyI18n(target);
+      }
+
+      function initLangToggle() {
+        const btnZh = document.getElementById('btn-lang-zh');
+        const btnEn = document.getElementById('btn-lang-en');
+        if (btnZh && !btnZh.dataset.bound) {
+          btnZh.dataset.bound = '1';
+          btnZh.addEventListener('click', () => setLang('zh'));
+        }
+        if (btnEn && !btnEn.dataset.bound) {
+          btnEn.dataset.bound = '1';
+          btnEn.addEventListener('click', () => setLang('en'));
+        }
+        try {
+          const saved = localStorage.getItem(LS_LANG_V6);
+          if (saved === 'en') setLang('en');
+        } catch (_) {}
       }
 
       // Async Boot: Fetch ./data/latest.json first, fallback gracefully to embedded defaults on file://
@@ -6185,6 +7113,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         }
         initLiveDesk();
         initCalendarTab();
+        initDarkHorseTab();
         initPortfolioTab();
         renderKPIs();
         updateOverviewChart();
@@ -6195,6 +7124,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         renderWallStreet();
         renderAuditLogs();
         renderStockTab('2330');
+        initLangToggle();
       }
 
       boot();
