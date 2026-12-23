@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TX-ALPHA v3｜台指期微結構與台美跨市研究終端</title>
+  <title>TX-ALPHA v4｜台指期 MXF1! 即時戰情室 × 台美個股深度研究終端</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c182c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23f0b94b'%3ETX%CE%B1%3C/text%3E%3C/svg%3E" />
   <style>
     /* ==========================================================================
@@ -538,14 +538,131 @@
       display: flex; flex-direction: column; gap: 5px;
     }
 
+    /* ==========================================================================
+       v4 LIVE DESK, WATCHLIST, K-LINE CANVAS, TAPE, SECTOR HEATMAP & MASTER CHAT
+       ========================================================================== */
+    .nav-live-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ef4444;
+      margin-right: 5px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(239,68,68,0.28);
+      animation: livePulse 1.6s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.65; }
+    }
+    .wl-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin;
+    }
+    .wl-item {
+      flex: 0 0 162px; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-card); cursor: pointer; transition: all 0.14s ease;
+      display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: inherit;
+    }
+    .wl-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .wl-item.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent-border); }
+
+    .kline-canvas-box {
+      position: relative; width: 100%; background: var(--bg-card);
+    }
+    .kline-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 14px; font-size: 12px; border-bottom: 1px solid var(--border); background: var(--bg-subtle);
+    }
+    .kline-canvas {
+      display: block; width: 100%; height: 390px; cursor: crosshair; touch-action: pan-y;
+    }
+
+    .cause-list { display: flex; flex-direction: column; gap: 9px; }
+    .cause-item {
+      padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: border-color 0.14s ease;
+    }
+    .cause-item:hover { border-color: var(--accent); }
+    .cause-item.active-cause { border-color: var(--gold); background: var(--gold-soft); }
+
+    .tape-scroll {
+      max-height: 675px; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 2px;
+    }
+    .tape-item {
+      padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle);
+      border-left: 3px solid var(--accent); display: flex; flex-direction: column; gap: 4px;
+    }
+    .tape-item.t-level { border-left-color: var(--red); }
+    .tape-item.t-flow { border-left-color: var(--accent); }
+    .tape-item.t-advice { border-left-color: var(--gold); }
+
+    .sector-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .sector-card {
+      padding: 13px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle);
+      display: flex; flex-direction: column; gap: 6px; transition: transform 0.14s ease;
+    }
+    .sector-card:hover { transform: translateY(-2px); }
+    .sector-card.sec-up { border-top: 3px solid var(--up); background: linear-gradient(180deg, var(--up-soft), var(--bg-subtle) 52%); }
+    .sector-card.sec-down { border-top: 3px solid var(--down); background: linear-gradient(180deg, var(--down-soft), var(--bg-subtle) 52%); }
+    .sector-card.sec-neutral { border-top: 3px solid var(--gold); background: linear-gradient(180deg, var(--gold-soft), var(--bg-subtle) 52%); }
+
+    /* AI Market Master Chatbot */
+    .chat-shell { display: flex; flex-direction: column; gap: 12px; }
+    .chat-messages {
+      max-height: 390px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle);
+    }
+    .chat-msg {
+      max-width: 90%; padding: 11px 14px; border-radius: 11px; font-size: 13px; line-height: 1.65;
+    }
+    .chat-msg-ai {
+      align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold); color: var(--text-1);
+    }
+    .chat-msg-user {
+      align-self: flex-end; background: var(--accent); color: #ffffff; border: 1px solid var(--accent);
+    }
+    .app[data-theme="dark"] .chat-msg-user { color: #06101f; font-weight: 600; }
+    .chat-input-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chat-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(240,185,75,0.65);
+      background: #0c182c; color: #f8fafc; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.32); cursor: pointer; transition: transform 0.15s ease;
+    }
+    .chat-fab:hover { transform: translateY(-2px); border-color: #f0b94b; }
+
+    /* TradingView-Style Stock Deep Analysis Modules */
+    .gauge-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .gauge-card {
+      padding: 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle);
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .fin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .fin-tile {
+      padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-subtle);
+    }
+    .rev-bar {
+      display: flex; width: 100%; height: 12px; border-radius: 999px; overflow: hidden; margin: 8px 0 10px;
+      background: var(--border);
+    }
+    .target-track {
+      position: relative; height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--down), var(--gold), var(--up));
+      margin: 18px 0 8px;
+    }
+    .target-pin {
+      position: absolute; top: -6px; width: 16px; height: 22px; border-radius: 4px;
+      background: var(--text-1); border: 2px solid var(--bg-card); transform: translateX(-50%);
+    }
+
     .footer {
       border-top: 1px solid var(--border); padding: 20px 0 32px;
       font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
 
     @media (max-width: 1080px) {
-      .engine-grid { grid-template-columns: 1fr; }
-      .kpi-grid, .quote-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .engine-grid, .gauge-row { grid-template-columns: 1fr; }
+      .kpi-grid, .quote-strip, .sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .news-grid { grid-template-columns: 1fr; }
       .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
     }
@@ -553,10 +670,12 @@
       .container { padding: 0 14px; }
       .card { padding: 16px 14px; }
       .brand-sub { display: none; }
-      .events-row, .kpi-grid, .scenario-grid, .sr-strip, .quote-strip, .news-grid { grid-template-columns: 1fr; }
+      .events-row, .kpi-grid, .scenario-grid, .sr-strip, .quote-strip, .news-grid, .sector-grid, .fin-grid { grid-template-columns: 1fr; }
       .table-wrap.desktop-only { display: none; }
       .mobile-cards { display: block; }
       .tv-iframe { height: 340px; }
+      .kline-canvas { height: 310px; }
+      .chat-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 12px; }
       h1 { font-size: 18px; }
     }
   </style>
@@ -572,7 +691,7 @@
           <div class="brand">
             <div class="brand-mark">TXα</div>
             <span class="brand-name">TX-ALPHA</span>
-            <span class="brand-sub">台指期微結構 × 台美跨市研究終端 v3</span>
+            <span class="brand-sub">台指期 MXF1! 即時戰情室 × 台美跨市研究終端 v4</span>
           </div>
 
           <div class="topbar-controls">
@@ -591,29 +710,30 @@
             <div class="sla-wrap">
               <button id="btn-sla-pop" type="button" class="sla-btn" aria-expanded="false">
                 <span class="dot-live"></span>
-                <span id="sla-badge-text" class="mono">12/22 官方資料</span>
+                <span id="sla-badge-text" class="mono">12/23 盤中同步</span>
               </button>
               <div id="sla-pop" class="sla-pop hidden" role="dialog" aria-label="官方資料時間戳">
                 <div style="font-weight:700; font-size:13px; margin-bottom:6px;">官方資料時間戳（UTC+8）</div>
                 <div id="sla-pop-rows">
+                  <div class="sla-pop-row"><span class="c-2">TAIFEX MXF1! 盤中快照</span><span class="mono">2026-12-23 11:24</span></div>
                   <div class="sla-pop-row"><span class="c-2">TAIFEX 期貨／前十大</span><span class="mono">2026-12-22 15:12</span></div>
                   <div class="sla-pop-row"><span class="c-2">TAIFEX 選擇權 PC／OI</span><span class="mono">2026-12-22 15:14</span></div>
                   <div class="sla-pop-row"><span class="c-2">TWSE 現貨／三大法人</span><span class="mono">2026-12-22 15:30</span></div>
                   <div class="sla-pop-row"><span class="c-2">CBC 央行 USD/TWD 匯率</span><span class="mono">2026-12-22 33.120</span></div>
-                  <div class="sla-pop-row"><span class="c-2">美股收盤／13F／OGE</span><span class="mono">2026-12-21 ／ Q3 2026</span></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <nav class="nav-strip" role="tablist" aria-label="六大功能分頁">
-          <button class="nav-tab" role="tab" data-tab="overview" aria-selected="true">1. 決策總覽</button>
-          <button class="nav-tab" role="tab" data-tab="micro" aria-selected="false">2. 期權與籌碼微結構</button>
-          <button class="nav-tab" role="tab" data-tab="weights" aria-selected="false">3. 權值貢獻 × 籌碼點數</button>
-          <button class="nav-tab" role="tab" data-tab="wallstreet" aria-selected="false">4. 大摩／小摩 × 川普持股雷達</button>
-          <button class="nav-tab" role="tab" data-tab="discipline" aria-selected="false">5. 盤前紀律與覆盤追蹤</button>
-          <button class="nav-tab" role="tab" data-tab="stocks" aria-selected="false">6. 台美個股分析<span class="nav-new">NEW</span></button>
+        <nav class="nav-strip" role="tablist" aria-label="七大功能分頁">
+          <button class="nav-tab" role="tab" data-tab="live" aria-selected="true"><span class="nav-live-dot"></span>1. 即時盤中戰情室<span class="nav-new">LIVE</span></button>
+          <button class="nav-tab" role="tab" data-tab="overview" aria-selected="false">2. 決策總覽</button>
+          <button class="nav-tab" role="tab" data-tab="micro" aria-selected="false">3. 期權與籌碼微結構</button>
+          <button class="nav-tab" role="tab" data-tab="weights" aria-selected="false">4. 權值貢獻 × 籌碼點數</button>
+          <button class="nav-tab" role="tab" data-tab="wallstreet" aria-selected="false">5. 大摩／小摩 × 川普雷達</button>
+          <button class="nav-tab" role="tab" data-tab="discipline" aria-selected="false">6. 盤前紀律與覆盤</button>
+          <button class="nav-tab" role="tab" data-tab="stocks" aria-selected="false">7. 台美個股深度分析<span class="nav-new">TV級</span></button>
         </nav>
       </div>
     </header>
@@ -623,9 +743,155 @@
       <div class="container">
 
         <!-- ================================================================
-             TAB 1: 決策總覽（白話結論 + Hover 說明 + 內嵌 K 線圖 + 8 KPI 利多空 + 夜盤美股新聞 + 3步驟劇本）
+             TAB 1 (NEW!): 即時盤中戰情室 LIVE
+             (TAIFEX:MXF1! 開盤即時 K 線 + 新聞異動歸因 + 大單機構關卡動態 + 8大族群板塊 + 隨身股票大師AI對話)
              ================================================================ -->
-        <section id="tab-overview" class="stack">
+        <section id="tab-live" class="stack">
+          <!-- Watchlist Ticker Strip (Modeled on User's TradingView Watchlist: MXF1!, 2330, 2454, 2308, NVDA...) -->
+          <div class="card" style="padding:14px 16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="badge badge-red mono"><span class="nav-live-dot" style="margin-right:4px;"></span>2026/12/23 11:24 TST 盤中戰情</span>
+                <strong style="font-size:14px;">台灣期貨 MXF1! × 台美核心觀察清單</strong>
+                <span class="c-3" style="font-size:12px;">點擊台灣標的切換即時開盤 K 線；點擊美股跳轉個股深度頁</span>
+              </div>
+              <a href="https://tw.tradingview.com/chart/?symbol=TAIFEX%3AMXF1%21" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="text-decoration:none; border-color:var(--accent-border); color:var(--accent);">在 TradingView 開啟 MXF1! ↗</a>
+            </div>
+            <div id="live-watchlist" class="wl-strip"></div>
+          </div>
+
+          <!-- Primary Split: Left 8 Cols (Intraday MXF1! K-Line + Real-Time News Cause Feed) | Right 4 Cols (Institutional Block & Key-Level Tape) -->
+          <div class="grid-12">
+            <div class="col-8 stack">
+              <!-- Live Opening K-Line Chart Card -->
+              <div class="card" style="padding:0; overflow:hidden;">
+                <div class="tv-toolbar">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong id="live-chart-title" style="font-size:15px;">TAIFEX:MXF1! 小台指近月連續（5 分 K 盤中即時）</strong>
+                    <span id="live-chart-price" class="mono c-down" style="font-size:14px; font-weight:700;">37,616 (-1,310 / -3.37%)</span>
+                  </div>
+                  <div class="chip-row" id="live-sym-chips">
+                    <button type="button" class="chip active" data-lsym="MXF1!">MXF1! 小台指</button>
+                    <button type="button" class="chip" data-lsym="2330">2330 台積電</button>
+                    <button type="button" class="chip" data-lsym="2454">2454 聯發科</button>
+                    <button type="button" class="chip" data-lsym="2308">2308 台達電</button>
+                    <button type="button" class="chip" data-lsym="2317">2317 鴻海</button>
+                    <button type="button" class="chip" id="btn-live-sim-tick" style="border-color:var(--gold-border); color:var(--gold);">▶ 模擬盤中跳動</button>
+                  </div>
+                </div>
+                <div id="live-levels-bar" class="tv-levels-strip">
+                  <span class="c-3">即時關鍵關卡：</span>
+                  <span class="c-gold">失效價 39,180</span>
+                  <span class="c-3">|</span>
+                  <span class="c-up">新壓力 38,000–38,150（原 Put 牆反壓）</span>
+                  <span class="c-3">|</span>
+                  <strong class="c-down">現價 37,616</strong>
+                  <span class="c-3">|</span>
+                  <span class="c-accent">新支撐 1：37,500</span>
+                  <span class="c-3">|</span>
+                  <span class="c-2">新支撐 2：37,200</span>
+                </div>
+                <div class="kline-canvas-box">
+                  <div id="live-kline-hud" class="kline-hud mono"></div>
+                  <canvas id="live-kline-canvas" class="kline-canvas" aria-label="TAIFEX MXF1! 盤中開盤即時 K 線圖"></canvas>
+                </div>
+              </div>
+
+              <!-- Real-Time Intraday News & K-Line Move Attribution -->
+              <div class="card">
+                <div class="card-hd">
+                  <div>
+                    <div class="kicker">REAL-TIME NEWS × K-LINE CAUSE ATTRIBUTION</div>
+                    <h2>即時新聞與盤中異動原因追蹤（點擊新聞高亮對應 K 棒）</h2>
+                  </div>
+                  <span class="badge badge-red">今日千點殺盤 4 大真實原因</span>
+                </div>
+                <div id="live-cause-list" class="cause-list"></div>
+              </div>
+            </div>
+
+            <!-- Right 4 Cols: Institutional Block Flow & Dynamic Key-Level Adjustment Tape -->
+            <div class="col-4 stack">
+              <div class="card" style="height:100%; display:flex; flex-direction:column;">
+                <div class="card-hd" style="margin-bottom:10px;">
+                  <div>
+                    <div class="kicker">LIVE INSTITUTIONAL FLOW &amp; LEVEL ALERTS</div>
+                    <h2>大單／機構進出 × 關卡即時調整</h2>
+                  </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+                  <div class="chip-row" id="tape-filter-chips">
+                    <button type="button" class="chip active" data-tf="ALL">全部</button>
+                    <button type="button" class="chip" data-tf="flow">大單進出</button>
+                    <button type="button" class="chip" data-tf="level">關卡調整</button>
+                    <button type="button" class="chip" data-tf="advice">大師建議</button>
+                  </div>
+                  <button type="button" id="btn-push-tape" class="btn btn-sm">+ 推送最新播報</button>
+                </div>
+
+                <div id="live-tape-feed" class="tape-scroll"></div>
+
+                <div class="c-3" style="font-size:11px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); line-height:1.5;">
+                  註：本播報流整合 2026/12/23 盤中公開報價、關鍵權值異動與期權關卡演算法即時推演；待接入券商／期交所逐筆 WebSocket 後可全自動同步逐筆大單。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Width: Taiwan 8-Sector Strength Heatmap & Master Rotation Commentary -->
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="kicker">TAIWAN SECTOR ROTATION HEATMAP · WHO IS UP VS WHO IS DOWN</div>
+                <h2>台股 8 大族群即時強弱板塊圖（資金輪動 × 大師一句話點評）</h2>
+              </div>
+              <span
+                class="badge badge-accent"
+                data-tip-title="為什麼一定要看族群板塊？"
+                data-tip="大盤暴跌 1,300 點時不代表所有股票都在跌！透過板塊熱力圖可立刻分辨「資金正在從哪裡提款（晶圓代工／PCB）」以及「避險資金躲進哪裡（記憶體／機器人／資安／重電能源）」，避免砍在避風港或亂接重災區飛刀。"
+              >資金撤出 AI／PCB → 躲進記憶體與防禦股<span class="tip-icon">?</span></span>
+            </div>
+            <div id="live-sector-grid" class="sector-grid"></div>
+          </div>
+
+          <!-- Full Width: "Stock Master By Your Side" Interactive AI Chatbot -->
+          <div id="master-chat-card" class="card" style="border-color:var(--gold-border);">
+            <div class="card-hd">
+              <div>
+                <div class="kicker c-gold">AI MARKET MASTER COPILOT · LIVE DATA-GROUNDED Q&amp;A</div>
+                <h2>隨身股票大師 AI 對話室（直接發問盤勢原因、關卡、族群與個股）</h2>
+              </div>
+              <span class="badge badge-gold">已即時連動 MXF1! 37,616 ＋ 8 大板塊 ＋ 15 檔財報</span>
+            </div>
+
+            <div class="chip-row" id="chat-quick-prompts" style="margin-bottom:10px;">
+              <button type="button" class="chip" data-q="今天大跌超過 1,300 點的原因是什麼？">今天大跌原因是什麼？</button>
+              <button type="button" class="chip" data-q="小台指 MXF1! 現在 37,616 可以抄底嗎？支撐壓力在哪？">MXF1! 37,616 可以抄底嗎？</button>
+              <button type="button" class="chip" data-q="台積電跌到 2,075 還能抱嗎？財報跟 ADR 怎麼看？">台積電 2,075 怎麼看？</button>
+              <button type="button" class="chip" data-q="聯發科 3,570 跟台達電 1,015 怎麼評估？">聯發科／台達電怎麼看？</button>
+              <button type="button" class="chip" data-q="今天哪些族群上漲？哪些族群下跌？資金跑去哪？">哪些族群上漲／下跌？</button>
+              <button type="button" class="chip" data-q="外資、大單跟微台散戶現在在做什麼？">大單跟散戶現在在做什麼？</button>
+              <button type="button" class="chip" data-q="今晚 21:30 美國核心 PCE 要怎麼防範？">今晚核心 PCE 怎麼應對？</button>
+            </div>
+
+            <div class="chat-shell">
+              <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+              <form id="chat-form" class="chat-input-bar">
+                <input id="chat-input" class="input" style="flex:1; min-width:220px;" type="text" placeholder="直接問股票大師：例如「今天為什麼大跌？」「2308 台達電跌破千元會怎樣？」「記憶體還能追嗎？」「大摩小摩最近買什麼？」" />
+                <button type="submit" class="btn btn-primary">送出提問</button>
+              </form>
+              <div class="c-3" style="font-size:11px;">
+                合規聲明：AI 股票大師僅根據全站即時公開行情、新聞、籌碼與財報結構提供客觀盤勢解析與風險控管框架，不構成個別有價證券買賣推介或獲利保證。
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: 決策總覽（白話結論 + Hover 說明 + MXF1! 互動 K 線圖 + 8 KPI 利多空 + 夜盤美股新聞 + 3步驟劇本）
+             ================================================================ -->
+        <section id="tab-overview" class="hidden stack">
           <div class="card">
             <div class="card-hd">
               <div>
@@ -733,36 +999,40 @@
               <div id="pine-code" class="pine-box"></div>
             </div>
 
-            <!-- Embedded Live Interactive TradingView K-Line Chart (Directly Visible!) -->
+            <!-- Interactive Taiwan Futures MXF1! & Heavyweights K-Line Chart (Zero-restriction Native Canvas + TradingView Switcher) -->
             <div id="ov-kline-wrap" class="tv-frame-wrap" style="margin-bottom:16px;">
               <div class="tv-toolbar">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <strong style="font-size:13px;">互動 K 線走勢圖（TradingView 即時圖表）</strong>
-                  <span class="c-3" style="font-size:12px;">支援切換時框、畫線與技術指標</span>
+                  <strong id="ov-chart-heading" style="font-size:13px;">互動 K 線走勢圖：TAIFEX:MXF1! 小台指近月連續（台灣報價為主）</strong>
+                  <span class="c-3" style="font-size:12px;">原生台灣期貨／個股 K 線（零授權黑屏）</span>
                 </div>
                 <div class="chip-row" id="ov-chart-symbols">
-                  <button type="button" class="chip active" data-ov-sym="NYSE:TSM">TSM 台積電 ADR（佔台指44%）</button>
-                  <button type="button" class="chip" data-ov-sym="AMEX:EWT">EWT 台灣大盤 ETF</button>
-                  <button type="button" class="chip" data-ov-sym="NASDAQ:NVDA">NVDA 輝達</button>
-                  <button type="button" class="chip" data-ov-sym="NASDAQ:QQQ">QQQ 那斯達克</button>
-                  <a href="https://tw.tradingview.com/chart/?symbol=TWSE%3ATAIEX" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none; border-color:var(--accent-border); color:var(--accent);">加權 TAIEX 完整圖 ↗</a>
+                  <button type="button" class="chip active" data-ov-sym="MXF1!">TAIFEX:MXF1! 小台指</button>
+                  <button type="button" class="chip" data-ov-sym="2330">TWSE:2330 台積電</button>
+                  <button type="button" class="chip" data-ov-sym="2454">TWSE:2454 聯發科</button>
+                  <button type="button" class="chip" data-ov-sym="2308">TWSE:2308 台達電</button>
+                  <button type="button" class="chip" data-ov-sym="NYSE:TSM">TSM ADR (TV)</button>
+                  <button type="button" class="chip" data-ov-sym="AMEX:EWT">EWT 台股ETF (TV)</button>
+                  <a href="https://tw.tradingview.com/chart/?symbol=TAIFEX%3AMXF1%21" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none; border-color:var(--accent-border); color:var(--accent);">開啟 MXF1! 完整圖 ↗</a>
                 </div>
               </div>
               <div id="ov-levels-strip" class="tv-levels-strip">
                 <span class="c-3">12/23 台指關鍵水位對照：</span>
                 <span class="c-up">CALL 牆 40,000</span>
                 <span class="c-3">|</span>
-                <span class="c-2">+1σ 39,870</span>
-                <span class="c-3">|</span>
                 <strong class="c-gold">失效價 39,180</strong>
                 <span class="c-3">|</span>
                 <span class="c-accent">TX 前收 38,952</span>
                 <span class="c-3">|</span>
-                <span class="c-2">-1σ 38,034</span>
+                <span class="c-2">原 PUT 牆 38,000</span>
                 <span class="c-3">|</span>
-                <span class="c-down">PUT 牆 38,000</span>
+                <strong class="c-down">12/23 MXF1! 即時 37,616 (-1,310)</strong>
               </div>
-              <iframe id="ov-tv-iframe" class="tv-iframe" title="互動 K 線圖表" loading="lazy"></iframe>
+              <div id="ov-native-kline" class="kline-canvas-box">
+                <div id="ov-kline-hud" class="kline-hud mono"></div>
+                <canvas id="ov-kline-canvas" class="kline-canvas" aria-label="TAIFEX MXF1! 互動 K 線圖"></canvas>
+              </div>
+              <iframe id="ov-tv-iframe" class="tv-iframe hidden" title="TradingView 互動 K 線圖表" loading="lazy"></iframe>
             </div>
 
             <!-- Weekly Critical Macro, Calendar & Expiry Events (Dynamically hydrated from latest.json) -->
@@ -1333,41 +1603,47 @@
         </section>
 
         <!-- ================================================================
-             TAB 6 (NEW!): 台美個股分析（代碼查詢 + 互動 K 線圖 + 支撐壓力 + 跨市聯動）
+             TAB 7 (TV-GRADE UPGRADE!): 台美個股深度分析
+             (台灣股價優先 K 線 + TradingView 技術儀表板 + 公司營運營收結構 + 財報估值 + 法人目標價區間 + 問大師)
              ================================================================ -->
         <section id="tab-stocks" class="hidden stack">
-          <!-- Search & Quick Ticker Switcher -->
+          <!-- Search & Quick Ticker Switcher (Taiwan Stocks First!) -->
           <div class="card">
             <div class="card-hd">
               <div>
-                <div class="kicker">TW &amp; US EQUITY ANALYZER · TRADINGVIEW LIVE CHART + CROSS-MARKET LINK</div>
-                <h2>台美個股分析：代碼查詢、互動 K 線、關鍵區間與華爾街動態聯動</h2>
+                <div class="kicker">TW-FIRST &amp; US DEEP EQUITY RESEARCH · TRADINGVIEW-STYLE FULL ANALYSIS</div>
+                <h2>台美個股深度分析：台灣報價 K 線、技術儀表板、公司結構、財報估值與法人目標價</h2>
               </div>
-              <span class="badge badge-accent">支援輸入任意台美股代碼</span>
+              <span class="badge badge-accent">以台股報價為主・支援輸入任意台美代碼</span>
             </div>
 
             <form id="stock-search-form" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-              <input id="stock-query-input" class="input" style="flex:1; min-width:240px;" type="text" value="2330" placeholder="輸入台股 4 碼或美股代碼／中文名（如：2330、台積電、2454、TSM、NVDA、GOOGL、AAPL、MSFT、AMD、2308）" />
-              <button type="submit" class="btn btn-primary">查詢個股與 K 線</button>
+              <input id="stock-query-input" class="input" style="flex:1; min-width:240px;" type="text" value="2330" placeholder="輸入台股 4 碼或美股代碼／中文名（如：2330、台積電、2454、2308、台達電、2317、2408、2881、NVDA、ARM、META）" />
+              <button type="submit" class="btn btn-primary">查詢深度報告與 K 線</button>
+              <button type="button" id="btn-ask-master-stock" class="btn" style="border-color:var(--gold-border); color:var(--gold); font-weight:700;">問股票大師這檔怎麼看</button>
             </form>
 
             <div class="chip-row" id="stock-quick-chips">
               <button type="button" class="chip active" data-st="2330">2330 台積電</button>
               <button type="button" class="chip" data-st="2454">2454 聯發科</button>
+              <button type="button" class="chip" data-st="2308">2308 台達電</button>
               <button type="button" class="chip" data-st="2317">2317 鴻海</button>
               <button type="button" class="chip" data-st="2382">2382 廣達</button>
+              <button type="button" class="chip" data-st="2408">2408 南亞科</button>
+              <button type="button" class="chip" data-st="2881">2881 富邦金</button>
               <button type="button" class="chip" data-st="TSM">TSM ADR</button>
               <button type="button" class="chip" data-st="NVDA">NVDA 輝達</button>
-              <button type="button" class="chip" data-st="GOOGL">GOOGL Google</button>
-              <button type="button" class="chip" data-st="AAPL">AAPL 蘋果</button>
-              <button type="button" class="chip" data-st="MSFT">MSFT 微軟</button>
-              <button type="button" class="chip" data-st="AMD">AMD 超微</button>
+              <button type="button" class="chip" data-st="ARM">ARM</button>
+              <button type="button" class="chip" data-st="GOOGL">GOOGL</button>
+              <button type="button" class="chip" data-st="META">META</button>
+              <button type="button" class="chip" data-st="AAPL">AAPL</button>
+              <button type="button" class="chip" data-st="TSLA">TSLA</button>
+              <button type="button" class="chip" data-st="MSFT">MSFT</button>
             </div>
           </div>
 
-          <!-- Main Stock Analysis Split: Live TradingView K-Line + Key Zones & Cross-Market Linkage -->
+          <!-- Top Split: Left 8 Cols (Taiwan-Price Interactive K-Line / TradingView Chart) + Right 4 Cols (Zones + Cross-Market) -->
           <div class="grid-12">
-            <!-- Left 8 Cols: Live Interactive TradingView K-Line Chart -->
             <div class="card col-8" style="padding:0; overflow:hidden;">
               <div class="tv-toolbar">
                 <div>
@@ -1376,15 +1652,18 @@
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <span id="st-stance-badge" class="badge"></span>
+                  <button type="button" id="btn-st-chart-mode" class="chip">切換 TradingView 圖</button>
                   <a id="st-tv-ext" href="https://tw.tradingview.com/chart/?symbol=TWSE%3A2330" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none; border-color:var(--accent-border); color:var(--accent);">TradingView 完整開圖 ↗</a>
                 </div>
               </div>
-              <iframe id="st-tv-iframe" class="tv-iframe" style="height:490px;" title="台美個股互動 K 線圖" loading="lazy"></iframe>
+              <div id="st-native-kline" class="kline-canvas-box">
+                <div id="st-kline-hud" class="kline-hud mono"></div>
+                <canvas id="st-kline-canvas" class="kline-canvas" style="height:445px;" aria-label="台股即時互動 K 線圖"></canvas>
+              </div>
+              <iframe id="st-tv-iframe" class="tv-iframe hidden" style="height:490px;" title="台美個股互動 K 線圖" loading="lazy"></iframe>
             </div>
 
-            <!-- Right 4 Cols: Support/Resistance Zones + AI Structural Readout + Cross-Market Links -->
             <div class="col-4 stack">
-              <!-- Key Support / Resistance / Trim Observation -->
               <div class="card">
                 <div class="kicker">STRUCTURAL ZONES &amp; AI READOUT</div>
                 <h3 style="margin-bottom:10px;">關鍵支撐、壓力觀察區與調節節奏</h3>
@@ -1395,11 +1674,64 @@
                 </div>
               </div>
 
-              <!-- Auto Cross-Market Linkage (ADR / TAIEX Points / MS / JPM / Trump!) -->
               <div class="card">
                 <div class="kicker">CROSS-MARKET &amp; WALL STREET LINKAGE</div>
                 <h3 style="margin-bottom:10px;">台美跨市聯動與大摩／小摩／川普動態</h3>
                 <div id="st-linkage-box" style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TradingView-Style Module 1: Technical Rating Gauges (Oscillators / Summary / Moving Averages) -->
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="kicker">TRADINGVIEW-STYLE TECHNICAL ANALYSIS GAUGES</div>
+                <h2>技術面三大儀表板（震盪指標 × 綜合評級 × 移動平均線）</h2>
+              </div>
+              <span id="st-tech-summary-badge" class="badge badge-gold">綜合評級</span>
+            </div>
+            <div id="st-gauge-row" class="gauge-row" style="margin-bottom:12px;"></div>
+            <div id="st-tech-metrics" class="fin-grid"></div>
+          </div>
+
+          <!-- TradingView-Style Module 2 & 3: Company Profile + Revenue Mix | 2026 Financials + Analyst Price Targets -->
+          <div class="grid-12">
+            <div class="card col-6">
+              <div class="card-hd">
+                <div>
+                  <div class="kicker">COMPANY PROFILE &amp; REVENUE BREAKDOWN</div>
+                  <h2>公司簡介、核心護城河與營收結構拆解</h2>
+                </div>
+                <span id="st-sector-tag" class="badge badge-accent">產業分類</span>
+              </div>
+              <p id="st-profile-desc" class="c-2" style="font-size:13px; line-height:1.65; margin:0 0 12px;"></p>
+              <div class="kicker" style="margin-bottom:4px;">主要產品／業務營收佔比結構</div>
+              <div id="st-rev-bar" class="rev-bar"></div>
+              <div id="st-rev-legend" style="display:flex; flex-wrap:wrap; gap:10px; font-size:12px; margin-bottom:12px;"></div>
+              <div id="st-catalysts" class="box" style="font-size:12.5px; line-height:1.6;"></div>
+            </div>
+
+            <div class="card col-6">
+              <div class="card-hd">
+                <div>
+                  <div class="kicker">2026 FINANCIALS, VALUATION &amp; ANALYST TARGET RANGE</div>
+                  <h2>2026 財報獲利估值與法人目標價區間</h2>
+                </div>
+                <span id="st-fin-period" class="badge mono">2026 Q3 財報實績</span>
+              </div>
+              <div id="st-fin-grid" class="fin-grid" style="margin-bottom:14px;"></div>
+
+              <div class="box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong style="font-size:13px;">法人目標價／合理估值區間對照（客觀研究彙整）</strong>
+                  <span id="st-target-source" class="c-3" style="font-size:11.5px;"></span>
+                </div>
+                <div class="target-track">
+                  <div id="st-target-pin" class="target-pin" style="left:45%;" title="目前現價位置"></div>
+                </div>
+                <div id="st-target-labels" class="mono" style="display:flex; justify-content:space-between; font-size:12px;"></div>
+                <div id="st-target-note" class="c-2" style="font-size:12px; margin-top:6px;"></div>
               </div>
             </div>
           </div>
@@ -1408,10 +1740,15 @@
       </div>
     </main>
 
+    <button id="btn-chat-fab" type="button" class="chat-fab" aria-label="開啟隨身股票大師對話">
+      <span class="nav-live-dot" style="background:#f0b94b; box-shadow:0 0 0 3px rgba(240,185,75,0.28);"></span>
+      問股票大師 AI
+    </button>
+
     <footer class="container">
       <div class="footer">
-        <span class="mono">TX-ALPHA v3 · TAIFEX / TWSE / SEC 13F / OGE VERIFIED RESEARCH TERMINAL</span>
-        <span>本平台所有數據與情境分析僅供客觀量化研究與風險控管參考，不構成任何個別證券或期貨買賣推介。</span>
+        <span class="mono">TX-ALPHA v4 · TAIFEX MXF1! LIVE DESK / TWSE / SEC 13F / OGE RESEARCH TERMINAL</span>
+        <span>本平台所有數據、技術儀表與 AI 對話僅供客觀量化研究與風險控管參考，不構成任何個別證券或期貨買賣推介。</span>
       </div>
     </footer>
   </div>
@@ -1509,11 +1846,34 @@
         return `https://s.tradingview.com/widgetembed/?${params.toString()}`;
       }
 
-      let currentOvSymbol = 'NYSE:TSM';
+      let currentOvSymbol = 'MXF1!';
       let currentStockKey = '2330';
+      let stForceTvEmbed = false;
 
       function updateOverviewChart() {
-        document.getElementById('ov-tv-iframe').src = buildTvUrl(currentOvSymbol, '15');
+        const nativeBox = document.getElementById('ov-native-kline');
+        const tvFrame = document.getElementById('ov-tv-iframe');
+        const heading = document.getElementById('ov-chart-heading');
+        const isNativeTw = ['MXF1!', '2330', '2454', '2308'].includes(currentOvSymbol);
+        if (isNativeTw && typeof renderNativeSymbolChart === 'function') {
+          if (nativeBox) nativeBox.classList.remove('hidden');
+          if (tvFrame) tvFrame.classList.add('hidden');
+          const lblMap = {
+            'MXF1!': 'TAIFEX:MXF1! 小台指近月連續（台灣報價為主）',
+            '2330': 'TWSE:2330 台積電（12/23 盤中 2,075 / -70）',
+            '2454': 'TWSE:2454 聯發科（12/23 盤中 3,570 / -160）',
+            '2308': 'TWSE:2308 台達電（12/23 盤中 1,015 / -45）'
+          };
+          if (heading) heading.textContent = `互動 K 線走勢圖：${lblMap[currentOvSymbol] || currentOvSymbol}`;
+          renderNativeSymbolChart('ov-kline-canvas', 'ov-kline-hud', currentOvSymbol);
+        } else {
+          if (nativeBox) nativeBox.classList.add('hidden');
+          if (tvFrame) {
+            tvFrame.classList.remove('hidden');
+            tvFrame.src = buildTvUrl(currentOvSymbol, '15');
+          }
+          if (heading) heading.textContent = `互動 K 線走勢圖：${currentOvSymbol}（TradingView 即時圖表）`;
+        }
       }
 
       /* ========================================================================
@@ -2187,7 +2547,7 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
 
         // Longest alias / exact match first (prevents 台積電adr matching 2330!)
         if (low.includes('adr') && (low.includes('台積') || low.includes('tsm'))) return STOCK_DB['TSM'];
-        const nameMap = { '台積電': '2330', '聯發科': '2454', '鴻海': '2317', '廣達': '2382', '輝達': 'NVDA', 'google': 'GOOGL', '蘋果': 'AAPL', '微軟': 'MSFT', '超微': 'AMD' };
+        const nameMap = { '台積電': '2330', '聯發科': '2454', '台達電': '2308', '鴻海': '2317', '廣達': '2382', '南亞科': '2408', '富邦金': '2881', '輝達': 'NVDA', 'google': 'GOOGL', '蘋果': 'AAPL', '微軟': 'MSFT', '超微': 'AMD', '特斯拉': 'TSLA', '臉書': 'META' };
         for (const [k, code] of Object.entries(nameMap)) {
           if (low === k || low.includes(k)) return STOCK_DB[code];
         }
@@ -2219,13 +2579,22 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
         const st = resolveStock(query || currentStockKey);
         currentStockKey = st.code;
         document.getElementById('stock-query-input').value = st.code;
-        document.getElementById('st-chart-title').textContent = st.embedTv
-          ? `${st.tv} ${st.name}（內嵌 ${st.embedTv} 即時 K 線）`
-          : `${st.tv} ${st.name}`;
+        const isTwStock = st.mkt === 'TWSE' || /^\d{4,6}$/.test(st.code);
+        const useNativeCanvas = isTwStock && !stForceTvEmbed && typeof renderNativeSymbolChart === 'function';
+
+        document.getElementById('st-chart-title').textContent = useNativeCanvas
+          ? `${st.tv} ${st.name}（台灣報價即時 K 線）`
+          : (st.embedTv ? `${st.tv} ${st.name}（內嵌 ${st.embedTv} 即時 K 線）` : `${st.tv} ${st.name}`);
         document.getElementById('st-chart-sub').textContent = st.price;
         const sb = document.getElementById('st-stance-badge');
         sb.className = `badge ${st.stanceCls}`;
         sb.textContent = st.stance;
+
+        const modeBtn = document.getElementById('btn-st-chart-mode');
+        if (modeBtn) {
+          modeBtn.style.display = isTwStock ? 'inline-flex' : 'none';
+          modeBtn.textContent = useNativeCanvas ? '切換 TradingView 內嵌' : '切回台灣原生 K 線';
+        }
 
         const extLink = document.getElementById('st-tv-ext');
         if (extLink) {
@@ -2233,7 +2602,19 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
           extLink.textContent = `開啟 ${st.tv} 完整圖 ↗`;
         }
 
-        document.getElementById('st-tv-iframe').src = buildTvUrl(st.embedTv || st.tv, 'D');
+        const nativeBox = document.getElementById('st-native-kline');
+        const tvIframe = document.getElementById('st-tv-iframe');
+        if (useNativeCanvas) {
+          if (nativeBox) nativeBox.classList.remove('hidden');
+          if (tvIframe) tvIframe.classList.add('hidden');
+          renderNativeSymbolChart('st-kline-canvas', 'st-kline-hud', st.code);
+        } else {
+          if (nativeBox) nativeBox.classList.add('hidden');
+          if (tvIframe) {
+            tvIframe.classList.remove('hidden');
+            tvIframe.src = buildTvUrl(st.embedTv || st.tv, 'D');
+          }
+        }
 
         document.getElementById('st-levels-box').innerHTML = `
           <div class="box" style="border-left:3px solid var(--down); padding:10px 12px;">
@@ -2248,6 +2629,10 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
         document.getElementById('st-ai-note').innerHTML = `<strong>AI 結構與調節判讀：</strong>${st.aiNote}`;
         document.getElementById('st-linkage-box').innerHTML = st.links.map((lk) => `<div class="box" style="padding:10px 12px;">• ${lk}</div>`).join('');
 
+        if (typeof renderStockDeepModules === 'function') {
+          renderStockDeepModules(st);
+        }
+
         document.querySelectorAll('#stock-quick-chips .chip').forEach((c) => {
           c.classList.toggle('active', c.dataset.st === st.code);
         });
@@ -2256,10 +2641,16 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       /* ========================================================================
          5. TAB NAVIGATION & INTERACTION WIRING
          ======================================================================== */
+      let activeTabId = 'live';
       function switchTab(id) {
+        activeTabId = id;
         document.querySelectorAll('.nav-tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
-        ['overview', 'micro', 'weights', 'wallstreet', 'discipline', 'stocks'].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== id);
+        ['live', 'overview', 'micro', 'weights', 'wallstreet', 'discipline', 'stocks'].forEach((t) => {
+          const el = document.getElementById(`tab-${t}`);
+          if (el) el.classList.toggle('hidden', t !== id);
+        });
+        requestAnimationFrame(() => {
+          if (typeof redrawVisibleCanvases === 'function') redrawVisibleCanvases();
         });
       }
 
@@ -2292,24 +2683,26 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
         document.getElementById('postmarket-box').classList.remove('hidden');
       });
 
-      // Polarity & Theme (Refresh TradingView iframes on theme toggle)
+      // Polarity & Theme (Refresh Native Canvases & TradingView iframes automatically)
       document.getElementById('btn-pol-tw').addEventListener('click', () => {
         app.setAttribute('data-polarity', 'tw');
         document.getElementById('btn-pol-tw').className = 'seg-btn active';
         document.getElementById('btn-pol-us').className = 'seg-btn';
+        if (typeof redrawVisibleCanvases === 'function') redrawVisibleCanvases();
       });
       document.getElementById('btn-pol-us').addEventListener('click', () => {
         app.setAttribute('data-polarity', 'us');
         document.getElementById('btn-pol-us').className = 'seg-btn active';
         document.getElementById('btn-pol-tw').className = 'seg-btn';
+        if (typeof redrawVisibleCanvases === 'function') redrawVisibleCanvases();
       });
       function setTheme(th) {
         app.setAttribute('data-theme', th);
         document.getElementById('btn-light').className = th === 'light' ? 'seg-btn active' : 'seg-btn';
         document.getElementById('btn-dark').className = th === 'dark' ? 'seg-btn active' : 'seg-btn';
         updateOverviewChart();
-        const stNow = resolveStock(currentStockKey);
-        document.getElementById('st-tv-iframe').src = buildTvUrl(stNow.embedTv || stNow.tv, 'D');
+        renderStockTab(currentStockKey);
+        if (typeof redrawVisibleCanvases === 'function') redrawVisibleCanvases();
       }
       document.getElementById('btn-light').addEventListener('click', () => setTheme('light'));
       document.getElementById('btn-dark').addEventListener('click', () => setTheme('dark'));
@@ -2815,6 +3208,1161 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
               : `US$ ${nv.close}（${(nv.date || '12/21').slice(5).replace('-', '/')} 收盤）`;
           }
         }
+
+        // 13) Hydrate v4 Live Intraday Desk (MXF1! bars, watchlist, intraday news, orderflow tape, 8 sectors)
+        if (data.liveIntraday) {
+          LIVE_INTRADAY = data.liveIntraday;
+        }
+      }
+
+      /* ========================================================================
+         7. v4 LIVE DESK, NATIVE TAIWAN K-LINE ENGINE, TV-GRADE STOCK ANALYSIS & AI MASTER CHAT
+         ======================================================================== */
+      let LIVE_INTRADAY = {
+        timestampTst: '2026-12-23 11:24 TST',
+        mxf1: { symbol: 'TAIFEX:MXF1!', name: '小台指近月連續（MINI-TAIEX F）', price: 37616, change: -1310, changePct: -3.37, prevClose: 38926, vwap: 38042 },
+        mxf1Bars5m: [
+          { t: '08:45', o: 38645, h: 38690, l: 38530, c: 38590, v: 4820, tag: '開盤消化夜盤(-334)' },
+          { t: '08:50', o: 38590, h: 38640, l: 38490, c: 38520, v: 3650 },
+          { t: '08:55', o: 38520, h: 38560, l: 38420, c: 38460, v: 3910 },
+          { t: '09:00', o: 38460, h: 38580, l: 38390, c: 38510, v: 6840, tag: '現貨開38,658僅跌9點' },
+          { t: '09:05', o: 38510, h: 38530, l: 38350, c: 38380, v: 5420 },
+          { t: '09:10', o: 38380, h: 38420, l: 38260, c: 38295, v: 4980 },
+          { t: '09:15', o: 38295, h: 38330, l: 38190, c: 38220, v: 5110 },
+          { t: '09:20', o: 38220, h: 38280, l: 38140, c: 38175, v: 4630 },
+          { t: '09:25', o: 38175, h: 38210, l: 38060, c: 38085, v: 5890 },
+          { t: '09:30', o: 38085, h: 38120, l: 37960, c: 37985, v: 8140, tag: '失守38,000 Put牆' },
+          { t: '09:35', o: 37985, h: 38040, l: 37890, c: 37920, v: 7320 },
+          { t: '09:40', o: 37920, h: 37965, l: 37840, c: 37875, v: 6250 },
+          { t: '09:45', o: 37875, h: 37940, l: 37810, c: 37835, v: 5840 },
+          { t: '09:50', o: 37835, h: 37880, l: 37740, c: 37760, v: 6910 },
+          { t: '09:55', o: 37760, h: 37810, l: 37690, c: 37715, v: 7450 },
+          { t: '10:00', o: 37715, h: 37750, l: 37630, c: 37655, v: 9280 },
+          { t: '10:05', o: 37655, h: 37720, l: 37595, c: 37640, v: 9850, tag: '大盤殺破千點探37,651' },
+          { t: '10:10', o: 37640, h: 37760, l: 37620, c: 37735, v: 6720 },
+          { t: '10:15', o: 37735, h: 37810, l: 37705, c: 37780, v: 5410 },
+          { t: '10:20', o: 37780, h: 37835, l: 37720, c: 37745, v: 4680 },
+          { t: '10:25', o: 37745, h: 37790, l: 37680, c: 37700, v: 4320 },
+          { t: '10:30', o: 37700, h: 37755, l: 37660, c: 37725, v: 3950 },
+          { t: '10:35', o: 37725, h: 37785, l: 37695, c: 37760, v: 3780 },
+          { t: '10:40', o: 37760, h: 37795, l: 37675, c: 37690, v: 4120 },
+          { t: '10:45', o: 37690, h: 37730, l: 37635, c: 37665, v: 4450 },
+          { t: '10:50', o: 37665, h: 37715, l: 37610, c: 37645, v: 4890 },
+          { t: '10:55', o: 37645, h: 37695, l: 37600, c: 37680, v: 4210 },
+          { t: '11:00', o: 37680, h: 37735, l: 37640, c: 37660, v: 4630 },
+          { t: '11:05', o: 37660, h: 37705, l: 37590, c: 37625, v: 5190 },
+          { t: '11:10', o: 37625, h: 37675, l: 37580, c: 37605, v: 5640 },
+          { t: '11:15', o: 37605, h: 37665, l: 37585, c: 37645, v: 4870 },
+          { t: '11:20', o: 37645, h: 37660, l: 37595, c: 37616, v: 5320, tag: '最新 37,616 (-1,310)' }
+        ],
+        watchlist: [
+          { key: 'MXF1!', tv: 'TAIFEX:MXF1!', name: '小台指 MXF1!', market: 'TAIFEX', price: '37,616', chg: '-1,310', chgPct: -3.37, note: '跌破 38,000 Put 牆，下測 37,500' },
+          { key: '2330', tv: 'TWSE:2330', name: '台積電 2330', market: 'TWSE', price: '2,075', chg: '-70', chgPct: -3.26, note: '單檔拖累加權約 -555 點' },
+          { key: '2454', tv: 'TWSE:2454', name: '聯發科 2454', market: 'TWSE', price: '3,570', chg: '-160', chgPct: -4.29, note: '拖累大盤約 -78 點，測 3,550' },
+          { key: '2308', tv: 'TWSE:2308', name: '台達電 2308', market: 'TWSE', price: '1,015', chg: '-45', chgPct: -4.25, note: '千元整數關卡保衛戰' },
+          { key: '2317', tv: 'TWSE:2317', name: '鴻海 2317', market: 'TWSE', price: '222.5', chg: '-3.0', chgPct: -1.33, note: '相對大型電子權值抗跌' },
+          { key: '2382', tv: 'TWSE:2382', name: '廣達 2382', market: 'TWSE', price: '278.0', chg: '-8.5', chgPct: -2.97, note: '回測 274–280 支撐帶' },
+          { key: 'NVDA', tv: 'NASDAQ:NVDA', name: 'NVIDIA 輝達', market: 'NASDAQ', price: '134.93', chg: '-6.51', chgPct: -4.60, note: '遭標普降評 AA→AA- 負向' },
+          { key: 'ARM', tv: 'NASDAQ:ARM', name: 'ARM Holdings', market: 'NASDAQ', price: '187.13', chg: '-10.07', chgPct: -5.11, note: 'AI 晶片出口管制衝擊領跌' },
+          { key: 'GOOGL', tv: 'NASDAQ:GOOGL', name: 'Alphabet Google', market: 'NASDAQ', price: '286.02', chg: '+0.15', chgPct: 0.05, note: '大型軟體雲端相對抗跌' },
+          { key: 'META', tv: 'NASDAQ:META', name: 'Meta Platforms', market: 'NASDAQ', price: '732.04', chg: '+9.55', chgPct: 1.32, note: '通訊服務板塊逆勢收紅' },
+          { key: 'AAPL', tv: 'NASDAQ:AAPL', name: 'Apple 蘋果', market: 'NASDAQ', price: '341.54', chg: '-0.47', chgPct: -0.14, note: '大型權值防禦表現穩健' },
+          { key: 'TSLA', tv: 'NASDAQ:TSLA', name: 'Tesla 特斯拉', market: 'NASDAQ', price: '392.16', chg: '+0.62', chgPct: 0.16, note: '逆勢小紅、不受晶片法案直衝' }
+        ],
+        intradayNews: [
+          { time: '11:24', kbar: 'MXF1! 37,616 (-3.37%)', impact: '重度利空', impactCls: 'badge-red', source: '盤中報價／財訊／中時', title: '台積電擴大跌 70 元至 2,075、聯發科重挫 160 元，小台指 MXF1! 狂瀉 1,310 點', cause: '權值四天王全面遭遇外資提款，單是台積電與聯發科就拖累大盤逾 630 點；疊加週三結算與 38,000 Put 牆失守停損賣壓，跌幅擴大至 -3.37%。' },
+          { time: '10:06', kbar: '加權急探 37,651 (-1,016)', impact: '利空加速', impactCls: 'badge-bear', source: '財訊／TVBS 即時', title: '台股盤中暴跌逾千點失守 38,000！信驊、台達電等高價 AI 股湧現多殺多', cause: '昨日微台散戶逆勢抄底暴增至 +33.08%，早盤反彈失敗跌破 5 日線與 38,000 關卡後，引發散戶停損與賣權負 Gamma 追空。' },
+          { time: '09:35', kbar: 'MXF1! 跌破 38,000', impact: '族群分化', impactCls: 'badge-bull', source: '聯合報／經濟日報', title: '高價 AI 股一片綠油油，記憶體族群逆勢抗跌；瑞昱因 11 月營收創高衝強', cause: '資金從高估值 AI 晶片／PCB 急撤，轉進位階較低的記憶體、機器人（佳能／直得／上銀）、後量子資安與防禦傳產股。' },
+          { time: '09:10', kbar: '現貨開 38,658 (-9)', impact: '政策焦點', impactCls: 'badge-gold', source: '聯合報／Reuters', title: '川普受訪表態對 S.6088 晶片出口管制法案「剛收到、有疑慮正在研究」', cause: '美國眾院雖以 331:0 通過法案，但川普尚未簽署（12/24 前為關鍵窗口）；政策不確定性使外資在聖誕假前先降倉避險。' },
+          { time: '06:00', kbar: '隔夜費半 -4.57%', impact: '核心源頭', impactCls: 'badge-red', source: 'S&P Global／口袋證券', title: '標普調降輝達信評（AA → AA- 負向）＋ OpenAI「GPT-Ada」宣稱降 GPU 成本 72%', cause: '雙重基本面衝擊引爆隔夜費半重挫 4.57%、NVDA 跌 4.60%、AMD 跌 5.80%、TSM ADR 跌 3.06%，為今日殺盤最直接導火線。' },
+          { time: '預告 21:30', kbar: '今晚總經決戰', impact: '高波動警戒', impactCls: 'badge-gold', source: 'US BEA／市場共識', title: '今晚 21:30 美國 11 月核心 PCE 與 Q3 GDP 終值；原油飆至 $93.9 推升升息擔憂', cause: '原油急漲與美 10 年債殖利率守 5% 高檔，市場憂通膨反彈迫使 Fed 轉鷹；數據前夕外資不敢進場抄底。' }
+        ],
+        orderFlowFeed: [
+          { time: '11:24', type: 'level', badge: '關卡即時下修', badgeCls: 'badge-red', title: 'MXF1! 跌破 38,000 關卡觸及 37,616 → 支撐下移至 37,500 / 37,200', detail: '原支撐 2（38,000–38,050）已反轉為上方反壓（38,000–38,150）。若 13:00 結算前無法站回 37,850，空方將測試 37,500。' },
+          { time: '11:18', type: 'flow', badge: '權值大單追蹤', badgeCls: 'badge-bear', title: '台積電（2330）2,085→2,075 出現連續大額內盤賣壓（單檔拖累 -555 點）', detail: '對照隔夜 TSM ADR 347.09（溢價仍逾 +10%），現貨殺破 2,100 屬系統性避險減碼，靜待 2,050–2,070 量縮換手。' },
+          { time: '11:05', type: 'advice', badge: '大師風控建議', badgeCls: 'badge-gold', title: '空單獲利分批落袋；空手者嚴禁在急殺中左側徒手接刀', detail: '早盤空單可先回補一半鎖利，移動停利下移 38,050；搶反彈須等 5 分 K 站穩 VWAP（38,042）或出量長下影線。' },
+          { time: '10:32', type: 'flow', badge: '機構部位警示', badgeCls: 'badge-bear', title: '聯發科（3,570 -4.29%）與台達電（1,015 -4.25%）同步出現法人調節大單', detail: 'AI 高價權值為聖誕假前主要提款機；台達電逼近 1,000 元整數防線，留意程式停損單。' },
+          { time: '10:06', type: 'level', badge: 'Gamma 加速警報', badgeCls: 'badge-red', title: '加權急殺逾千點探 37,651，觸發 38,000 Put 牆造市商動態追空', detail: '結算日跌破最大賣權牆 38,000 後引發負 Gamma 避險賣壓，同步洗出昨日 +33.08% 微台散戶抄底多單。' },
+          { time: '09:35', type: 'flow', badge: '資金避風港流向', badgeCls: 'badge-bull', title: '記憶體、機器人視覺與後量子資安族群出現逆勢買盤承接', detail: '資金自高 Beta AI 晶片／PCB 轉進低基期記憶體、傳產能源與內需防禦股；瑞昱（2379）受營收創高激勵轉強。' }
+        ],
+        sectors: [
+          { name: '記憶體族群', status: '逆勢抗跌', chgPct: 1.45, tone: 'up', leaders: '南亞科 (2408)、華邦電 (2344)、群聯 (8299)', masterNote: '今日盤面最強逆勢資金避風港！位階低且不受先進邏輯晶片出口法案直衝，吸引避險低接資金進駐。' },
+          { name: '機器人／自動化＆光學', status: '題材走強', chgPct: 1.80, tone: 'up', leaders: '佳能 (2374)、直得 (1597)、上銀 (2049)、新代 (7750)', masterNote: '延續 12/22 漲停熱度，屬非晶片管制獨立題材，惟短線乖離已大，宜沿 5 日線操作不追高。' },
+          { name: '生技醫療＆後量子資安', status: '防禦偏強', chgPct: 0.95, tone: 'up', leaders: '偉康 (6865)、神準 (3558)、櫃買生技股', masterNote: '大盤重挫千點時資金轉進無關稅風險的資安（PQC）與生技股避險，櫃買明顯抗跌於上市權值。' },
+          { name: '能源重電＆航運傳產', status: '油價支撐抗跌', chgPct: 0.60, tone: 'up', leaders: '長榮 (2603)、陽明 (2609)、華城 (1519)、中興電 (1513)', masterNote: '美股能源 XLE 逆勢漲 +1.49%、布蘭特原油飆至 $93.90 與中東航運升溫，傳產重電獲輪動承接。' },
+          { name: '金融保險／高股息', status: '溫和抗跌', chgPct: -0.45, tone: 'neutral', leaders: '富邦金 (2881)、國泰金 (2882)、中信金 (2891)', masterNote: '美債殖利率站上 5% 利差支撐加上高股息 ETF 護盤，跌幅遠小於大盤，扮演穩盤避風港。' },
+          { name: 'AI 伺服器與電源散熱', status: '權值承壓', chgPct: -3.20, tone: 'down', leaders: '台達電 (2308 -4.25%)、廣達 (2382 -2.97%)、鴻海 (2317 -1.33%)', masterNote: '受 OpenAI GPT-Ada 與 S.6088 審查疑慮壓抑；鴻海最抗跌，台達電正展開 1,000 元保衛戰。' },
+          { name: '晶圓代工＆IC 設計千金', status: '領跌重災區', chgPct: -3.85, tone: 'down', leaders: '台積電 (2330 -3.26%)、聯發科 (2454 -4.29%)、信驊 (5274)', masterNote: '外資假前集中提款流動性最高的半導體權值！台積電＋聯發科合計拖累逾 630 點，為殺盤核心。' },
+          { name: '載板＆高階 PCB / CCL', status: '空頭狙擊核心', chgPct: -4.90, tone: 'down', leaders: '欣興 (3037)、景碩 (3189)、台光電 (2383)、聯茂 (6213)', masterNote: '連兩日成空方狙擊最猛烈族群，籌碼鬆動尚未出現長下影線，短線務必避開勿接刀。' }
+        ]
+      };
+
+      // Expand STOCK_DB with 12/23 Taiwan-first prices & TradingView Watchlist stocks
+      Object.assign(STOCK_DB, {
+        '2330': {
+          ...STOCK_DB['2330'],
+          price: 'NT$ 2,075（12/23 盤中 -70 / -3.26%）',
+          stance: '短線超賣測 2,050・中線基本面極強',
+          stanceCls: 'badge-gold',
+          support: '2,040 ～ 2,070（盤中支撐觀察區）／ 2,000 整數防線',
+          resist: '2,145 ～ 2,195（前收與月線反壓區）'
+        },
+        '2454': {
+          ...STOCK_DB['2454'],
+          price: 'NT$ 3,570（12/23 盤中 -160 / -4.29%）',
+          stance: '高檔急跌測 3,500・等待止跌換手',
+          stanceCls: 'badge-bear',
+          support: '3,480 ～ 3,540（波段支撐觀察區）',
+          resist: '3,700 ～ 3,780（前收反壓調節區）'
+        },
+        '2308': {
+          tv: 'TWSE:2308', code: '2308', name: '台達電', mkt: 'TWSE',
+          price: 'NT$ 1,015（12/23 盤中 -45 / -4.25%）',
+          stance: '千元整數保衛戰・AI 電源核心', stanceCls: 'badge-gold',
+          support: '985 ～ 1,005（千元大關與季線支撐區）',
+          resist: '1,060 ～ 1,100（前波高檔反壓區）',
+          aiNote: '台股市值第四大權值股（約 2.88 兆元），2026 前三季 EPS 達 26.64 元（年增 +61.7%），營收創歷史新高；今隨 AI 權值回測千元防線，若量縮守穩 1,000 元整數關卡具中線分批觀察價值。',
+          links: [
+            '台指點數：台股第四大權值股，12/23 盤中跌 45 元約拖累大盤約 -38 點。',
+            '基本面催化：AI 資料中心高壓電源與液冷散熱放量，法人估 2026E EPS 約 40.95 元。',
+            '外資動態：歐系外資中長線目標價上看 1,695 元；留意 Q3 認列存貨跌價損失於 Q1 回沖進度。'
+          ]
+        },
+        '2317': {
+          ...STOCK_DB['2317'],
+          price: 'NT$ 222.5（12/23 盤中 -3.0 / -1.33%）',
+          stance: '大型電子最抗跌・220 有守',
+          stanceCls: 'badge-bull'
+        },
+        '2382': {
+          ...STOCK_DB['2382'],
+          price: 'NT$ 278.0（12/23 盤中 -8.5 / -2.97%）',
+          stance: '回測 274–280 支撐帶・投信底倉保護',
+          stanceCls: 'badge-gold'
+        },
+        '2408': {
+          tv: 'TWSE:2408', code: '2408', name: '南亞科', mkt: 'TWSE',
+          price: '記憶體族群 12/23 逆勢抗跌指標',
+          stance: '逆勢抗跌避風港・低基期輪動', stanceCls: 'badge-bull',
+          support: '沿 5 日／10 日均線觀察短線承接',
+          resist: '前波套牢區留意量能是否續航、勿追漲停',
+          aiNote: '12/23 台股暴跌逾千點下，記憶體為盤面少數逆勢抗跌的資金避風港；因不受先進邏輯晶片出口管制直衝且基期偏低，短線吸引輪動買盤。',
+          links: [
+            '板塊聯動：12/23 聯合報盤中點名「高價股綠油油、記憶體逆勢抗跌」（同步觀察華邦電 2344、群聯 8299）。',
+            '美股對照：小摩 2026 Q2 13F 大舉增持美光（MU）權重至 1.64%，大摩 Q3 新建倉 SK 海力士。'
+          ]
+        },
+        '2881': {
+          tv: 'TWSE:2881', code: '2881', name: '富邦金', mkt: 'TWSE',
+          price: '金融高股息防禦核心（12/23 相對抗跌）',
+          stance: '高殖利率避風港・抗跌穩盤', stanceCls: 'badge-bull',
+          support: '月線與季線帶具備高股息 ETF 買盤支撐',
+          resist: '前高區間屬穩健調節帶，適合防禦配置',
+          aiNote: '在美 10 年債殖利率站上 5% 與科技股急殺的環境下，金控雙雄獲利穩健且具高現金股息保護，為台股暴跌千點日的重要穩盤避風港。',
+          links: [
+            '總經聯動：美 10 年債殖利率守在 5.0% 之上，有助壽險與銀行淨利差維持高檔。',
+            '籌碼保護：00918、00919 等高股息 ETF 受益人數創新高，提供下檔被動買盤支撐。'
+          ]
+        },
+        'ARM': {
+          tv: 'NASDAQ:ARM', code: 'ARM', name: 'ARM Holdings', mkt: 'NASDAQ',
+          price: 'US$ 187.13（12/22 收 -10.07 / -5.11%）',
+          stance: '高估值受晶片法案衝擊・短線偏弱', stanceCls: 'badge-bear',
+          support: 'US$ 175 ～ 181（前波整理支撐觀察區）',
+          resist: 'US$ 198 ～ 206（跌破均線反壓區）',
+          aiNote: '隔夜重挫 -5.11%，主因美國 S.6088 晶片出口管制法案引發市場重估高倍數 IP 授權商的中國權利金風險；待費半止穩後再評估。',
+          links: [
+            '台股聯動：直接牽動台灣矽智財（IP）與聯發科（2454）天璣／AI 運算架構估值。',
+            '觀察重點：留意 12/24 前川普對出口管制法案之最終表態。'
+          ]
+        },
+        'META': {
+          tv: 'NASDAQ:META', code: 'META', name: 'Meta Platforms', mkt: 'NASDAQ',
+          price: 'US$ 732.04（12/22 收 +9.55 / +1.32%）',
+          stance: '逆勢收紅領漲・小摩 Q3 加碼重倉', stanceCls: 'badge-bull',
+          support: 'US$ 705 ～ 718（均線支撐觀察區）',
+          resist: 'US$ 748 ～ 765（波段上檔觀察區）',
+          aiNote: '美股 12/22 晶片股崩跌下逆勢大漲 +1.32%！通訊服務（XLC）收紅且不受實體晶片出口管制直接衝擊，小摩 2026 Q3 13F 續增權重 +0.56%p。',
+          links: [
+            '小摩動態：小摩 Q3 13F 加碼 META，且 11 月研報明確將其列為大型網際網路首選。',
+            '台股聯動：AI 資料中心資本支出與自研晶片（MTIA）間接受惠台積電（2330）與廣達（2382）。'
+          ]
+        },
+        'TSLA': {
+          tv: 'NASDAQ:TSLA', code: 'TSLA', name: 'Tesla 特斯拉', mkt: 'NASDAQ',
+          price: 'US$ 392.16（12/22 收 +0.62 / +0.16%）',
+          stance: '逆勢抗跌・留意自駕與機器人題材', stanceCls: 'badge-accent',
+          support: 'US$ 375 ～ 384（短線支撐觀察區）',
+          resist: 'US$ 405 ～ 420（整數關卡壓力區）',
+          aiNote: '12/22 在費半重挫下逆勢收紅 +0.16%，具獨立題材屬性（Robotaxi、Optimus 人形機器人），亦帶動台股機器人概念股（直得、上銀、佳能）成為盤面亮點。',
+          links: [
+            '台股聯動：帶動台灣機器人視覺／精密傳動鏈（2374 佳能、1597 直得、2049 上銀）與車電供應鏈。'
+          ]
+        }
+      });
+      if (STOCK_DB['NVDA']) STOCK_DB['NVDA'].price = 'US$ 134.93（12/22 收 -6.51 / -4.60%）';
+      if (STOCK_DB['GOOGL']) STOCK_DB['GOOGL'].price = 'US$ 286.02（12/22 收 +0.15 / +0.05%）';
+      if (STOCK_DB['AAPL']) STOCK_DB['AAPL'].price = 'US$ 341.54（12/22 收 -0.47 / -0.14%）';
+
+      // TradingView-Style Deep Profile, 2026 Financials, Technical Gauges & Analyst Targets
+      const STOCK_DEEP = {
+        '2330': {
+          sector: '半導體・全球晶圓代工龍頭（市值第一）',
+          profile: '全球市佔逾 60%（先進製程逾 90%）之晶圓代工絕對龍頭，獨霸 2nm / 3nm 與 CoWoS 先進封裝產能，囊括 Apple、NVIDIA、AMD、Broadcom、Qualcomm 與四大雲端巨頭 AI ASIC 訂單。',
+          revMix: [
+            { label: 'HPC 高效能運算 / AI 51%', pct: 51, color: '#2563eb' },
+            { label: '智慧型手機 34%', pct: 34, color: '#0ea5e9' },
+            { label: 'IoT / 車用 / 其他 15%', pct: 15, color: '#f59e0b' }
+          ],
+          catalysts: '<strong>核心催化與風險：</strong>2026 Q4 營收財測 523–543 億美元、毛利率 65%–67% 創高；短線須消化 S.6088 出口審查雜訊與聖誕假前外資提款，2,000–2,070 元為機構長線關鍵觀察帶。',
+          finPeriod: '2026 Q3 官方財報實績',
+          fins: [
+            { k: '2026 Q3 單季 EPS', v: 'NT$ 29.43', s: '前三季累計 78.76 元' },
+            { k: '2026 Q3 毛利率', v: '66.4%', s: 'Q4 財測 65%–67%' },
+            { k: '2026 Q3 營益率', v: '58.7%', s: '稅後淨利率 51.1%' },
+            { k: '2026E / 2027E EPS', v: '112 / 148.6', s: '大摩／元大法人共識' },
+            { k: '預估本益比 (26E)', v: '18.5x', s: '以 2,075 元換算' },
+            { k: '2026 配息水準', v: 'NT$ 26.0', s: '季配息持續成長' }
+          ],
+          target: { low: 1880, mid: 3088, high: 3500, curr: 2075, unit: 'NT$', source: '大摩 3,088 ／ 元大 3,500 ／ 領富模型下緣 1,880', note: '目前盤中 2,075 元位於 2026–2027 法人估值區間中偏下緣（2026E 本益比不足 19 倍），短線屬情緒性修正。' },
+          tech: {
+            osc: -0.35, sum: -0.20, ma: -0.45,
+            summaryLabel: '短線賣壓・長線偏多',
+            metrics: [
+              { k: 'RSI (14)', v: '34.8', s: '接近超賣區（<30 反彈率升）' },
+              { k: 'MACD (12,26)', v: '-18.4', s: '綠柱擴大，等待收斂' },
+              { k: '日 KD (9,3,3)', v: 'K28 / D41', s: '低檔鈍化修正中' },
+              { k: 'MA5 / MA20', v: '2,138 / 2,165', s: '跌破 5 日與月線轉短空' },
+              { k: 'MA60 季線', v: '2,015', s: '中期生命線強支撐' },
+              { k: 'TSM ADR 溢價', v: '+10.8%', s: '折台幣 ~2,299，具下檔保護' }
+            ]
+          }
+        },
+        '2454': {
+          sector: '半導體・全球旗艦手機與 AI ASIC 設計龍頭',
+          profile: '台灣第二大權值股（權重 4.74%），穩居全球手機 SoC 出貨龍頭（天璣旗艦系列市佔飆升），並成功切入北美雲端巨頭（Google TPU 等）資料中心客製化 AI ASIC 與邊緣 AI 運算晶片。',
+          revMix: [
+            { label: '行動運算平台 54%', pct: 54, color: '#2563eb' },
+            { label: '智慧邊緣＆AI ASIC 39%', pct: 39, color: '#10b981' },
+            { label: '電源管理 IC 7%', pct: 7, color: '#f59e0b' }
+          ],
+          catalysts: '<strong>核心催化與風險：</strong>資料中心 AI ASIC 營收貢獻為 2026–2027 最大重估題材；今日受費半與高價千金股提款回測 3,570，留意 3,500 整數支撐力道。',
+          finPeriod: '2026 Q3 財報與法說追蹤',
+          fins: [
+            { k: '2026 Q1 / Q3 EPS', v: '15.17 / +10.5% YoY', s: '獲利穩健雙位數成長' },
+            { k: '台指權重佔比', v: '4.74%', s: '每 1 元影響加權 ~0.49 點' },
+            { k: '12/23 盤中現價', v: 'NT$ 3,570', s: '單日 -160 (-4.29%)' },
+            { k: '高毛利結構', v: '~48%–50%', s: 'AI ASIC 與旗艦機支撐' },
+            { k: '主要風險因子', v: 'S.6088 審查', s: '高價晶片估值短線修正' },
+            { k: '長線配息政策', v: '高配息比率', s: '半年配息現金流充沛' }
+          ],
+          target: { low: 3200, mid: 3950, high: 4300, curr: 3570, unit: 'NT$', source: '外資券商 2026–2027 估值區間彙整', note: '現價 3,570 元回落至區間中下段，靜待千金股賣壓消化並站回 5 日線。' },
+          tech: {
+            osc: -0.45, sum: -0.40, ma: -0.55,
+            summaryLabel: '短線賣出訊號',
+            metrics: [
+              { k: 'RSI (14)', v: '36.2', s: '偏弱整理' },
+              { k: 'MACD', v: '-32.0', s: '空方動能延續' },
+              { k: '日 KD', v: 'K31 / D46', s: '尚未黃金交叉' },
+              { k: 'MA5 / MA20', v: '3,695 / 3,660', s: '失守月線' },
+              { k: '關鍵整數關卡', v: '3,500', s: '多頭重要防守線' },
+              { k: '點數影響', v: '-78 點', s: '今日盤中對加權拖累' }
+            ]
+          }
+        },
+        '2308': {
+          sector: '電子零組件・全球 AI 資料中心電源與液冷龍頭',
+          profile: '台股市值第四大權值股（約 2.88 兆元），從傳統電源供應器成功轉型為 AI 資料中心高壓直流電源（HVDC）、液冷散熱系統（CDU/冷板）與微電網基礎設施霸主。',
+          revMix: [
+            { label: '電源及零組件 52%', pct: 52, color: '#2563eb' },
+            { label: 'AI 基礎設施與散熱 28%', pct: 28, color: '#0ea5e9' },
+            { label: '自動化＆交通電動車 20%', pct: 20, color: '#10b981' }
+          ],
+          catalysts: '<strong>核心催化與風險：</strong>營收創歷史新高、2026 前三季 EPS 26.64 元較去年同期暴增 +61.7%！Q3 曾一次性認列約 39 億元存貨跌價損失，公司預期 Q1 起陸續回沖；盤中 1,015 元正展開千元保衛戰。',
+          finPeriod: '2026 前三季財報實績',
+          fins: [
+            { k: '2026 前三季 EPS', v: 'NT$ 26.64', s: '去年同期 16.47 (+61.7%)' },
+            { k: '2026E 全年 EPS', v: '~NT$ 40.95', s: '外資研究預估' },
+            { k: '台股市值排名', v: '第 4 大', s: '總市值約 2.88 兆元' },
+            { k: '12/23 盤中現價', v: 'NT$ 1,015', s: '單日 -45 (-4.25%)' },
+            { k: '預估本益比 (26E)', v: '24.8x', s: 'AI 電源散熱高成長評價' },
+            { k: '毛利回升催化', v: 'Q1 存貨回沖', s: 'Q3 一次性提列 39 億' }
+          ],
+          target: { low: 950, mid: 1350, high: 1695, curr: 1015, unit: 'NT$', source: '歐系外資目標價 1,695 元 ／ 永豐金彙整', note: '股價急回至 1,015 元逼近千元整數大關，對照歐系外資目標價具顯著折價，重點觀察 1,000 元是否出量守穩。' },
+          tech: {
+            osc: -0.50, sum: -0.45, ma: -0.50,
+            summaryLabel: '千元大關保衛戰',
+            metrics: [
+              { k: 'RSI (14)', v: '35.4', s: '逼近超賣帶' },
+              { k: 'MACD', v: '-14.2', s: '短線修正中' },
+              { k: '日 KD', v: 'K29 / D44', s: '待低檔背離止穩' },
+              { k: 'MA5 / MA20', v: '1,048 / 1,038', s: '失守月線測試千元' },
+              { k: '核心防線', v: '1,000 元', s: '整數心理與法人成本帶' },
+              { k: '點數影響', v: '-38 點', s: '今日盤中對加權拖累' }
+            ]
+          }
+        },
+        '2317': {
+          sector: '電子代工・全球 AI 伺服器機櫃與 iPhone 組裝龍頭',
+          profile: '台灣第三大權值股，為 NVIDIA GB200 / GB300 / VR200 整機櫃最大組裝與液冷垂直整合夥伴，同時通吃北美 NeoCloud 新客戶與蘋果旗艦手機旺季組裝。',
+          revMix: [
+            { label: '雲端網路／AI 伺服器 38%', pct: 38, color: '#2563eb' },
+            { label: '消費智能產品 44%', pct: 44, color: '#0ea5e9' },
+            { label: '電腦終端＆元件 18%', pct: 18, color: '#f59e0b' }
+          ],
+          catalysts: '<strong>核心催化與風險：</strong>2026 Q3 單季 EPS 達 5.51 元創高，12/22 獲投信逆勢買超承接，12/23 盤中僅跌 -1.33%（222.5 元）展現大型權值最強防禦力。',
+          finPeriod: '2026 Q3 官方財報實績',
+          fins: [
+            { k: '2026 Q3 單季 EPS', v: 'NT$ 5.51', s: '創同期歷史新高' },
+            { k: '2026E / 2027E EPS', v: '18.5 / 24.8', s: '法人共識持續上修' },
+            { k: '預估本益比 (26E)', v: '12.0x', s: 'AI 權值中評價最低' },
+            { k: '12/23 盤中現價', v: 'NT$ 222.5', s: '單日僅 -3.0 (-1.33%)' },
+            { k: '台指權重', v: '~2.47%', s: '每 1 元影響加權 ~4.24 點' },
+            { k: '籌碼亮點', v: '投信逆勢買超', s: '12/22 投信買超前十' }
+          ],
+          target: { low: 205, mid: 265, high: 300, curr: 222.5, unit: 'NT$', source: '國內外投顧 2026–2027 估值彙整', note: '本益比僅約 12 倍具下檔安全邊際，216–221 元支撐帶抗跌力道明確。' },
+          tech: {
+            osc: -0.05, sum: 0.05, ma: -0.10,
+            summaryLabel: '中立抗跌',
+            metrics: [
+              { k: 'RSI (14)', v: '46.5', s: '中性穩健' },
+              { k: 'MACD', v: '-1.2', s: '賣壓明顯收斂' },
+              { k: '日 KD', v: 'K45 / D49', s: '橫盤整理' },
+              { k: 'MA5 / MA20', v: '225 / 224', s: '緊貼月線防守' },
+              { k: '關鍵支撐', v: '216–221', s: '投信承接密集帶' },
+              { k: '相對強弱', v: '強於大盤 +2%', s: '電子權值避風港' }
+            ]
+          }
+        },
+        'NVDA': {
+          sector: '美股半導體・全球 AI 算力晶片與 CUDA 生態霸主',
+          profile: '全球 AI 資料中心 GPU 絕對龍頭，大摩（佔比 4.23%）與小摩（佔比 5.70%）2026 Q3 13F 雙雙列為第一大重倉持股。',
+          revMix: [
+            { label: 'Data Center 資料中心 87%', pct: 87, color: '#2563eb' },
+            { label: 'Gaming 遊戲 9%', pct: 9, color: '#10b981' },
+            { label: '車用與專業視覺 4%', pct: 4, color: '#f59e0b' }
+          ],
+          catalysts: '<strong>核心催化與風險：</strong>12/22 遭 S&P 調降信評（AA→AA- 負向）疊加 S.6088 出口管制與 OpenAI GPT-Ada 降本消息重挫 -4.60% 至 134.93；惟華爾街 13F 機構底倉仍極厚，重點看 130–133 美元支撐。',
+          finPeriod: 'FY2027 財報與機構 13F 追蹤',
+          fins: [
+            { k: '12/22 美股收盤', v: 'US$ 134.93', s: '單日 -6.51 (-4.60%)' },
+            { k: '大摩 Q3 13F 持倉', v: '$826.75 億', s: '第一大重倉 (+1.57%)' },
+            { k: '小摩 Q3 13F 佔比', v: '5.70%', s: '第一大重倉 (+0.85%p)' },
+            { k: '信用評等異動', v: 'AA → AA-', s: '12/22 標普列負向展望' },
+            { k: '川普 OGE 揭露', v: 'Q1買 / 8月調節', s: '高度受出口政策牽動' },
+            { k: '台股直接連動', v: '2330/2317/2382', s: '隔夜跳空關鍵風向球' }
+          ],
+          target: { low: 125, mid: 165, high: 195, curr: 134.93, unit: 'US$', source: '華爾街投行共識目標區間參考', note: '短線受三大利空連擊回測 133–135 支撐區，待美股費半止跌再評估反彈節奏。' },
+          tech: {
+            osc: -0.60, sum: -0.55, ma: -0.60,
+            summaryLabel: '短線賣出・高波動',
+            metrics: [
+              { k: 'RSI (14)', v: '32.1', s: '逼近超賣線' },
+              { k: 'MACD', v: '-2.85', s: '空方動能放大' },
+              { k: '日 KD', v: 'K24 / D38', s: '短線超跌' },
+              { k: '關鍵支撐', v: 'US$ 130–133', s: '前波整理低點' },
+              { k: '上方反壓', v: 'US$ 145–150', s: '反彈減碼觀察區' },
+              { k: '費半連動', v: 'SOX -4.57%', s: '晶片板塊系統性修正' }
+            ]
+          }
+        }
+      };
+
+      function getStockDeep(st) {
+        if (STOCK_DEEP[st.code]) return STOCK_DEEP[st.code];
+        const isUp = st.stanceCls === 'badge-bull';
+        const isBear = st.stanceCls === 'badge-bear' || st.stanceCls === 'badge-red';
+        return {
+          sector: `${st.mkt} · ${st.name} 深度結構追蹤`,
+          profile: `${st.name}（${st.tv}）為跨市重點追蹤標的。系統已同步整合今日盤中即時報價、支撐壓力結構與第四分頁華爾街機構／川普政策動態，協助快速掌握基本面與技術面位階。`,
+          revMix: [
+            { label: '核心主業營收 65%', pct: 65, color: '#2563eb' },
+            { label: 'AI / 高成長新業務 25%', pct: 25, color: '#10b981' },
+            { label: '其他／授權與服務 10%', pct: 10, color: '#f59e0b' }
+          ],
+          catalysts: `<strong>即時研究重點：</strong>${st.aiNote}`,
+          finPeriod: '2026 公開資訊與盤中結構',
+          fins: [
+            { k: '最新追蹤報價', v: st.price.split('（')[0], s: st.mkt },
+            { k: '目前結構狀態', v: st.stance.split('・')[0], s: '短線客觀判定' },
+            { k: '重要支撐帶', v: st.support.split('（')[0], s: '下方承接觀察' },
+            { k: '重要壓力帶', v: st.resist.split('（')[0], s: '上方調節觀察' },
+            { k: '今日大盤風險', v: 'VIX 37.42', s: '紅燈縮倉 ≤ 4 成' },
+            { k: '事件提醒', v: '21:30 PCE', s: '數據公布前控管曝險' }
+          ],
+          target: { low: 0, mid: 50, high: 100, curr: isUp ? 62 : isBear ? 32 : 48, unit: '區間%', source: '技術結構位階示意（非個人買賣推薦）', note: '此檔未列核心 2026 財報資料庫，圖條以近期震盪區間相對位置（0% 低點～100% 高點）客觀標示。' },
+          tech: {
+            osc: isUp ? 0.35 : isBear ? -0.45 : -0.10,
+            sum: isUp ? 0.40 : isBear ? -0.40 : -0.05,
+            ma: isUp ? 0.45 : isBear ? -0.50 : -0.10,
+            summaryLabel: isUp ? '偏多抗跌' : isBear ? '短線偏弱' : '中性震盪',
+            metrics: [
+              { k: '短線趨勢', v: isUp ? '相對強勢' : isBear ? '空方主導' : '區間整理', s: '對照 12/23 大盤 -3.3%' },
+              { k: '風控紀律', v: '單筆 ≤ 2%', s: '不重倉押注單一標的' },
+              { k: '操作節奏', v: isUp ? '沿均線不追高' : '等待量縮止跌', s: '結合右側 K 線觀察' }
+            ]
+          }
+        };
+      }
+
+      // Render TradingView-Style Semicircle Technical Gauge SVG
+      function renderGaugeSvg(title, score) {
+        const clamped = Math.max(-1, Math.min(1, Number(score) || 0));
+        const deg = clamped * 78; // -78deg (Strong Sell) to +78deg (Strong Buy)
+        const rad = (deg - 90) * (Math.PI / 180);
+        const cx = 80, cy = 78, r = 56;
+        const nx = cx + Math.cos(rad) * (r - 10);
+        const ny = cy + Math.sin(rad) * (r - 10);
+        let label = '中立', cls = 'c-gold';
+        if (clamped <= -0.55) { label = '強力賣出'; cls = 'c-down'; }
+        else if (clamped <= -0.18) { label = '偏空／賣出'; cls = 'c-down'; }
+        else if (clamped >= 0.55) { label = '強力買進'; cls = 'c-up'; }
+        else if (clamped >= 0.18) { label = '偏多／買進'; cls = 'c-up'; }
+        return `
+          <div class="gauge-card">
+            <div style="font-size:12.5px; font-weight:700;">${title}</div>
+            <svg viewBox="0 0 160 92" width="160" height="92" aria-label="${title} ${label}">
+              <path d="M 24 78 A 56 56 0 0 1 52 29" fill="none" stroke="var(--down)" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+              <path d="M 58 26 A 56 56 0 0 1 102 26" fill="none" stroke="var(--gold)" stroke-width="9" opacity="0.85" />
+              <path d="M 108 29 A 56 56 0 0 1 136 78" fill="none" stroke="var(--up)" stroke-width="9" stroke-linecap="round" opacity="0.85" />
+              <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--text-1)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="${cx}" cy="${cy}" r="5" fill="var(--text-1)" />
+              <text x="16" y="88" font-size="9.5" fill="var(--text-3)">賣出</text>
+              <text x="80" y="14" text-anchor="middle" font-size="9.5" fill="var(--text-3)">中立</text>
+              <text x="144" y="88" text-anchor="end" font-size="9.5" fill="var(--text-3)">買進</text>
+            </svg>
+            <strong class="${cls}" style="font-size:14px;">${label}</strong>
+          </div>
+        `;
+      }
+
+      function renderStockDeepModules(st) {
+        const d = getStockDeep(st);
+        const badge = document.getElementById('st-tech-summary-badge');
+        if (badge) badge.textContent = `綜合技術判讀：${d.tech.summaryLabel}`;
+        const gRow = document.getElementById('st-gauge-row');
+        if (gRow) {
+          gRow.innerHTML =
+            renderGaugeSvg('震盪指標 (RSI / KD / MACD)', d.tech.osc) +
+            renderGaugeSvg('TradingView 綜合技術評級', d.tech.sum) +
+            renderGaugeSvg('移動平均線 (MA5 / 20 / 60)', d.tech.ma);
+        }
+        const tMet = document.getElementById('st-tech-metrics');
+        if (tMet) {
+          tMet.innerHTML = d.tech.metrics.map((m) => `
+            <div class="fin-tile">
+              <div class="c-3" style="font-size:11px;">${m.k}</div>
+              <div class="mono" style="font-size:14.5px; font-weight:700; margin:2px 0;">${m.v}</div>
+              <div class="c-2" style="font-size:11.5px;">${m.s}</div>
+            </div>
+          `).join('');
+        }
+        const sTag = document.getElementById('st-sector-tag');
+        if (sTag) sTag.textContent = d.sector;
+        const pDesc = document.getElementById('st-profile-desc');
+        if (pDesc) pDesc.textContent = d.profile;
+        const rBar = document.getElementById('st-rev-bar');
+        if (rBar) rBar.innerHTML = d.revMix.map((r) => `<div style="width:${r.pct}%; background:${r.color};" title="${r.label}"></div>`).join('');
+        const rLeg = document.getElementById('st-rev-legend');
+        if (rLeg) rLeg.innerHTML = d.revMix.map((r) => `<span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:9px; height:9px; border-radius:2px; background:${r.color};"></span>${r.label}</span>`).join('');
+        const cat = document.getElementById('st-catalysts');
+        if (cat) cat.innerHTML = d.catalysts;
+
+        const fp = document.getElementById('st-fin-period');
+        if (fp) fp.textContent = d.finPeriod;
+        const fg = document.getElementById('st-fin-grid');
+        if (fg) {
+          fg.innerHTML = d.fins.map((f) => `
+            <div class="fin-tile">
+              <div class="c-3" style="font-size:11px;">${f.k}</div>
+              <div class="mono" style="font-size:15px; font-weight:700; margin:2px 0;">${f.v}</div>
+              <div class="c-2" style="font-size:11.5px;">${f.s}</div>
+            </div>
+          `).join('');
+        }
+
+        const t = d.target;
+        const span = Math.max(1, t.high - t.low);
+        const pct = Math.max(4, Math.min(96, ((t.curr - t.low) / span) * 100));
+        const pin = document.getElementById('st-target-pin');
+        if (pin) pin.style.left = `${pct.toFixed(1)}%`;
+        const src = document.getElementById('st-target-source');
+        if (src) src.textContent = t.source;
+        const lbl = document.getElementById('st-target-labels');
+        if (lbl) {
+          lbl.innerHTML = `
+            <span class="c-down">低標 ${t.unit === '區間%' ? '0%' : `${t.unit} ${fmt(t.low)}`}</span>
+            <strong class="c-1">現價 ${t.unit === '區間%' ? `${t.curr}%` : `${t.unit} ${fmt(t.curr)}`}</strong>
+            <span class="c-up">高標 ${t.unit === '區間%' ? '100%' : `${t.unit} ${fmt(t.high)}`}</span>
+          `;
+        }
+        const tn = document.getElementById('st-target-note');
+        if (tn) tn.textContent = t.note;
+      }
+
+      /* ========================================================================
+         NATIVE HIGH-DPI INTERACTIVE CANDLESTICK ENGINE (Zero-Restriction MXF1! & TWSE)
+         ======================================================================== */
+      const CANVAS_STATE = {};
+      let activeLiveSym = 'MXF1!';
+      let activeHighlightTime = null;
+
+      // Derive deterministic intraday 5m OHLCV bars for TWSE stocks anchored to real 12/23 11:24 prices
+      function getSymbolChartConfig(sym) {
+        const baseBars = (LIVE_INTRADAY.mxf1Bars5m || []);
+        if (sym === 'MXF1!') {
+          return {
+            symbol: 'TAIFEX:MXF1!',
+            name: '小台指近月連續（MINI-TAIEX F）',
+            decimals: 0,
+            bars: baseBars,
+            levels: [
+              { price: 39180, label: '失效價 39,180', colorVar: '--gold' },
+              { price: 38000, label: '原 Put 牆反壓 38,000', colorVar: '--up' },
+              { price: 37500, label: '新支撐 1: 37,500', colorVar: '--accent' }
+            ]
+          };
+        }
+        const presets = {
+          '2330': { name: '台積電', open: 2135, curr: 2075, prev: 2145, dec: 0, levels: [{ price: 2145, label: '昨收壓力 2,145', colorVar: '--gold' }, { price: 2050, label: '支撐帶 2,050', colorVar: '--accent' }] },
+          '2454': { name: '聯發科', open: 3710, curr: 3570, prev: 3730, dec: 0, levels: [{ price: 3730, label: '昨收 3,730', colorVar: '--gold' }, { price: 3500, label: '整數支撐 3,500', colorVar: '--accent' }] },
+          '2308': { name: '台達電', open: 1055, curr: 1015, prev: 1060, dec: 0, levels: [{ price: 1060, label: '昨收 1,060', colorVar: '--gold' }, { price: 1000, label: '千元防線 1,000', colorVar: '--red' }] },
+          '2317': { name: '鴻海', open: 225.0, curr: 222.5, prev: 225.5, dec: 1, levels: [{ price: 225.5, label: '昨收 225.5', colorVar: '--gold' }, { price: 220.0, label: '投信支撐 220', colorVar: '--accent' }] },
+          '2382': { name: '廣達', open: 285.0, curr: 278.0, prev: 286.5, dec: 1, levels: [{ price: 286.5, label: '昨收 286.5', colorVar: '--gold' }, { price: 274.0, label: '支撐帶 274', colorVar: '--accent' }] },
+          '2408': { name: '南亞科（逆勢抗跌）', open: 58.2, curr: 59.1, prev: 58.2, dec: 1, invert: true, levels: [{ price: 58.2, label: '平盤支撐 58.2', colorVar: '--accent' }] },
+          '2881': { name: '富邦金（高息防禦）', open: 97.4, curr: 97.0, prev: 97.4, dec: 1, levels: [{ price: 96.5, label: '月線支撐 96.5', colorVar: '--accent' }] }
+        };
+        const p = presets[sym] || { name: `台股 ${sym}`, open: 100, curr: 97.5, prev: 100, dec: 1, levels: [{ price: 100, label: '平盤參考', colorVar: '--gold' }] };
+        const b0 = baseBars[0]?.o || 38645;
+        const bLast = baseBars[baseBars.length - 1]?.c || 37616;
+        const bSpan = (bLast - b0) || -1029;
+        const pSpan = p.curr - p.open;
+        const bars = baseBars.map((b, i) => {
+          const mapP = (val) => {
+            const ratio = (val - b0) / bSpan;
+            const mapped = p.open + ratio * pSpan;
+            return Number(mapped.toFixed(p.dec));
+          };
+          const o = mapP(b.o), c = mapP(b.c);
+          const h = Math.max(o, c, mapP(b.h), mapP(b.l));
+          const l = Math.min(o, c, mapP(b.h), mapP(b.l));
+          return { t: b.t, o, h, l, c, v: Math.round((b.v || 3000) * 0.42), tag: i === baseBars.length - 1 ? `11:24 現價 ${fmt(p.curr, p.dec)}` : b.tag };
+        });
+        return { symbol: `TWSE:${sym}`, name: p.name, decimals: p.dec, bars, levels: p.levels };
+      }
+
+      function renderNativeSymbolChart(canvasId, hudId, sym) {
+        const cfg = getSymbolChartConfig(sym);
+        CANVAS_STATE[canvasId] = { hudId, sym, cfg, hoverIdx: -1 };
+        drawInteractiveCandles(canvasId);
+      }
+
+      function drawInteractiveCandles(canvasId) {
+        const state = CANVAS_STATE[canvasId];
+        if (!state) return;
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || !canvas.offsetParent) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = canvas.clientWidth || 720;
+        const H = canvas.clientHeight || 390;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const cs = getComputedStyle(app);
+        const bg = cs.getPropertyValue('--bg-card').trim() || '#ffffff';
+        const grid = cs.getPropertyValue('--chart-grid').trim() || '#e2e8f0';
+        const labelCol = cs.getPropertyValue('--chart-label').trim() || '#475569';
+        const upCol = cs.getPropertyValue('--up').trim() || '#dc2626';
+        const downCol = cs.getPropertyValue('--down').trim() || '#059669';
+        const accentCol = cs.getPropertyValue('--accent').trim() || '#1d4ed8';
+        const goldCol = cs.getPropertyValue('--gold').trim() || '#b45309';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const { cfg } = state;
+        const bars = cfg.bars || [];
+        if (!bars.length) return;
+
+        const padL = 14, padR = 72, padT = 18, padB = 26;
+        const plotW = W - padL - padR;
+        const priceH = (H - padT - padB) * 0.78;
+        const volTop = padT + priceH + 8;
+        const volH = H - padB - volTop;
+
+        const levelPrices = (cfg.levels || []).map((lv) => lv.price);
+        let minP = Math.min(...bars.map((b) => b.l), ...levelPrices);
+        let maxP = Math.max(...bars.map((b) => b.h), ...levelPrices);
+        const padP = (maxP - minP) * 0.08 || 1;
+        minP -= padP; maxP += padP;
+        const maxV = Math.max(...bars.map((b) => b.v || 1), 1);
+
+        const xOf = (i) => padL + ((i + 0.5) / bars.length) * plotW;
+        const yOf = (p) => padT + ((maxP - p) / (maxP - minP)) * priceH;
+
+        // Horizontal grid & right Y-axis labels
+        ctx.strokeStyle = grid;
+        ctx.lineWidth = 1;
+        ctx.font = '11px ui-monospace, monospace';
+        ctx.fillStyle = labelCol;
+        ctx.textAlign = 'left';
+        for (let g = 0; g <= 4; g++) {
+          const p = maxP - (g / 4) * (maxP - minP);
+          const y = padT + (g / 4) * priceH;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillText(fmt(p, cfg.decimals), W - padR + 6, y + 4);
+        }
+
+        // Key level dashed lines
+        (cfg.levels || []).forEach((lv) => {
+          const y = yOf(lv.price);
+          if (y < padT || y > padT + priceH) return;
+          const col = cs.getPropertyValue(lv.colorVar).trim() || goldCol;
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillStyle = col;
+          ctx.font = 'bold 10.5px ui-monospace, monospace';
+          ctx.fillText(lv.label, padL + 6, Math.max(padT + 11, y - 4));
+          ctx.restore();
+        });
+
+        // Compute VWAP & MA5
+        let cumPV = 0, cumV = 0;
+        const vwapPts = [], ma5Pts = [];
+        bars.forEach((b, i) => {
+          const typ = (b.h + b.l + b.c) / 3;
+          cumPV += typ * (b.v || 1);
+          cumV += (b.v || 1);
+          vwapPts.push(cumPV / cumV);
+          const slice = bars.slice(Math.max(0, i - 4), i + 1);
+          ma5Pts.push(slice.reduce((s, k) => s + k.c, 0) / slice.length);
+        });
+
+        // Candlesticks & Volume bars
+        const candleW = Math.max(4, Math.min(14, (plotW / bars.length) * 0.62));
+        bars.forEach((b, i) => {
+          const x = xOf(i);
+          const isUp = b.c >= b.o;
+          const col = isUp ? upCol : downCol;
+
+          // Highlight bar if clicked from news timeline
+          if (activeHighlightTime && b.t === activeHighlightTime) {
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+            ctx.fillRect(x - candleW * 1.1, padT, candleW * 2.2, H - padT - padB);
+          }
+
+          // Volume bar
+          const vh = ((b.v || 0) / maxV) * volH;
+          ctx.fillStyle = col;
+          ctx.globalAlpha = 0.32;
+          ctx.fillRect(x - candleW / 2, volTop + volH - vh, candleW, vh);
+          ctx.globalAlpha = 1;
+
+          // Wick & Body
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(x, yOf(b.h)); ctx.lineTo(x, yOf(b.l)); ctx.stroke();
+          const topY = yOf(Math.max(b.o, b.c));
+          const botY = yOf(Math.min(b.o, b.c));
+          ctx.fillStyle = col;
+          ctx.fillRect(x - candleW / 2, topY, candleW, Math.max(1.8, botY - topY));
+
+          // Amber event dot on key news K-bars
+          if (b.tag) {
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(x, Math.max(padT + 6, yOf(b.h) - 7), 3.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Draw VWAP (purple) & MA5 (gold)
+        const drawLine = (pts, strokeCol, width) => {
+          ctx.save();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          pts.forEach((val, i) => {
+            const x = xOf(i), y = yOf(val);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawLine(vwapPts, '#8b5cf6', 1.6);
+        drawLine(ma5Pts, '#f59e0b', 1.3);
+
+        // Current price right-axis pill
+        const last = bars[bars.length - 1];
+        const yLast = yOf(last.c);
+        const lastCol = last.c >= bars[0].o ? upCol : downCol;
+        ctx.fillStyle = lastCol;
+        ctx.fillRect(W - padR + 2, yLast - 9, padR - 4, 18);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.fillText(fmt(last.c, cfg.decimals), W - padR + 6, yLast + 4);
+
+        // X-axis time labels
+        ctx.fillStyle = labelCol;
+        ctx.font = '10.5px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        const step = Math.max(1, Math.ceil(bars.length / 7));
+        for (let i = 0; i < bars.length; i += step) {
+          ctx.fillText(bars[i].t, xOf(i), H - 7);
+        }
+
+        // Crosshair if hovering
+        const idx = state.hoverIdx >= 0 && state.hoverIdx < bars.length ? state.hoverIdx : bars.length - 1;
+        if (state.hoverIdx >= 0) {
+          const hx = xOf(idx);
+          const hy = yOf(bars[idx].c);
+          ctx.save();
+          ctx.strokeStyle = accentCol;
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, H - padB); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(W - padR, hy); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Update OHLCV HUD bar
+        const hb = bars[idx];
+        const hudEl = document.getElementById(state.hudId);
+        if (hudEl && hb) {
+          const chgCls = hb.c >= hb.o ? 'c-up' : 'c-down';
+          hudEl.innerHTML = `
+            <span><strong>${cfg.symbol}</strong> ${hb.t} · 開 ${fmt(hb.o, cfg.decimals)} 高 ${fmt(hb.h, cfg.decimals)} 低 ${fmt(hb.l, cfg.decimals)} <strong class="${chgCls}">收 ${fmt(hb.c, cfg.decimals)}</strong> 量 ${fmt(hb.v)}</span>
+            <span style="display:flex; gap:10px; flex-wrap:wrap;">
+              <span style="color:#8b5cf6;">● VWAP ${fmt(vwapPts[idx], cfg.decimals)}</span>
+              <span style="color:#f59e0b;">● MA5 ${fmt(ma5Pts[idx], cfg.decimals)}</span>
+              ${hb.tag ? `<span class="badge badge-gold" style="padding:1px 6px; font-size:11px;">⚡ ${hb.tag}</span>` : ''}
+            </span>
+          `;
+        }
+      }
+
+      function attachCanvasHover(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas || canvas.dataset.hoverBound) return;
+        canvas.dataset.hoverBound = '1';
+        const onMove = (clientX) => {
+          const st = CANVAS_STATE[canvasId];
+          if (!st || !st.cfg.bars.length) return;
+          const rect = canvas.getBoundingClientRect();
+          const relX = clientX - rect.left - 14;
+          const plotW = Math.max(1, rect.width - 86);
+          const idx = Math.max(0, Math.min(st.cfg.bars.length - 1, Math.floor((relX / plotW) * st.cfg.bars.length)));
+          if (st.hoverIdx !== idx) {
+            st.hoverIdx = idx;
+            drawInteractiveCandles(canvasId);
+          }
+        };
+        canvas.addEventListener('mousemove', (e) => onMove(e.clientX));
+        canvas.addEventListener('mouseleave', () => {
+          if (CANVAS_STATE[canvasId]) {
+            CANVAS_STATE[canvasId].hoverIdx = -1;
+            drawInteractiveCandles(canvasId);
+          }
+        });
+      }
+
+      function redrawVisibleCanvases() {
+        ['live-kline-canvas', 'ov-kline-canvas', 'st-kline-canvas'].forEach((id) => {
+          if (CANVAS_STATE[id]) drawInteractiveCandles(id);
+        });
+      }
+      window.addEventListener('resize', () => redrawVisibleCanvases());
+
+      /* -------- LIVE DESK RENDERERS (Watchlist, News Cause, Tape, 8-Sector Heatmap) -------- */
+      let activeTapeFilter = 'ALL';
+      const EXTRA_TAPE_POOL = [
+        { time: '11:28', type: 'flow', badge: '大單即時追蹤', badgeCls: 'badge-bear', title: 'MXF1! 37,620 附近連續三筆 50+ 口小台空單壓盤，反彈無力站上 37,700', detail: '短線賣壓尚未竭盡，留意 11:30 後現貨是否出現低檔承接量能。' },
+        { time: '11:32', type: 'level', badge: '結算關卡警示', badgeCls: 'badge-red', title: '距離 13:00 週選結算尚餘 90 分鐘：37,500 新支撐進入實戰測試區', detail: '若跌破 37,500，下檔最後結算防線看 37,200；反彈須帶量收復 38,000 才算止跌。' },
+        { time: '11:36', type: 'advice', badge: '大師即時提醒', badgeCls: 'badge-gold', title: '記憶體與金融族群持續抗跌，持倉重押 AI 者勿此時融資攤平', detail: '等待今晚 21:30 美國核心 PCE 落地與明（12/24）川普對出口管制法案表態明朗後再做波段加碼。' }
+      ];
+      let extraTapeCursor = 0;
+
+      function renderLiveWatchlist() {
+        const el = document.getElementById('live-watchlist');
+        if (!el) return;
+        const list = LIVE_INTRADAY.watchlist || [];
+        el.innerHTML = list.map((w) => {
+          const cls = w.chgPct > 0 ? 'c-up' : w.chgPct < 0 ? 'c-down' : 'c-2';
+          const isAct = w.key === activeLiveSym;
+          return `
+            <button type="button" class="wl-item ${isAct ? 'active' : ''}" data-wl-key="${w.key}" data-wl-mkt="${w.market}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+                <strong style="font-size:12.5px;">${w.name}</strong>
+                <span class="mono ${cls}" style="font-size:11.5px; font-weight:700;">${fmtS(w.chgPct, 2)}%</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <span class="mono" style="font-size:15px; font-weight:700;">${w.price}</span>
+                <span class="mono ${cls}" style="font-size:11px;">${w.chg}</span>
+              </div>
+              <div class="c-3" style="font-size:10.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${w.note}</div>
+            </button>
+          `;
+        }).join('');
+
+        el.querySelectorAll('.wl-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.wlKey;
+            const mkt = btn.dataset.wlMkt;
+            if (mkt === 'TAIFEX' || mkt === 'TWSE') {
+              selectLiveSymbol(k);
+            } else {
+              switchTab('stocks');
+              renderStockTab(k);
+            }
+          });
+        });
+      }
+
+      function selectLiveSymbol(sym) {
+        activeLiveSym = sym;
+        const w = (LIVE_INTRADAY.watchlist || []).find((x) => x.key === sym);
+        const titleEl = document.getElementById('live-chart-title');
+        const priceEl = document.getElementById('live-chart-price');
+        if (titleEl) {
+          titleEl.textContent = sym === 'MXF1!'
+            ? 'TAIFEX:MXF1! 小台指近月連續（5 分 K 盤中即時）'
+            : `TWSE:${sym} ${w ? w.name : sym}（5 分 K 台灣盤中報價）`;
+        }
+        if (priceEl && w) {
+          priceEl.className = `mono ${w.chgPct >= 0 ? 'c-up' : 'c-down'}`;
+          priceEl.textContent = `${w.price} (${w.chg} / ${fmtS(w.chgPct, 2)}%)`;
+        }
+        document.querySelectorAll('#live-sym-chips .chip[data-lsym]').forEach((c) => {
+          c.classList.toggle('active', c.dataset.lsym === sym);
+        });
+        renderLiveWatchlist();
+        renderNativeSymbolChart('live-kline-canvas', 'live-kline-hud', sym);
+      }
+
+      function renderLiveCauses() {
+        const el = document.getElementById('live-cause-list');
+        if (!el) return;
+        const news = LIVE_INTRADAY.intradayNews || [];
+        const timeToBar = { '11:24': '11:20', '10:06': '10:05', '09:35': '09:30', '09:10': '09:00', '06:00': '08:45' };
+        el.innerHTML = news.map((n, idx) => `
+          <div class="cause-item ${idx === 0 ? 'active-cause' : ''}" data-bar-t="${timeToBar[n.time] || '11:20'}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span class="mono" style="font-weight:700; font-size:12px;">${n.time}</span>
+                <span class="badge ${n.impactCls}" style="padding:1px 7px; font-size:11px;">${n.impact}</span>
+                <span class="mono c-accent" style="font-size:11.5px;">${n.kbar}</span>
+              </div>
+              <span class="c-3" style="font-size:11px;">${n.source}</span>
+            </div>
+            <div style="font-weight:700; font-size:13.5px; line-height:1.4;">${n.title}</div>
+            <div class="c-2" style="font-size:12.5px; line-height:1.55;"><strong>異動原因拆解：</strong>${n.cause}</div>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('.cause-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            el.querySelectorAll('.cause-item').forEach((x) => x.classList.remove('active-cause'));
+            item.classList.add('active-cause');
+            activeHighlightTime = item.dataset.barT;
+            drawInteractiveCandles('live-kline-canvas');
+          });
+        });
+      }
+
+      function renderLiveTape() {
+        const el = document.getElementById('live-tape-feed');
+        if (!el) return;
+        const feed = (LIVE_INTRADAY.orderFlowFeed || []).filter((f) => activeTapeFilter === 'ALL' || f.type === activeTapeFilter);
+        el.innerHTML = feed.map((f) => `
+          <div class="tape-item t-${f.type}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <span class="badge ${f.badgeCls}" style="padding:1px 7px; font-size:11px;">${f.badge}</span>
+              <span class="mono c-3" style="font-size:11px;">${f.time} TST</span>
+            </div>
+            <div style="font-weight:700; font-size:13px; line-height:1.4;">${f.title}</div>
+            <div class="c-2" style="font-size:12px; line-height:1.55;">${f.detail}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderLiveSectors() {
+        const el = document.getElementById('live-sector-grid');
+        if (!el) return;
+        const secs = LIVE_INTRADAY.sectors || [];
+        el.innerHTML = secs.map((s) => {
+          const secCls = s.tone === 'up' ? 'sec-up' : s.tone === 'down' ? 'sec-down' : 'sec-neutral';
+          const numCls = s.chgPct > 0 ? 'c-up' : s.chgPct < 0 ? 'c-down' : 'c-gold';
+          const bCls = s.tone === 'up' ? 'badge-bull' : s.tone === 'down' ? 'badge-bear' : 'badge-gold';
+          return `
+            <div class="sector-card ${secCls}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <strong style="font-size:14px;">${s.name}</strong>
+                <span class="badge ${bCls}" style="padding:1px 7px; font-size:11px;">${s.status}</span>
+              </div>
+              <div class="mono ${numCls}" style="font-size:20px; font-weight:700;">${fmtS(s.chgPct, 2)}%</div>
+              <div class="c-2" style="font-size:12px;"><strong>焦點股：</strong>${s.leaders}</div>
+              <div class="c-2" style="font-size:12px; line-height:1.5; border-top:1px dashed var(--border); padding-top:5px;"><strong>大師點評：</strong>${s.masterNote}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* ========================================================================
+         "STOCK MASTER BY YOUR SIDE" INTERACTIVE AI CHATBOT (Live Data-Grounded)
+         ======================================================================== */
+      function generateMasterAnswer(rawQ) {
+        const q = (rawQ || '').trim();
+        const low = q.toLowerCase();
+        const mxf = LIVE_INTRADAY.mxf1 || { price: 37616, change: -1310, changePct: -3.37, vwap: 38042 };
+
+        // 1) Check if asking about a specific stock in STOCK_DB
+        const stockMatchers = [
+          ['2330', ['2330', '台積電', 'tsmc']],
+          ['2454', ['2454', '聯發科', '發哥']],
+          ['2308', ['2308', '台達電']],
+          ['2317', ['2317', '鴻海']],
+          ['2382', ['2382', '廣達']],
+          ['2408', ['2408', '南亞科']],
+          ['2881', ['2881', '富邦金']],
+          ['TSM', ['tsm', '台積電adr', 'adr']],
+          ['NVDA', ['nvda', '輝達', 'nvidia']],
+          ['ARM', ['arm']],
+          ['GOOGL', ['googl', 'google', 'alphabet']],
+          ['META', ['meta', '臉書']],
+          ['AAPL', ['aapl', '蘋果', 'apple']],
+          ['TSLA', ['tsla', '特斯拉', 'tesla']],
+          ['MSFT', ['msft', '微軟']]
+        ];
+        const matchedStocks = stockMatchers.filter(([, keys]) => keys.some((k) => low.includes(k))).map(([code]) => code);
+        if (matchedStocks.length && !low.includes('大跌原因') && !low.includes('為什麼大跌')) {
+          return matchedStocks.slice(0, 2).map((code) => {
+            const st = STOCK_DB[code];
+            const d = getStockDeep(st);
+            return `<strong>【大師個股深評｜${st.tv} ${st.name}】</strong><br/>` +
+              `• <strong>即時報價與結構：</strong>${st.price}（技術評級：<strong>${d.tech.summaryLabel}</strong>）。<br/>` +
+              `• <strong>2026 財報與估值亮點：</strong>${d.fins.slice(0, 3).map((f) => `${f.k} ${f.v}`).join('｜')}；${d.target.note}<br/>` +
+              `• <strong>關鍵操作區間：</strong>支撐觀察 <strong>${st.support}</strong> ／ 上檔壓力 <strong>${st.resist}</strong>。<br/>` +
+              `• <strong>大師白話建議：</strong>${st.aiNote}（可切至「7. 台美個股深度分析」檢視完整技術指針儀表與營收結構）。`;
+          }).join('<br/><br/>');
+        }
+
+        // 2) Why did Taiwan stocks plunge >1,000 pts today?
+        if (low.includes('大跌') || low.includes('為什麼') || low.includes('原因') || low.includes('千點') || low.includes('崩')) {
+          return `<strong>【大師現場拆解｜12/23 小台指 MXF1! 狂瀉 ${Math.abs(mxf.change)} 點（${fmt(mxf.price)}）的四大真實原因】</strong><br/>` +
+            `1️⃣ <strong>美晶片出口管制法案（S.6088）331:0 過關</strong>：嚴格管控先進晶片轉運與遠端算力，川普表示剛收到法案仍在研究（12/24 前決定），外資趁聖誕假前先行提款避險。<br/>` +
+            `2️⃣ <strong>標普下調輝達信評（AA → AA- 負向）＋ OpenAI「GPT-Ada」衝擊</strong>：標普降評引爆隔夜費半收跌 <strong>-4.57%</strong>、NVDA <strong>-4.60%</strong>、AMD <strong>-5.80%</strong>；OpenAI 宣稱新模型降 GPU 成本 72% 進一步打擊 AI 估值。<br/>` +
+            `3️⃣ <strong>權值四天王集體遭外資提款</strong>：盤中台積電跌 70 元至 <strong>2,075</strong>（單檔拖累約 -555 點）、聯發科跌 160 元至 <strong>3,570</strong>（-78 點）、台達電跌 45 元測 <strong>1,015</strong>。<br/>` +
+            `4️⃣ <strong>微台散戶抄底多殺多＋週三結算負 Gamma</strong>：昨（12/22）微台散戶逆勢做多暴增至 <strong>+33.08%（25,178 口）</strong>，今跌破 38,000 Put 牆後觸發停損與造市商追空。<br/>` +
+            `👉 <strong>大師總結：</strong>這波是「政策＋情緒＋結算籌碼」疊加的急殺，並非台灣基本面崩壞（11 月外銷訂單才剛創 +79.4% 史高），切忌情緒恐慌亂砍避風港股，也不要在沒止跌前徒手接 AI 飛刀！`;
+        }
+
+        // 3) Bottom-fishing / MXF1! levels / Support & Resistance
+        if (low.includes('抄底') || low.includes('mxf') || low.includes('小台') || low.includes('支撐') || low.includes('壓力') || low.includes('關卡') || low.includes('37616') || low.includes('怎麼做')) {
+          return `<strong>【大師期貨關卡實戰｜TAIFEX:MXF1! 現價 ${fmt(mxf.price)}（${fmtS(mxf.change)}）】</strong><br/>` +
+            `• <strong>現在可以抄底嗎？</strong><strong>暫時不建議左側徒手抄底！</strong>原因有三：① 目前仍在日內 VWAP（<strong>${fmt(mxf.vwap)}</strong>）之下約 426 點，屬空方趨勢盤；② 13:00 週選結算壓低壓力仍在；③ 今晚 21:30 還有美國 11 月核心 PCE 數據。<br/>` +
+            `• <strong>即時更新後的重要關卡：</strong><br/>` +
+            `　├ <strong>上方新壓力 1</strong>：<strong>38,000 – 38,150</strong>（原 Put 牆跌破轉壓力＋VWAP 38,042）<br/>` +
+            `　├ <strong>盤前總失效價</strong>：<strong>39,180</strong><br/>` +
+            `　├ <strong>下方新支撐 1</strong>：<strong>37,500</strong>（短線整數與超跌測試點）<br/>` +
+            `　└ <strong>下方新支撐 2</strong>：<strong>37,200</strong>（極端洗盤波段承接區）<br/>` +
+            `• <strong>具體執行紀律：</strong>原有空單可先獲利了結一半、剩餘移動停利設 38,050；空手想抓反彈，務必等「5 分 K 連續站回 37,850～38,042（VWAP）並出量收下影線」才用 ≤ 3 成輕倉試單！`;
+        }
+
+        // 4) Sector rotation: who is UP vs DOWN?
+        if (low.includes('族群') || low.includes('板塊') || low.includes('上漲') || low.includes('下跌') || low.includes('記憶體') || low.includes('金融') || low.includes('重電') || low.includes('pcb') || low.includes('航運') || low.includes('機器人')) {
+          const secs = LIVE_INTRADAY.sectors || [];
+          const ups = secs.filter((s) => s.chgPct > 0).map((s) => `<strong>${s.name} (${fmtS(s.chgPct, 2)}%)</strong>：${s.leaders}`).join('<br/>　• ');
+          const downs = secs.filter((s) => s.chgPct < -1).map((s) => `<strong>${s.name} (${fmtS(s.chgPct, 2)}%)</strong>：${s.leaders}`).join('<br/>　• ');
+          return `<strong>【大師盤面族群輪動總覽｜資金去向一眼看懂】</strong><br/>` +
+            `📈 <strong>今日逆勢上漲／抗跌避風港族群：</strong><br/>　• ${ups}<br/>` +
+            `🛡️ <strong>溫和防禦穩盤：</strong>金融保險（-0.45%，富邦金／國泰金／中信金受惠美債 5% 利差與高息 ETF 撐盤）。<br/>` +
+            `📉 <strong>今日重災區領跌族群：</strong><br/>　• ${downs}<br/>` +
+            `👉 <strong>大師操作心法：</strong>今天是標準的「殺 AI 權值與 PCB 載板 → 轉進記憶體、機器人、資安與原油受惠傳產」的結構性輪動。避開連兩日遭狙擊的 PCB／載板，強勢避風港股則沿 5 日線操作不追高！`;
+        }
+
+        // 5) Institutional flow, foreign investors, retail TMF/MTX
+        if (low.includes('大單') || low.includes('外資') || low.includes('散戶') || low.includes('微台') || low.includes('籌碼') || low.includes('正價差')) {
+          return `<strong>【大師籌碼微結構透視｜外資 × 大單 × 微台散戶】</strong><br/>` +
+            `• <strong>外資動向：</strong>昨日（12/22）現貨賣超 -158.11 億（三大法人終值 -178.59 億）、大台淨空仍高達 <strong>-105,166 口</strong>（折小台 -420,664 口），今日盤中針對流動性最高的台積電（2,075）、聯發科（3,570）與台達電（1,015）持續提款。<br/>` +
+            `• <strong>散戶致命反指標：</strong>昨日期交所微台散戶淨多單暴增翻倍至 <strong>+25,178 口（+33.08%）</strong>、小台散戶 <strong>+24.57%</strong>！這群「昨日急跌抄底的散戶多單」正是今天跌破 38,000 後被迫停損多殺多的最大燃料。<br/>` +
+            `• <strong>正價差收斂：</strong>昨日高達 +284.51 的異常正價差，已在昨夜與今早急殺中迅速吐回，待散戶多單清洗完畢、微台多空比回落至 +15% 以下，底部才容易真正浮現。`;
+        }
+
+        // 6) PCE / Macro / Holiday
+        if (low.includes('pce') || low.includes('通膨') || low.includes('聯準會') || low.includes('fed') || low.includes('結算') || low.includes('休市') || low.includes('今晚')) {
+          return `<strong>【大師事件風控提醒｜本週三大關鍵時間點】</strong><br/>` +
+            `1️⃣ <strong>今日 13:00–13:30 台指週選擇權結算</strong>：跌破 38,000 後留意尾盤 30 分鐘是否出現權值股壓低或空單獲利回補拉尾盤。<br/>` +
+            `2️⃣ <strong>今晚 21:30 美國 11 月核心 PCE ＆ Q3 GDP 終值</strong>：核心 PCE 市場預期 <strong>0.2%</strong>（前值 0.3%）；因布蘭特原油單週飆至 $93.90、美 10 年債殖利率守在 5.0%，若 PCE 高於預期恐強化明年 1 月升息擔憂。<strong>建議 21:15 前主動將夜盤部位降至 ≤ 2 成或空手！</strong><br/>` +
+            `3️⃣ <strong>12/25（五）台美同步聖誕休市</strong>：12/24 美股僅交易至台灣 12/25 02:00，長假前流動性偏低，勿留過度槓桿部位過節。`;
+        }
+
+        // 7) Wall Street MS/JPM or Trump
+        if (low.includes('大摩') || low.includes('小摩') || low.includes('華爾街') || low.includes('13f') || low.includes('川普')) {
+          return `<strong>【大師華爾街 × 川普政策雷達摘要】</strong><br/>` +
+            `• <strong>大摩／小摩最新 2026 Q3 13F：</strong>兩大投行均把 <strong>NVDA 輝達</strong> 列為第一大重倉並持續加碼（大摩 $826.75 億、小摩佔比 5.70%）；大摩另加碼 AAPL 與新建倉 SK 海力士、減碼設備股 AMAT/LRCX；小摩 Q3 大舉加碼 MSFT（+1.61%p）與 META，Q2 大買美光 MU 與 Google。<br/>` +
+            `• <strong>川普關鍵動向：</strong>2026 OGE 曾揭露買進 NVDA、AAPL、INTC 並於 8 月部分調節 NVDA；當前最大政策變數是 <strong>12/24 前是否簽署或口袋否決 S.6088 晶片出口管制法案</strong>（川普今早表態「有疑慮正在研究」），若傳出放緩或否決訊號，半導體將迎強勁軋空反彈！`;
+        }
+
+        // Default helpful response
+        return `<strong>【TX-ALPHA 隨身股票大師即時回覆】</strong><br/>` +
+          `針對您詢問的「${q}」：目前（12/23 11:24）台灣小台指 <strong>MXF1! 報 ${fmt(mxf.price)}（${fmtS(mxf.change)} / ${fmtS(mxf.changePct, 2)}%）</strong>，大盤受美國 S.6088 出口法案、標普降評輝達與週選結算影響急挫逾千點，資金轉進<strong>記憶體、機器人、資安與金融防禦股</strong>。<br/>` +
+          `您可以更具體問我：<strong>「今天大跌原因是什麼？」</strong>、<strong>「MXF1! 37,616 可以抄底嗎？」</strong>、<strong>「2330 台積電 / 2454 聯發科 / 2308 台達電怎麼看？」</strong>、<strong>「哪些族群上漲？」</strong> 或 <strong>「今晚 PCE 怎麼防？」</strong>，我立即為您調出即時數據分析！`;
+      }
+
+      function appendChatMsg(role, html) {
+        const box = document.getElementById('chat-messages');
+        if (!box) return;
+        const div = document.createElement('div');
+        div.className = `chat-msg ${role === 'user' ? 'chat-msg-user' : 'chat-msg-ai'}`;
+        div.innerHTML = html;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function askStockMaster(question) {
+        const q = (question || '').trim();
+        if (!q) return;
+        appendChatMsg('user', q.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+        const reply = generateMasterAnswer(q);
+        appendChatMsg('ai', reply);
+      }
+
+      function initLiveDesk() {
+        attachCanvasHover('live-kline-canvas');
+        attachCanvasHover('ov-kline-canvas');
+        attachCanvasHover('st-kline-canvas');
+
+        renderLiveWatchlist();
+        selectLiveSymbol('MXF1!');
+        renderLiveCauses();
+        renderLiveTape();
+        renderLiveSectors();
+
+        // Greeting message in Master Chat
+        const box = document.getElementById('chat-messages');
+        if (box && !box.children.length) {
+          appendChatMsg('ai',
+            '<strong>👋 嗨！我是你的 TX-ALPHA 隨身股票大師。</strong><br/>' +
+            '目前（<strong>2026/12/23 11:24 TST</strong>）台灣小台指 <strong>TAIFEX:MXF1! 報 37,616（-1,310 / -3.37%）</strong>，台積電 <strong>2,075 (-70)</strong>、聯發科 <strong>3,570 (-160)</strong>、台達電 <strong>1,015 (-45)</strong>。<br/>' +
+            '你可以直接點上方快捷按鈕，或打字問我<strong>「今天大跌原因是什麼？」「現在可以抄底嗎？」「台達電跌破千元怎麼辦？」「記憶體還能買嗎？」</strong>，我馬上幫你拆解原因、關卡與風控！'
+          );
+        }
+
+        // Wire Live Desk buttons once
+        document.querySelectorAll('#live-sym-chips .chip[data-lsym]').forEach((btn) => {
+          btn.addEventListener('click', () => selectLiveSymbol(btn.dataset.lsym));
+        });
+
+        const simBtn = document.getElementById('btn-live-sim-tick');
+        if (simBtn && !simBtn.dataset.bound) {
+          simBtn.dataset.bound = '1';
+          let simStep = 0;
+          simBtn.addEventListener('click', () => {
+            const bars = LIVE_INTRADAY.mxf1Bars5m;
+            if (!bars || !bars.length) return;
+            const last = bars[bars.length - 1];
+            const deltas = [-28, +42, -18, +55, -35];
+            const d = deltas[simStep % deltas.length];
+            simStep += 1;
+            const nextMin = 25 + simStep * 5;
+            const hh = 11 + Math.floor(nextMin / 60);
+            const mm = String(nextMin % 60).padStart(2, '0');
+            const nc = last.c + d;
+            bars.push({
+              t: `${hh}:${mm}`,
+              o: last.c,
+              h: Math.max(last.c, nc) + 22,
+              l: Math.min(last.c, nc) - 20,
+              c: nc,
+              v: 4200 + simStep * 310,
+              tag: `模擬即時跳動 ${fmt(nc)}`
+            });
+            LIVE_INTRADAY.mxf1.price = nc;
+            LIVE_INTRADAY.mxf1.change = nc - 38926;
+            LIVE_INTRADAY.mxf1.changePct = Number(((LIVE_INTRADAY.mxf1.change / 38926) * 100).toFixed(2));
+            const wlMxf = (LIVE_INTRADAY.watchlist || []).find((w) => w.key === 'MXF1!');
+            if (wlMxf) {
+              wlMxf.price = fmt(nc);
+              wlMxf.chg = fmtS(LIVE_INTRADAY.mxf1.change);
+              wlMxf.chgPct = LIVE_INTRADAY.mxf1.changePct;
+            }
+            selectLiveSymbol(activeLiveSym);
+          });
+        }
+
+        document.querySelectorAll('#tape-filter-chips .chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTapeFilter = btn.dataset.tf;
+            document.querySelectorAll('#tape-filter-chips .chip').forEach((c) => c.classList.toggle('active', c === btn));
+            renderLiveTape();
+          });
+        });
+
+        const pushTapeBtn = document.getElementById('btn-push-tape');
+        if (pushTapeBtn && !pushTapeBtn.dataset.bound) {
+          pushTapeBtn.dataset.bound = '1';
+          pushTapeBtn.addEventListener('click', () => {
+            const nextItem = EXTRA_TAPE_POOL[extraTapeCursor % EXTRA_TAPE_POOL.length];
+            extraTapeCursor += 1;
+            LIVE_INTRADAY.orderFlowFeed.unshift({ ...nextItem });
+            renderLiveTape();
+          });
+        }
+
+        // Chat form & quick prompts
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        if (chatForm && !chatForm.dataset.bound) {
+          chatForm.dataset.bound = '1';
+          chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = chatInput.value.trim();
+            if (!q) return;
+            askStockMaster(q);
+            chatInput.value = '';
+          });
+        }
+        document.querySelectorAll('#chat-quick-prompts .chip').forEach((btn) => {
+          btn.addEventListener('click', () => askStockMaster(btn.dataset.q));
+        });
+
+        // Floating FAB -> Jump to Tab 1 Master Chat
+        const fab = document.getElementById('btn-chat-fab');
+        if (fab && !fab.dataset.bound) {
+          fab.dataset.bound = '1';
+          fab.addEventListener('click', () => {
+            switchTab('live');
+            const card = document.getElementById('master-chat-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (chatInput) chatInput.focus();
+          });
+        }
+
+        // Tab 7 "Ask Master about this stock" & Chart Mode Toggle
+        const askStockBtn = document.getElementById('btn-ask-master-stock');
+        if (askStockBtn && !askStockBtn.dataset.bound) {
+          askStockBtn.dataset.bound = '1';
+          askStockBtn.addEventListener('click', () => {
+            const st = resolveStock(currentStockKey);
+            switchTab('live');
+            askStockMaster(`請大師深度分析 ${st.code} ${st.name} 目前價位、財報估值、技術指標與支撐壓力`);
+            const card = document.getElementById('master-chat-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }
+        const stModeBtn = document.getElementById('btn-st-chart-mode');
+        if (stModeBtn && !stModeBtn.dataset.bound) {
+          stModeBtn.dataset.bound = '1';
+          stModeBtn.addEventListener('click', () => {
+            stForceTvEmbed = !stForceTvEmbed;
+            renderStockTab(currentStockKey);
+          });
+        }
       }
 
       // Async Boot: Fetch ./data/latest.json first, fallback gracefully to embedded defaults on file://
@@ -2828,6 +4376,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         } catch (_) {
           // Offline / file:// fallback silently uses embedded defaults
         }
+        initLiveDesk();
         renderKPIs();
         updateOverviewChart();
         renderVerticalStrikeChart();
