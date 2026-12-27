@@ -1,0 +1,43 @@
+name: Daily TX-ALPHA Market Data Sync
+
+on:
+  schedule:
+    # 06:50 Taipei Time (UTC+8) = 22:50 UTC (Sun-Thu -> Mon-Fri morning after night session)
+    - cron: '50 22 * * 0-4'
+    # 15:15 Taipei Time (UTC+8) = 07:15 UTC (Mon-Fri afternoon after TAIFEX/TWSE official close)
+    - cron: '15 7 * * 1-5'
+    # 16:05 Taipei Time (UTC+8) = 08:05 UTC (Mon-Fri after TWSE T86 & TPEx 3-Inst sector flows publish)
+    - cron: '5 8 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-market-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch latest official TWSE, TAIFEX, TPEX & TradingView data
+        run: |
+          node scripts/update-market-data.mjs
+          node scripts/fetch-sector-tide.mjs
+
+      - name: Commit and push updated JSON data
+        run: |
+          git config user.name "tx-alpha-bot"
+          git config user.email "tx-alpha-bot@users.noreply.github.com"
+          git add data/latest.json data/tv_market_index.json data/tpex_candles.json data/sector_tide.json
+          if git diff --cached --quiet; then
+            echo "No market data changes to commit."
+          else
+            git commit -m "chore(data): auto-sync official TWSE/TAIFEX/TPEX/Sector-Tide market data"
+            git push
+          fi

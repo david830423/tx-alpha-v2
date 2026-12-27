@@ -1,131 +1,120 @@
 {
-  "schemaVersion": "2.2.0",
-  "generatedAtTaipei": "2026-12-22 23:15:00 UTC+8",
-  "marketDate": "2026-12-22",
-  "targetDate": "2026-12-23",
+  "schemaVersion": "3.0.0",
+  "generatedAtTaipei": "2026-12-28 06:39 UTC+8",
+  "marketDate": "2026-12-24",
+  "targetDate": "2026-12-29",
   "meta": {
-    "slaBadge": "12/22 官方＋23:14 夜盤",
+    "slaBadge": "12-24 官方收盤＋夜盤 04:59",
     "slaTimestamps": [
       {
-        "label": "TAIFEX 日盤／三大法人／散戶",
-        "value": "2026-12-22 15:12"
+        "label": "TAIFEX 日盤收盤／OI／結算",
+        "value": "2026-12-24 15:10 TPE"
       },
       {
-        "label": "TAIFEX 選擇權 PC／OI 牆",
-        "value": "2026-12-22 15:14"
+        "label": "TAIFEX 三大法人／前十大／PC比",
+        "value": "2026-12-24 15:15 TPE"
       },
       {
-        "label": "TWSE 現貨／三大法人終值",
-        "value": "2026-12-22 15:30"
+        "label": "TAIFEX 選擇權 202612F4 牆",
+        "value": "2026-12-24 15:15 TPE"
       },
       {
-        "label": "CBC 央行 USD/TWD 收盤",
-        "value": "2026-12-22 33.120"
+        "label": "TWSE 加權現貨／三大法人終值",
+        "value": "2026-12-24 15:30 TPE"
       },
       {
-        "label": "經濟部 11 月外銷訂單",
-        "value": "2026-12-22 16:00"
+        "label": "TAIFEX VIX 波動率終值",
+        "value": "2026-12-24 37.89"
       },
       {
-        "label": "夜盤即時／美股盤中報價",
-        "value": "2026-12-22 23:14"
+        "label": "TAIFEX 夜盤最新快照",
+        "value": "2026-12-24 04:59:53 TPE"
       }
     ],
-    "preMarketKicker": "2026/12/23（三）盤前決策視角 · 動態載入 data/latest.json · 滑鼠移至任一方格或 (?) 可看白話說明",
-    "preMarketTitle": "偏空震盪・建議輕倉試單（上限 4 成）｜失效價 39,180",
-    "postMarketKicker": "2026/12/22（二）盤後官方終值＋23:14 夜盤驗證視角",
-    "postMarketTitle": "TX 日盤收 38,952 (-940)｜夜盤續殺測 38,053 印證正價差補跌與散戶反指標",
-    "plainSummaryHtml": "<strong>一句話看懂今日策略：</strong>方向訊號<strong>偏空（-32 分）</strong>、正價差 +284.51 觸發「&gt;250 點下移支撐規則」且微台散戶做多暴衝至 <strong>+33.08%</strong>；23:14 夜盤已急殺至 <strong>38,301（低 38,053）</strong>印證補跌，風控亮<strong>紅燈</strong>（上限 <strong>30%–40%</strong>），以「反彈靠壓輕倉偏空」為主，日盤站穩 <strong>39,180</strong> 則偏空失效撤退。",
-    "directionNote": "日盤長黑 -940、前十大減碼 -2,106 與微台散戶多空比暴升至 +33.08% 偏空；惟外資日回補 +2,322 口與未平倉 PC 比升至 61.35% 提供緩衝，屬偏空震盪格局。",
-    "riskNote": "VIX 37.42 換算單日 1σ 潛在波動 ±918 點（38,034–39,870），疊加 23:14 費半重挫 -6.06%、12/23 週選結算與 21:30 美國核心 PCE，不宜重倉。",
-    "invalidationNote": "日盤有效站穩 39,180 以上，偏空劇本無條件失效撤退；正價差 +284.51 觸發 >250 點規則，支撐 1 下移至 38,450–38,500、支撐 2 看 38,000–38,050。",
+    "preMarketKicker": "2026-12-24 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
+    "preMarketTitle": "高波動震盪測底・輕倉防守（上限 3–4 成）｜上方關鍵反壓 39,000",
+    "postMarketKicker": "2026-12-24 官方盤後終值＋夜盤即時驗證",
+    "postMarketTitle": "TX 202701 收 38,306 (+942)｜加權 38,040.02 (+768.89)",
+    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-24 官方終值）：</strong>大盤長黑重挫 <span class=\"mono\">768.89</span> 點、台指期收 <strong class=\"mono\">38,306（942 / 2.52%）</strong>，正價差已自 +284.51 大幅收斂至 <strong class=\"mono\">+265.98</strong> 點；盤中急殺後<strong>外資現貨竟逆勢轉買 +253 億、期貨淨空大回補至 -99,484 口</strong>，但 TAIFEX VIX 攀升至 <strong class=\"mono\">37.89</strong>（單日 1σ ±914 點），仍屬紅燈高波動，倉位上限嚴控 <strong>30%–40%</strong>。",
+    "directionNote": "12/23 重挫後出現「現貨外資轉買 +253 億＋期貨空單回補」的短線止跌訊號，但前十大淨多續減至 +14,343 口、未平倉 PC 比降至 59.95%，屬空方急殺後的弱勢築底震盪。",
+    "riskNote": "VIX 升至 37.89，換算單日 1σ 潛在波動 ±914 點（37,392–39,220），紅燈高波動期間務必縮倉並緊盯夜盤高低點（37,901–38,746）。",
+    "invalidationNote": "若日盤站穩夜盤高點／週選壓力 39,000 以上則短空失效轉區間反彈；若跌破 36,000（202612F4 Put 牆）需提防下檔擴散。",
     "postMarketBullets": [
-      "<strong>日夜盤與正價差補跌驗證：</strong>12/22 日盤收 <span class=\"mono c-down\">38,952（-940 / -2.36%）</span>、結算 <span class=\"mono c-1\">38,926</span>、OI <span class=\"mono c-1\">123,728</span> 口；23:14 夜盤隨費半重挫 -6.06% 續殺至 <span class=\"mono c-down\">38,301（低 38,053 / -625）</span>，精準測試支撐 2（38,000–38,050）與 VIX -1σ（38,034）。",
-      "<strong>現貨、台積電與匯率終值：</strong>加權收 <span class=\"mono c-down\">38,667.49（-853.20）</span>，成交值 <span class=\"mono\">7,313.93 億</span>；台積電收 <span class=\"mono c-down\">2,145（-50）</span> 拖累約 -397 點；央行 16:00 匯率收 <span class=\"mono c-down\">33.120（貶 8.8 分）</span>，追平 1 個月低點。",
-      "<strong>法人與散戶籌碼對決：</strong>TWSE 三大法人終值合計賣超 <span class=\"mono c-down\">-178.59 億</span>（外資 -158.11 億、投信 -20.60 億、自營 +0.12 億）；外資期貨淨空 <span class=\"mono c-down\">-105,166</span> 口但日回補 <span class=\"mono c-up\">+2,322</span> 口；微台散戶多空比暴增至 <span class=\"mono c-red\">+33.08%</span>（+25,178 口）、小台散戶 <span class=\"mono c-red\">+24.57%</span>（+6,800 口），抄底反指標偏空。",
-      "<strong>基本面緩衝（16:00 公布）：</strong>經濟部公布台灣 11 月外銷訂單達 <span class=\"mono c-up\">1,309.8 億美元（年增 +79.4%）</span>創史上新高，AI 與電子產品（+104.9%）強勁，為 38,000 關卡中線基本面護城河。"
+      "<strong>日盤重挫與夜盤止穩：</strong>2026-12-24 台指期 202701 收 <span class=\"mono c-down\">38,306（942 / 2.52%）</span>、結算 <span class=\"mono c-1\">38,287</span>、OI <span class=\"mono c-1\">119,912</span> 口；夜盤最新 <span class=\"mono c-up\">37,988（-299）</span>，高 38,746 / 低 37,901。",
+      "<strong>現貨與正價差收斂：</strong>加權收 <span class=\"mono c-down\">38,040.02（768.89 / 2.06%）</span>，成交值 <span class=\"mono\">5882.95 億</span>；正價差大幅收斂至 <span class=\"mono\">+265.98 點</span>（低於 250 點防禦門檻）。",
+      "<strong>三大法人籌碼分歧：</strong>外資現貨逆勢轉買 <span class=\"mono c-up\">+253 億</span>、投信賣超 <span class=\"mono c-down\">-49.9 億</span>、自營賣超 <span class=\"mono c-down\">20.69 億</span>（合計 223.79 億）；外資期貨淨空大幅回補至 <span class=\"mono\">-99,484</span> 口（當日交易淨多 +-1,467 口）。",
+      "<strong>最新選擇權結構（202612F4）：</strong>未平倉 PC 比降至 <span class=\"mono\">59.95%</span>（成交量 PC 比 125.24%）；上方壓力 Call 牆 <span class=\"mono\">39,000（2,341 口）</span>、下方支撐 Put 牆 <span class=\"mono\">37,500 / 36,000</span>。"
     ]
   },
   "officialData": {
     "tx202701": {
-      "open": 39713,
-      "high": 39850,
-      "low": 38743,
-      "close": 38952,
-      "change": -940,
-      "changePct": -2.36,
-      "volume": 51958,
-      "nightMorningClose": 39880,
-      "settlement": 38926,
-      "oi": 123728,
-      "oiPrev": 126195,
-      "oiChange": -2467
+      "contract": "202701",
+      "open": 37935,
+      "high": 38471,
+      "low": 37777,
+      "close": 38306,
+      "change": 942,
+      "changePct": 2.52,
+      "volume": 82634,
+      "settlement": 38287,
+      "oi": 119912
     },
     "txLiveNight": {
-      "timestampTst": "2026-12-22 23:14 TST",
-      "open": 38867,
-      "high": 38896,
-      "low": 38053,
-      "last": 38301,
-      "diff": -625,
-      "diffPct": -1.61,
-      "volume": 24360,
-      "refPrice": 38926
+      "symbolId": "TXFA7-M",
+      "name": "臺指期017",
+      "timestampTst": "2026-12-24 04:59:53 TPE",
+      "open": 38190,
+      "high": 38746,
+      "low": 37901,
+      "last": 37988,
+      "diff": -299,
+      "diffPct": -0.78,
+      "volume": 19442,
+      "refPrice": 38287
     },
     "taiex": {
-      "open": 39224.14,
-      "high": 39538.62,
-      "low": 38549.58,
-      "close": 38667.49,
-      "change": -853.2,
-      "changePct": -2.16,
-      "turnoverBillion": 7313.93,
-      "ma5": 38351.86,
-      "ma10": 37921.73,
-      "ma20": 39032.69
+      "close": 38040.02,
+      "change": 768.89,
+      "changePct": 2.06,
+      "turnoverBillion": 5882.95
     },
     "basis": {
-      "points": 284.51,
-      "settlementBasis": 258.51,
-      "pct": 0.736,
-      "annualized29dPct": 9.26,
+      "points": 265.98,
+      "settlementBasis": 246.98,
+      "pct": 0.7,
       "over250RuleTriggered": true,
-      "arbitrageNote": "空期貨買現貨，收斂時壓抑期貨漲幅或補跌；已超過 +250 點門檻，強制下移支撐 1 並放寬停損緩衝"
+      "arbitrageNote": "正價差超過 +250 點防禦門檻，套利「空期貨、買現貨」收斂賣壓偏重"
     },
     "vix": {
-      "value": 37.42,
-      "prev": 36.73,
-      "change": 0.69,
-      "implied1SigmaPts": 918,
-      "lower1Sigma": 38034,
-      "upper1Sigma": 39870
+      "value": 37.89,
+      "implied1SigmaPts": 914,
+      "lower1Sigma": 37392,
+      "upper1Sigma": 39220
     },
     "twseInst": {
-      "foreignBillion": -158.11,
-      "trustBillion": -20.6,
-      "dealerPropBillion": 3.92,
-      "dealerHedgeBillion": -3.8,
-      "dealerBillion": 0.12,
-      "totalBillion": -178.59
+      "foreignBillion": 253,
+      "trustBillion": -49.9,
+      "dealerPropBillion": 14.51,
+      "dealerHedgeBillion": 6.18,
+      "dealerBillion": 20.69,
+      "totalBillion": 223.79
     },
     "foreign": {
-      "spotBillion": -158.11,
-      "txNetOI": -105166,
-      "txDailyChange": 2322,
-      "txTradeNet": 2373,
-      "txOnlyMtxEquivalent": -420664,
-      "txoNetOI": 17185
+      "spotBillion": 253,
+      "txNetOI": -99484,
+      "txDailyChange": -1467,
+      "txOnlyMtxEquivalent": -397936
     },
     "trust": {
-      "spotBillion": -20.6,
-      "txNetOI": 100254,
-      "txDailyChange": -2132,
+      "spotBillion": -49.9,
+      "txNetOI": 98617,
+      "txDailyChange": 2252,
       "note": "主為槓桿型 ETF（00631L）被動曝險，非替外資對鎖"
     },
     "dealer": {
-      "spotBillion": 0.12,
-      "txNetOI": -3277,
-      "txDailyChange": 3
+      "spotBillion": 20.69,
+      "txNetOI": -2671,
+      "txDailyChange": -646
     },
     "retail": {
       "mtx": {
@@ -143,63 +132,101 @@
       }
     },
     "top10AllContracts": {
-      "prev": 17139,
-      "curr": 15033,
-      "dailyChange": -2106,
-      "specCurr": 8872,
-      "nearTop5Net": 29839,
-      "nearTop10Net": 15410
+      "curr": 14343,
+      "specCurr": 12468,
+      "nearTop5Net": 28508
     },
     "options": {
+      "activeExpiry": "202612F4",
       "oiPcRatio": {
-        "prev": 56.04,
-        "curr": 61.35,
-        "dailyChangePctPt": 5.31,
+        "prev": 45.46,
+        "curr": 59.95,
+        "dailyChangePctPt": 14.49,
         "direction": "UP"
       },
       "volPcRatio": {
-        "prev": 90.04,
-        "curr": 85.16,
-        "dailyChangePctPt": -4.88,
-        "direction": "DOWN"
+        "curr": 125.24
       },
       "atm10PctCallWall": {
-        "strike": 40000,
-        "oi": 5199
+        "strike": 39000,
+        "oi": 2341
       },
       "atm10PctPutWall": {
-        "strike": 38000,
-        "oi": 2802
+        "strike": 36000,
+        "oi": 2697
       },
       "secondaryPutWall": {
-        "strike": 38500,
-        "oi": 1795
+        "strike": 37500,
+        "oi": 2081
       },
-      "allContractsFarCallOutlier": 42900,
+      "allContractsOtmOutlier": 42000,
+      "instOptionsAmtBillion": {
+        "foreignCall": 6.87,
+        "foreignPut": 0.13,
+        "dealerCall": 5.72,
+        "dealerPut": 1.67,
+        "trustCall": -13.62
+      },
       "strikesChart": [
         {
-          "p": 40500
-        },
-        {
           "p": 40000,
-          "callOI": 5199
+          "callOI": 2192,
+          "putOI": 32
         },
         {
-          "p": 39500
-        },
-        {
-          "p": 39000
+          "p": 39000,
+          "callOI": 2341,
+          "putOI": 46
         },
         {
           "p": 38500,
-          "putOI": 1795
+          "callOI": 1075,
+          "putOI": 916
         },
         {
           "p": 38000,
-          "putOI": 2802
+          "callOI": 1996,
+          "putOI": 873
         },
         {
-          "p": 37500
+          "p": 37900,
+          "callOI": 3799,
+          "putOI": 316
+        },
+        {
+          "p": 37700,
+          "callOI": 3673,
+          "putOI": 348
+        },
+        {
+          "p": 37600,
+          "callOI": 597,
+          "putOI": 1071
+        },
+        {
+          "p": 37500,
+          "callOI": 642,
+          "putOI": 2081
+        },
+        {
+          "p": 37000,
+          "callOI": 141,
+          "putOI": 1651
+        },
+        {
+          "p": 36900,
+          "callOI": 4003,
+          "putOI": 333
+        },
+        {
+          "p": 36800,
+          "callOI": 4008,
+          "putOI": 569
+        },
+        {
+          "p": 36000,
+          "callOI": 3,
+          "putOI": 2697
         }
       ]
     },
@@ -448,21 +475,10 @@
     ]
   },
   "engines": {
-    "directionScore": -32,
-    "directionLabel": "偏空震盪",
-    "riskRegime": "RED",
-    "riskLabel": "紅燈警戒（最多 4 成倉）",
-    "positionCapPct": "30-40",
-    "convictionLevel": "L2",
-    "convictionLabel": "L2 輕倉試單",
-    "invalidationPrice": 39180,
-    "resistance1": "38,930–39,030",
-    "resistance2": "39,350–39,500",
-    "support1": "38,450–38,500",
-    "support2": "38,000–38,050",
-    "stopBufferPts": "220–260",
-    "basisRuleTriggered": true,
-    "summaryOneLiner": "整體偏空震盪（L2 輕倉試單，上限 30–40%）；壓力 1：38,930–39,030、壓力 2：39,350–39,500；支撐 1（因正價差 >250 下移）：38,450–38,500、支撐 2：38,000–38,050；單一失效價：39,180。"
+    "directionScore": -18,
+    "riskLight": "RED",
+    "maxPositionPct": "30%–40%",
+    "invalidationPrice": 39000
   },
   "kpis": [
     {
