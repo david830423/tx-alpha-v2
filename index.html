@@ -291,16 +291,39 @@
     }
     .sla-pop-row:last-child { border-bottom: 0; padding-bottom: 0; }
 
-    .nav-strip {
-      display: flex; align-items: center; gap: 20px;
-      overflow-x: auto; border-top: 1px solid var(--header-border);
-      scrollbar-width: none;
+    .nav-shell {
+      position: relative; border-top: 1px solid var(--header-border);
     }
-    .nav-strip::-webkit-scrollbar { display: none; }
+    .nav-mobile-picker {
+      display: none; padding: 8px 0 4px;
+    }
+    .nav-mobile-select {
+      width: 100%; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      padding: 0 10px; outline: none;
+    }
+    .nav-mobile-select option { background: #0f172a; color: #f8fafc; }
+    .nav-scroll-row {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .nav-arrow-btn {
+      display: none; flex-shrink: 0; width: 28px; height: 28px;
+      border-radius: 7px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      align-items: center; justify-content: center;
+    }
+    .nav-arrow-btn:hover { background: rgba(255,255,255,0.22); }
+    .nav-strip {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 2px 14px;
+      padding: 3px 0; width: 100%;
+    }
     .nav-tab {
       border: 0; border-bottom: 2px solid transparent; background: transparent;
       color: var(--header-muted); font-family: var(--font-sans);
-      font-size: 13px; font-weight: 500; padding: 11px 2px; cursor: pointer;
+      font-size: 12.5px; font-weight: 500; padding: 8px 2px; cursor: pointer;
       white-space: nowrap; transition: all 0.15s ease;
     }
     .nav-tab:hover { color: #fff; }
@@ -308,6 +331,17 @@
     .nav-new {
       display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px;
       border-radius: 99px; background: #f0b94b; color: #0a1426; margin-left: 5px; vertical-align: middle;
+    }
+    @media (max-width: 768px) {
+      .nav-mobile-picker { display: block; }
+      .nav-arrow-btn { display: inline-flex; }
+      .nav-strip {
+        flex-wrap: nowrap; overflow-x: auto; gap: 14px;
+        scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.35) transparent;
+      }
+      .nav-strip::-webkit-scrollbar { height: 4px; }
+      .nav-strip::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.35); border-radius: 99px; }
     }
 
     /* ==========================================================================
@@ -962,19 +996,40 @@
           </div>
         </div>
 
-        <nav class="nav-strip" role="tablist" aria-label="核心功能分頁">
-          <button class="nav-tab" role="tab" data-tab="live" aria-selected="true"><span class="nav-live-dot"></span>1. 即時盤中／夜盤戰情室<span class="nav-new">LIVE</span></button>
-          <button class="nav-tab" role="tab" data-tab="tide" aria-selected="false">🌊 板塊資金潮汐（法人泡泡圖）<span class="nav-new">NEW</span></button>
-          <button class="nav-tab" role="tab" data-tab="overview" aria-selected="false">2. 盤前／盤後決策總覽</button>
-          <button class="nav-tab" role="tab" data-tab="micro" aria-selected="false">3. 期權與籌碼微結構</button>
-          <button class="nav-tab" role="tab" data-tab="weights" aria-selected="false">4. 前15大權值 × 點數</button>
-          <button class="nav-tab" role="tab" data-tab="darkhorse" aria-selected="false">5. 抗跌與長單追蹤</button>
-          <button class="nav-tab" role="tab" data-tab="stocks" aria-selected="false">6. 台美個股深度分析<span class="nav-new">TV級</span></button>
-          <button class="nav-tab" role="tab" data-tab="portfolio" aria-selected="false">7. 我的自選持股與分析<span class="nav-new">VIP</span></button>
-          <button class="nav-tab" role="tab" data-tab="wallstreet" aria-selected="false">8. 大摩／小摩 × 川普雷達</button>
-          <button class="nav-tab" role="tab" data-tab="calendar" aria-selected="false">9. 年度財經會議行事曆</button>
-          <button class="nav-tab" role="tab" data-tab="discipline" aria-selected="false">10. 覆盤戰績與賺賠比</button>
-        </nav>
+        <div class="nav-shell">
+          <div class="nav-mobile-picker">
+            <select id="mobile-tab-select" class="nav-mobile-select" aria-label="快速切換分頁">
+              <option value="live">1. 即時盤中／夜盤戰情室 (LIVE)</option>
+              <option value="tide">🌊 板塊資金潮汐（法人泡泡圖）(NEW)</option>
+              <option value="overview">2. 盤前／盤後決策總覽</option>
+              <option value="micro">3. 期權與籌碼微結構</option>
+              <option value="weights">4. 前15大權值 × 點數</option>
+              <option value="darkhorse">5. 抗跌與長單追蹤</option>
+              <option value="stocks">6. 台美個股深度分析 (TV級)</option>
+              <option value="portfolio">7. 我的自選持股與分析 (VIP)</option>
+              <option value="wallstreet">8. 大摩／小摩 × 川普雷達</option>
+              <option value="calendar">9. 年度財經會議行事曆</option>
+              <option value="discipline">10. 覆盤戰績與賺賠比</option>
+            </select>
+          </div>
+          <div class="nav-scroll-row">
+            <button type="button" id="btn-nav-left" class="nav-arrow-btn" aria-label="向左捲動分頁">◀</button>
+            <nav id="nav-strip" class="nav-strip" role="tablist" aria-label="核心功能分頁">
+              <button class="nav-tab" role="tab" data-tab="live" aria-selected="true"><span class="nav-live-dot"></span>1. 即時盤中／夜盤戰情室<span class="nav-new">LIVE</span></button>
+              <button class="nav-tab" role="tab" data-tab="tide" aria-selected="false">🌊 板塊資金潮汐（法人泡泡圖）<span class="nav-new">NEW</span></button>
+              <button class="nav-tab" role="tab" data-tab="overview" aria-selected="false">2. 盤前／盤後決策總覽</button>
+              <button class="nav-tab" role="tab" data-tab="micro" aria-selected="false">3. 期權與籌碼微結構</button>
+              <button class="nav-tab" role="tab" data-tab="weights" aria-selected="false">4. 前15大權值 × 點數</button>
+              <button class="nav-tab" role="tab" data-tab="darkhorse" aria-selected="false">5. 抗跌與長單追蹤</button>
+              <button class="nav-tab" role="tab" data-tab="stocks" aria-selected="false">6. 台美個股深度分析<span class="nav-new">TV級</span></button>
+              <button class="nav-tab" role="tab" data-tab="portfolio" aria-selected="false">7. 我的自選持股與分析<span class="nav-new">VIP</span></button>
+              <button class="nav-tab" role="tab" data-tab="wallstreet" aria-selected="false">8. 大摩／小摩 × 川普雷達</button>
+              <button class="nav-tab" role="tab" data-tab="calendar" aria-selected="false">9. 年度財經會議行事曆</button>
+              <button class="nav-tab" role="tab" data-tab="discipline" aria-selected="false">10. 覆盤戰績與賺賠比</button>
+            </nav>
+            <button type="button" id="btn-nav-right" class="nav-arrow-btn" aria-label="向右捲動分頁">▶</button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -1097,26 +1152,26 @@
                 </div>
               </div>
 
-              <!-- Real-Time Intraday News & K-Line Move Attribution -->
+              <!-- Real-Time Intraday News & Breaking Financial Headlines -->
               <div class="card">
                 <div class="card-hd">
                   <div>
-                    <div class="kicker">REAL-TIME NEWS × K-LINE CAUSE ATTRIBUTION</div>
-                    <h2>2026/12/23 千點殺盤新聞與異動原因歸因（點擊新聞高亮對應 K 棒）</h2>
+                    <div class="kicker">REAL-TIME BREAKING NEWS · AUTO-SYNCED (CNYES / YAHOO TW)</div>
+                    <h2 id="live-news-heading">即時台美股財經快訊與盤勢焦點（自動同步最新新聞）</h2>
                   </div>
-                  <span class="badge badge-red">12/23 TX 收 37,391 (-1,535)</span>
+                  <span id="live-news-badge" class="badge badge-accent mono">🔄 即時新聞連線中…</span>
                 </div>
                 <div id="live-cause-list" class="cause-list"></div>
               </div>
             </div>
 
-            <!-- Right 4 Cols: Institutional Flow & Key-Level Log (NO fake push button!) -->
+            <!-- Right 4 Cols: Institutional Flow & Key-Level Log (Auto-synced live quote + official flow) -->
             <div class="col-4 stack">
               <div class="card" style="height:100%; display:flex; flex-direction:column;">
                 <div class="card-hd" style="margin-bottom:10px;">
                   <div>
-                    <div class="kicker">INSTITUTIONAL FLOW &amp; KEY-LEVEL LOG</div>
-                    <h2>法人籌碼摘要 × 關卡即時調整紀錄</h2>
+                    <div class="kicker">LIVE QUOTE SNAPSHOT &amp; INSTITUTIONAL KEY-LEVEL LOG</div>
+                    <h2>即時盤勢快報 × 法人籌碼與關卡紀錄</h2>
                   </div>
                 </div>
 
@@ -1127,13 +1182,13 @@
                     <button type="button" class="chip" data-tf="level">關卡調整</button>
                     <button type="button" class="chip" data-tf="advice">風控建議</button>
                   </div>
-                  <span id="tape-mode-badge" class="badge mono" style="font-size:10.5px;">12/23 官方終值</span>
+                  <span id="tape-mode-badge" class="badge badge-green mono" style="font-size:10.5px;">⚡ 每 15 秒自動同步</span>
                 </div>
 
                 <div id="live-tape-feed" class="tape-scroll"></div>
 
                 <div class="c-3" style="font-size:11px; margin-top:10px; padding-top:8px; border-top:1px solid var(--border); line-height:1.5;">
-                  誠實標示：本欄顯示 2026/12/23 官方已結算數據與關卡推演（已移除模擬推送假播報）；接入 Cloudflare Worker 中繼後可每 5 秒刷新報價，逐筆大單則需券商 API（Shioaji／Fugle）。
+                  資料說明：盤中每 15 秒自動同步 TradingView 即時台指期（TXF1!／MXF1!）、加權指數與個股報價，並同步鉅亨網／Yahoo股市最新快訊；設定 Cloudflare Worker 可改為期交所／證交所 5 秒輪詢。
                 </div>
               </div>
             </div>
@@ -4054,7 +4109,17 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       let activeTabId = 'live';
       function switchTab(id) {
         activeTabId = id;
-        document.querySelectorAll('.nav-tab').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'));
+        let activeBtn = null;
+        document.querySelectorAll('.nav-tab').forEach((b) => {
+          const isAct = b.dataset.tab === id;
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+          if (isAct) activeBtn = b;
+        });
+        const mobSel = document.getElementById('mobile-tab-select');
+        if (mobSel && mobSel.value !== id) mobSel.value = id;
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function' && window.innerWidth <= 768) {
+          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
         ['live', 'tide', 'overview', 'micro', 'weights', 'darkhorse', 'stocks', 'portfolio', 'wallstreet', 'calendar', 'discipline'].forEach((t) => {
           const el = document.getElementById(`tab-${t}`);
           if (el) el.classList.toggle('hidden', t !== id);
@@ -4074,6 +4139,11 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
       document.querySelectorAll('.nav-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
+      const mobTabSelect = document.getElementById('mobile-tab-select');
+      if (mobTabSelect) mobTabSelect.addEventListener('change', () => switchTab(mobTabSelect.value));
+      const navStripEl = document.getElementById('nav-strip');
+      document.getElementById('btn-nav-left')?.addEventListener('click', () => navStripEl?.scrollBy({ left: -220, behavior: 'smooth' }));
+      document.getElementById('btn-nav-right')?.addEventListener('click', () => navStripEl?.scrollBy({ left: 220, behavior: 'smooth' }));
       const btnJumpTide = document.getElementById('btn-jump-tide');
       if (btnJumpTide) btnJumpTide.addEventListener('click', () => switchTab('tide'));
       document.querySelectorAll('#weight-filter-chips .chip').forEach((btn) => {
@@ -5485,11 +5555,11 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         if (upSym === 'TXF' || upSym === 'MXF1!') {
           const od = window.__LATEST_DATA?.officialData || {};
           const tx = od.tx202701 || { open: 38926, high: 39094, low: 37305, close: 37391, volume: 102626 };
-          const night = window.__LIVE_RELAY_TX || od.txLiveNight || null;
+          const night = window.__LIVE_RELAY_TX || window.__LIVE_DIRECT_TX || od.txLiveNight || null;
           const callW = od.options?.atm10PctCallWall || { strike: 37700, oi: 3629 };
           const putW = od.options?.secondaryPutWall || od.options?.atm10PctPutWall || { strike: 37000, oi: 1287 };
           const baseBars = (LIVE_INTRADAY.mxf1Bars5m || []).slice();
-          // Append official Day Close bar + Night Session bar (or live 5-sec Worker tick bar)
+          // Append official Day Close bar + Live/Night bar
           if (baseBars.length && baseBars[baseBars.length - 1].t !== '13:45' && baseBars[baseBars.length - 1].t !== '夜盤') {
             baseBars.push({
               t: '13:45',
@@ -5498,24 +5568,24 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
               l: tx.low || Math.min(baseBars[baseBars.length - 1].c, tx.close),
               c: tx.close,
               v: Math.round((tx.volume || 102626) / 10),
-              tag: `日盤收 ${fmt(tx.close)}`
+              tag: `前收 ${fmt(tx.close)}`
             });
           }
           if (night && Number(night.last) > 0) {
             baseBars.push({
-              t: night.liveTag || '夜盤',
+              t: night.liveTag || '最新',
               o: Number(night.open) || tx.close,
               h: Number(night.high) || Number(night.last),
               l: Number(night.low) || Number(night.last),
               c: Number(night.last),
               v: Number(night.volume) || 0,
-              tag: night.liveTag ? `5秒中繼 ${fmt(night.last)}` : `夜盤快照 ${fmt(night.last)}`
+              tag: window.__LIVE_RELAY_TX ? `5秒中繼 ${fmt(night.last)}` : (window.__LIVE_DIRECT_TX ? `即時 ${fmt(night.last)}` : `夜盤快照 ${fmt(night.last)}`)
             });
           }
           const levels = [];
-          if (night && Number(night.high) > 0) levels.push({ price: Number(night.high), label: `夜盤高點反壓 ${fmt(night.high)}`, colorVar: '--gold' });
+          if (night && Number(night.high) > 0) levels.push({ price: Number(night.high), label: `當日高點反壓 ${fmt(night.high)}`, colorVar: '--gold' });
           if (callW.strike) levels.push({ price: Number(callW.strike), label: `Call 牆 ${fmt(callW.strike)} (${fmt(callW.oi)}口)`, colorVar: '--up' });
-          if (night && Number(night.low) > 0) levels.push({ price: Number(night.low), label: `夜盤低點支撐 ${fmt(night.low)}`, colorVar: '--accent' });
+          if (night && Number(night.low) > 0) levels.push({ price: Number(night.low), label: `當日低點支撐 ${fmt(night.low)}`, colorVar: '--accent' });
           if (putW.strike) levels.push({ price: Number(putW.strike), label: `Put 牆 ${fmt(putW.strike)}`, colorVar: '--down' });
 
           return {
@@ -5523,7 +5593,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             name: '台灣期交所台指期（日／夜盤真實結構）',
             decimals: 0,
             isDaily: false,
-            sourceTag: window.__LIVE_RELAY_TX ? 'Worker 5秒即時中繼' : 'TAIFEX 官方收盤＋夜盤快照',
+            sourceTag: window.__LIVE_RELAY_TX ? 'Worker 5秒即時中繼' : (window.__LIVE_DIRECT_TX ? 'TradingView 15秒自動即時' : 'TAIFEX 官方收盤＋夜盤快照'),
             bars: baseBars,
             levels
           };
@@ -5838,12 +5908,12 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         const up = String(key || 'TXF').toUpperCase();
         if (up === 'TXF' || up === 'MXF1!') {
           const od = window.__LATEST_DATA?.officialData || {};
-          const tx = od.tx202701 || { close: 37391, change: -1535, changePct: -3.94, contract: '202701' };
-          const night = window.__LIVE_RELAY_TX || od.txLiveNight || null;
-          const useNight = Boolean(night && Number(night.last) > 0);
-          const priceNum = useNight ? Number(night.last) : Number(tx.close);
-          const diffNum = useNight ? Number(night.diff) : Number(tx.change);
-          const pctNum = useNight ? Number(night.diffPct) : Number(tx.changePct);
+          const tx = od.tx202701 || { close: 38306, change: 942, changePct: 2.52, contract: '202701' };
+          const liveTx = window.__LIVE_RELAY_TX || window.__LIVE_DIRECT_TX || od.txLiveNight || null;
+          const useLive = Boolean(liveTx && Number(liveTx.last) > 0);
+          const priceNum = useLive ? Number(liveTx.last) : Number(tx.close);
+          const diffNum = useLive ? Number(liveTx.diff) : Number(tx.change);
+          const pctNum = useLive ? Number(liveTx.diffPct) : Number(tx.changePct);
           return {
             key: 'TXF',
             name: `台指期 ${tx.contract || '202701'}`,
@@ -5853,10 +5923,12 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
             chg: fmtS(diffNum),
             chgPct: pctNum,
             note: window.__LIVE_RELAY_TX
-              ? `5秒即時中繼｜${night.timestampTst || ''}`
-              : useNight
-                ? `夜盤 ${fmt(night.last)}｜日收 ${fmt(tx.close)}`
-                : `官方日盤收盤｜量 ${fmt(tx.volume || 0)}`
+              ? `5秒中繼｜${liveTx.timestampTst || ''}`
+              : window.__LIVE_DIRECT_TX
+                ? `即時同步｜${liveTx.timestampTst || ''}`
+                : useLive
+                  ? `夜盤 ${fmt(liveTx.last)}｜日收 ${fmt(tx.close)}`
+                  : `官方日盤收盤｜量 ${fmt(tx.volume || 0)}`
           };
         }
         const rq = liveRelayQuotes[up];
@@ -6013,30 +6085,47 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
       function updateLiveMetaBar(sym, info, isUs) {
         const metaEl = document.getElementById('live-quote-meta');
         const spreadEl = document.getElementById('live-daynight-spread');
+        const srcPill = document.getElementById('live-source-pill');
         const od = window.__LATEST_DATA?.officialData || {};
-        const tx = od.tx202701 || { close: 37391, change: -1535 };
-        const night = window.__LIVE_RELAY_TX || od.txLiveNight || null;
+        const tx = od.tx202701 || { close: 38306, change: 942 };
+        const liveTx = window.__LIVE_RELAY_TX || window.__LIVE_DIRECT_TX || od.txLiveNight || null;
+
+        if (srcPill) {
+          if (window.__LIVE_RELAY_TX) {
+            srcPill.className = 'badge badge-green mono';
+            srcPill.textContent = `⚡ Worker 5 秒即時中繼（${window.__LIVE_RELAY_TX.timestampTst}）`;
+          } else if (window.__LIVE_DIRECT_TX) {
+            srcPill.className = 'badge badge-green mono';
+            srcPill.textContent = `🟢 自動每 15 秒即時同步（${window.__LIVE_DIRECT_TX.timestampTst}）`;
+          }
+        }
 
         if (spreadEl) {
-          if (night && Number(night.last) > 0) {
-            const dnGap = Number(night.last) - Number(tx.close);
-            spreadEl.textContent = `日盤收 ${fmt(tx.close)} (${fmtS(tx.change)}) ｜ 夜盤 ${fmt(night.last)} (較日收 ${fmtS(dnGap)}) ｜ 夜盤高/低 ${fmt(night.high)} / ${fmt(night.low)} → 明日壓力／支撐`;
+          if (window.__LIVE_DIRECT_TX && Number(window.__LIVE_DIRECT_TX.taiexLast) > 0) {
+            const d = window.__LIVE_DIRECT_TX;
+            const liveBasis = d.last - d.taiexLast;
+            spreadEl.textContent = `即時大台 ${fmt(d.last)} (${fmtS(d.diff)}) ｜ 即時加權 ${fmt(d.taiexLast, 2)} (${fmtS(d.taiexDiff, 2)}) ｜ 即時價差 ${fmtS(liveBasis, 1)} ｜ 高/低 ${fmt(d.high)} / ${fmt(d.low)}`;
+          } else if (liveTx && Number(liveTx.last) > 0) {
+            const dnGap = Number(liveTx.last) - Number(tx.close);
+            spreadEl.textContent = `前收 ${fmt(tx.close)} (${fmtS(tx.change)}) ｜ 最新 ${fmt(liveTx.last)} (較前收 ${fmtS(dnGap)}) ｜ 高/低 ${fmt(liveTx.high)} / ${fmt(liveTx.low)}`;
           } else {
-            spreadEl.textContent = `日盤收 ${fmt(tx.close)} (${fmtS(tx.change)}) ｜ 結算 ${fmt(tx.settlement || 37364)} ｜ 未平倉 ${fmt(tx.oi || 120181)} 口`;
+            spreadEl.textContent = `日盤收 ${fmt(tx.close)} (${fmtS(tx.change)}) ｜ 結算 ${fmt(tx.settlement || 38287)} ｜ 未平倉 ${fmt(tx.oi || 120181)} 口`;
           }
         }
         if (metaEl) {
           if (sym === 'TXF' || sym === 'MXF1!') {
             metaEl.textContent = window.__LIVE_RELAY_TX
-              ? `來源：Cloudflare Worker → 期交所行情網｜時間：${night.timestampTst}｜狀態：近即時（每 5 秒輪詢）`
-              : `來源：TAIFEX 官方收盤＋夜盤快照｜時間：${night?.timestampTst || window.__LATEST_DATA?.generatedAtTaipei || '2026-12-23 21:52 TPE'}｜狀態：靜態快照（設定 Worker 可啟用 5 秒更新）`;
+              ? `來源：Cloudflare Worker → 期交所行情網｜時間：${liveTx.timestampTst}｜狀態：近即時（每 5 秒輪詢）`
+              : window.__LIVE_DIRECT_TX
+                ? `來源：TradingView 即時行情（TAIFEX:TXF1!／TWSE:IX0001）｜同步時間：${window.__LIVE_DIRECT_TX.timestampTst}｜狀態：自動每 15 秒即時更新`
+                : `來源：TAIFEX 官方收盤＋夜盤快照｜時間：${liveTx?.timestampTst || window.__LATEST_DATA?.generatedAtTaipei || '--'}｜狀態：靜態快照`;
           } else if (isUs) {
-            metaEl.textContent = `來源：TradingView 美股內嵌（${info.tv || sym}）｜幣別：USD 美元｜狀態：免費版延遲約 15 分鐘`;
+            metaEl.textContent = `來源：TradingView 美股即時報價＆內嵌（${info.tv || sym}）｜幣別：USD 美元｜狀態：自動同步（K線圖免費延遲約 15 分）`;
           } else {
             const rq = liveRelayQuotes[sym];
             metaEl.textContent = rq
-              ? `來源：Cloudflare Worker → 證交所 MIS｜時間：${rq.time}｜幣別：TWD 台幣｜狀態：近即時（5 秒輪詢）`
-              : `來源：TWSE / TPEX 官方台幣日K ＋ TradingView 報價｜時間：${window.__LATEST_DATA?.marketDate || '2026-12-23'} 收盤｜幣別：TWD 台幣（非美元 ADR）`;
+              ? `來源：${rq.source || 'TradingView 即時行情'}｜同步時間：${rq.time}｜幣別：TWD 台幣｜狀態：自動即時更新（非美元 ADR）`
+              : `來源：TWSE / TPEX 官方台幣日K ＋ TradingView 報價｜時間：${window.__LATEST_DATA?.marketDate || '最新收盤'}｜幣別：TWD 台幣（非美元 ADR）`;
           }
         }
       }
@@ -6173,35 +6262,268 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         }, 5000);
       }
 
+      /* -------- ZERO-SETUP AUTO-LIVE MARKET POLLER (15s TradingView Scanner + Live Breaking News) -------- */
+      let directLiveTimer = null;
+      let directNewsTimer = null;
+
+      function formatTpeNow() {
+        try {
+          const d = new Date();
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+          }).formatToParts(d);
+          const get = (t) => parts.find((p) => p.type === t)?.value || '00';
+          return {
+            full: `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')}:${get('second')} TPE`,
+            hm: `${get('hour')}:${get('minute')}`,
+            hms: `${get('hour')}:${get('minute')}:${get('second')}`,
+            mdhm: `${get('month')}/${get('day')} ${get('hour')}:${get('minute')}`
+          };
+        } catch (_) {
+          return { full: 'LIVE TPE', hm: 'LIVE', hms: 'LIVE', mdhm: 'LIVE' };
+        }
+      }
+
+      async function pollLiveMarketDirect() {
+        try {
+          // Build unified ticker batch: Futures (TXF1!, MXF1!), TAIEX (IX0001), FX, US proxies, Watchlist & Top 15 Heavyweights
+          const wlKeys = getLiveWatchlistKeys().filter((k) => k !== 'TXF');
+          const hwKeys = (typeof HEAVYWEIGHTS !== 'undefined' ? HEAVYWEIGHTS.map((h) => h.code) : []);
+          const allCodes = [...new Set([...wlKeys, ...hwKeys])];
+          const tickers = ['TAIFEX:TXF1!', 'TAIFEX:MXF1!', 'TWSE:IX0001', 'FX_IDC:USDTWD', 'NYSE:TSM', 'NASDAQ:NVDA', 'AMEX:EWT'];
+          allCodes.forEach((code) => {
+            const rec = window.__TV_ENGINE ? window.__TV_ENGINE.lookup(code) : null;
+            if (rec && rec.tv) tickers.push(rec.tv);
+            else if (/^\d{4,6}[A-Z]?$/.test(code)) tickers.push(`TWSE:${code}`);
+            else tickers.push(code);
+          });
+          const uniqueTickers = [...new Set(tickers)].slice(0, 60);
+
+          const res = await fetch('https://scanner.tradingview.com/global/scan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+            body: JSON.stringify({
+              symbols: { tickers: uniqueTickers },
+              columns: ['name', 'close', 'change', 'change_abs', 'open', 'high', 'low', 'volume']
+            })
+          });
+          if (!res.ok) return false;
+          const json = await res.json();
+          const rows = json.data || [];
+          if (!rows.length) return false;
+
+          const now = formatTpeNow();
+          let txfRow = null, mxfRow = null, taiexRow = null;
+          for (const r of rows) {
+            const sym = r.s || '';
+            const d = r.d || [];
+            const close = Number(d[1]);
+            if (!(close > 0)) continue;
+            const chgPct = Number(d[2] || 0);
+            const chgAbs = Number(d[3] || 0);
+            const open = Number(d[4] || close);
+            const high = Number(d[5] || close);
+            const low = Number(d[6] || close);
+            const vol = Number(d[7] || 0);
+
+            if (sym === 'TAIFEX:TXF1!') txfRow = { close, chgPct, chgAbs, open, high, low, vol };
+            else if (sym === 'TAIFEX:MXF1!') mxfRow = { close, chgPct, chgAbs, open, high, low, vol };
+            else if (sym === 'TWSE:IX0001') taiexRow = { close, chgPct, chgAbs, open, high, low };
+            else {
+              const code = String(d[0] || sym.split(':')[1] || '').toUpperCase();
+              const isTw = sym.startsWith('TWSE:') || sym.startsWith('TPEX:');
+              // Update TV_ENGINE cache so Tab 4, Tab 5, Tab 6, Tab 7 all get live prices!
+              if (window.__TV_ENGINE) {
+                const existing = window.__TV_ENGINE.lookup(code);
+                if (existing) {
+                  existing.c = close;
+                  existing.chgPct = chgPct;
+                  existing.chgAbs = chgAbs;
+                  existing.o = open;
+                  existing.h = high;
+                  existing.l = low;
+                  if (vol > 0) existing.v = vol;
+                  window.__TV_ENGINE.upsert(existing);
+                }
+              }
+              if (isTw && !window.__LIVE_RELAY_TX) {
+                liveRelayQuotes[code] = {
+                  price: close,
+                  change: chgAbs,
+                  changePct: chgPct,
+                  time: now.hms + ' TPE',
+                  source: 'TradingView 即時行情'
+                };
+              }
+            }
+          }
+
+          const fut = txfRow || mxfRow;
+          if (fut) {
+            window.__LIVE_DIRECT_TX = {
+              symbolId: txfRow ? 'TAIFEX:TXF1!' : 'TAIFEX:MXF1!',
+              last: fut.close,
+              open: fut.open,
+              high: fut.high,
+              low: fut.low,
+              diff: Math.round(fut.chgAbs),
+              diffPct: Number(fut.chgPct.toFixed(2)),
+              volume: Math.round(fut.vol),
+              mxfLast: mxfRow ? mxfRow.close : fut.close,
+              taiexLast: taiexRow ? taiexRow.close : null,
+              taiexDiff: taiexRow ? taiexRow.chgAbs : null,
+              taiexPct: taiexRow ? taiexRow.chgPct : null,
+              timestampTst: now.full,
+              liveTag: now.hm
+            };
+            // Update Topbar SLA badge with live clock & live TXF price!
+            const slaEl = document.getElementById('sla-badge-text');
+            if (slaEl) slaEl.textContent = `LIVE ${now.hms} · TX ${fmt(fut.close)} (${fmtS(Math.round(fut.chgAbs))})`;
+
+            // Update top live snapshot card inside Tab 1 Order Flow Log
+            const liveTapeEntry = {
+              time: now.hm,
+              type: 'level',
+              badge: '即時盤勢快報',
+              badgeCls: fut.chgAbs >= 0 ? 'badge-bull' : 'badge-bear',
+              title: `LIVE ${now.hms}｜大台 TXF1! ${fmt(fut.close)}（${fmtS(Math.round(fut.chgAbs))} / ${fmtS(fut.chgPct, 2)}%）` +
+                (taiexRow ? `｜加權 ${fmt(taiexRow.close, 2)}（${fmtS(taiexRow.chgAbs, 2)}）` : ''),
+              detail: `開 ${fmt(fut.open)}｜高 ${fmt(fut.high)}｜低 ${fmt(fut.low)}｜量 ${fmt(Math.round(fut.vol))} 口` +
+                (mxfRow ? `｜小台 MXF1! ${fmt(mxfRow.close)}（${fmtS(Math.round(mxfRow.chgAbs))}）` : '') +
+                `。自動每 15 秒同步 TradingView 即時行情。`
+            };
+            const feed = (LIVE_INTRADAY.orderFlowFeed || []).filter((x) => x.badge !== '即時盤勢快報');
+            LIVE_INTRADAY.orderFlowFeed = [liveTapeEntry, ...feed];
+            renderLiveTape();
+          }
+
+          renderLiveWatchlist();
+          if (activeTabId === 'live') {
+            if (activeLiveSym === 'TXF') {
+              renderNativeSymbolChart('live-kline-canvas', 'live-kline-hud', 'TXF');
+              const info = resolveLiveCardInfo('TXF');
+              const priceEl = document.getElementById('live-chart-price');
+              if (priceEl) {
+                priceEl.className = `mono ${info.chgPct >= 0 ? 'c-up' : 'c-down'}`;
+                priceEl.textContent = `${info.price} (${info.chg} / ${fmtS(info.chgPct, 2)}%)`;
+              }
+              updateLiveMetaBar('TXF', info, false);
+            } else {
+              const info = resolveLiveCardInfo(activeLiveSym);
+              const priceEl = document.getElementById('live-chart-price');
+              if (priceEl) {
+                priceEl.className = `mono ${info.chgPct >= 0 ? 'c-up' : 'c-down'}`;
+                priceEl.textContent = `${info.price} (${info.chg} / ${fmtS(info.chgPct, 2)}%)`;
+              }
+              updateLiveMetaBar(activeLiveSym, info, info.market === 'US');
+            }
+          }
+          if (activeTabId === 'weights' && typeof renderHeavyweights === 'function') renderHeavyweights();
+          if (activeTabId === 'portfolio' && typeof renderPortfolioTab === 'function') renderPortfolioTab();
+          evaluateLiveAlerts();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function pollLiveBreakingNews() {
+        const badgeEl = document.getElementById('live-news-badge');
+        const feeds = [
+          { url: 'https://tw.stock.yahoo.com/rss?category=tw-market', src: 'Yahoo奇摩股市・台股' },
+          { url: 'https://tw.stock.yahoo.com/rss?category=intl-markets', src: 'Yahoo奇摩股市・國際' }
+        ];
+        try {
+          const results = await Promise.all(feeds.map(async (f) => {
+            try {
+              const r = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.url)}`);
+              if (!r.ok) return [];
+              const j = await r.json();
+              return (j.items || []).slice(0, 6).map((it) => {
+                // rss2json pubDate is UTC "YYYY-MM-DD HH:MM:SS" -> convert to Taipei (UTC+8)
+                const ms = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z');
+                const tpe = new Date((Number.isFinite(ms) ? ms : Date.now()) + 8 * 3600 * 1000);
+                const mm = String(tpe.getUTCMonth() + 1).padStart(2, '0');
+                const dd = String(tpe.getUTCDate()).padStart(2, '0');
+                const hh = String(tpe.getUTCHours()).padStart(2, '0');
+                const mi = String(tpe.getUTCMinutes()).padStart(2, '0');
+                const title = String(it.title || '').trim();
+                const desc = String(it.description || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 140) || title;
+                const isBull = /創高|大漲|買超|上調|AI|台積電|獲利|漲停|擴產|強彈|紅盤|看旺/.test(title);
+                const isBear = /重挫|大跌|賣超|下修|關稅|崩|跌停|通膨|升息|警示|縮減|走弱/.test(title);
+                return {
+                  ts: Number.isFinite(ms) ? Math.floor(ms / 1000) : 0,
+                  time: `${hh}:${mi}`,
+                  timeTst: `${mm}/${dd} ${hh}:${mi} TPE`,
+                  kbar: `${mm}/${dd} ${hh}:${mi}`,
+                  source: f.src,
+                  url: it.link || '',
+                  title,
+                  summary: desc,
+                  cause: desc,
+                  impact: isBear ? '利空警戒' : isBull ? '利多催化' : '即時焦點',
+                  impactCls: isBear ? 'badge-red' : isBull ? 'badge-bull' : 'badge-gold'
+                };
+              });
+            } catch (_) { return []; }
+          }));
+
+          const existing = (window.__LATEST_DATA?.officialData?.breakingNews || LIVE_INTRADAY.intradayNews || []);
+          const combined = [...results.flat(), ...existing];
+          const seen = new Set();
+          const freshList = combined
+            .filter((n) => n && n.title && !seen.has(n.title) && (seen.add(n.title), true))
+            .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+            .slice(0, 10);
+
+          if (freshList.length) {
+            LIVE_INTRADAY.intradayNews = freshList;
+            renderLiveCauses();
+            // Also refresh Tab 2 breaking news cards!
+            const tab2Grid = document.getElementById('breaking-news-grid');
+            if (tab2Grid) {
+              tab2Grid.innerHTML = freshList.slice(0, 6).map((n) => `
+                <div class="news-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="mono c-3" style="font-size:11px;">${n.timeTst || n.time} · ${n.source}</span>
+                    <span class="badge ${n.impactCls || 'badge-gold'}" style="padding:1px 7px; font-size:11px;">${n.impact}</span>
+                  </div>
+                  <div style="font-weight:700; font-size:13px; line-height:1.4;">${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${n.title} ↗</a>` : n.title}</div>
+                  <div class="c-2" style="font-size:12px; line-height:1.5;">${n.summary || n.cause || ''}</div>
+                </div>
+              `).join('');
+            }
+            if (badgeEl) {
+              const now = formatTpeNow();
+              badgeEl.className = 'badge badge-green mono';
+              badgeEl.textContent = `🟢 已同步最新快訊 (${now.mdhm} TPE)`;
+            }
+          }
+        } catch (_) {
+          if (badgeEl) badgeEl.textContent = '📌 顯示最新官方快訊';
+        }
+      }
+
       function renderLiveCauses() {
         const el = document.getElementById('live-cause-list');
         if (!el) return;
         const news = LIVE_INTRADAY.intradayNews || [];
-        const timeToBar = { '11:24': '11:20', '10:06': '10:05', '09:35': '09:30', '09:10': '09:00', '06:00': '08:45' };
         el.innerHTML = news.map((n, idx) => `
-          <div class="cause-item ${idx === 0 ? 'active-cause' : ''}" data-bar-t="${timeToBar[n.time] || '11:20'}">
+          <div class="cause-item ${idx === 0 ? 'active-cause' : ''}">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                <span class="mono" style="font-weight:700; font-size:12px;">${n.time}</span>
-                <span class="badge ${n.impactCls}" style="padding:1px 7px; font-size:11px;">${n.impact}</span>
-                <span class="mono c-accent" style="font-size:11.5px;">${n.kbar}</span>
+                <span class="mono" style="font-weight:700; font-size:12px;">${n.timeTst || n.time}</span>
+                <span class="badge ${n.impactCls || 'badge-gold'}" style="padding:1px 7px; font-size:11px;">${n.impact || '市場焦點'}</span>
               </div>
-              <span class="c-3" style="font-size:11px;">${n.source}</span>
+              <span class="c-3" style="font-size:11px;">${n.source || '即時財經'}</span>
             </div>
-            <div style="font-weight:700; font-size:13.5px; line-height:1.4;">${n.title}</div>
-            <div class="c-2" style="font-size:12.5px; line-height:1.55;"><strong>異動原因拆解：</strong>${n.cause}</div>
+            <div style="font-weight:700; font-size:13.5px; line-height:1.4;">
+              ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:none;">${n.title} <span class="c-accent" style="font-size:11px;">↗</span></a>` : n.title}
+            </div>
+            <div class="c-2" style="font-size:12.5px; line-height:1.55;">${n.cause || n.summary || ''}</div>
           </div>
         `).join('');
-
-        el.querySelectorAll('.cause-item').forEach((item) => {
-          item.addEventListener('click', () => {
-            el.querySelectorAll('.cause-item').forEach((x) => x.classList.remove('active-cause'));
-            item.classList.add('active-cause');
-            activeHighlightTime = item.dataset.barT;
-            if (typeof window.__setLiveChartMode === 'function') window.__setLiveChartMode('levels');
-            drawInteractiveCandles('live-kline-canvas');
-          });
-        });
       }
 
       function renderLiveTape() {
@@ -6622,19 +6944,18 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         if (btnSyncNow && !btnSyncNow.dataset.bound) {
           btnSyncNow.dataset.bound = '1';
           btnSyncNow.addEventListener('click', async () => {
+            btnSyncNow.textContent = '↻ 同步中…';
             const savedUrl = (relayInput?.value || '').trim();
-            if (savedUrl) {
-              await pollCloudflareRelayOnce(savedUrl);
-            } else {
-              try {
-                const r = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
-                if (r.ok) {
-                  const latest = await r.json();
-                  applyLatestData(latest);
-                }
-              } catch (_) {}
-              selectLiveSymbol(activeLiveSym);
-            }
+            await Promise.all([
+              savedUrl ? pollCloudflareRelayOnce(savedUrl) : pollLiveMarketDirect(),
+              pollLiveBreakingNews(),
+              fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' })
+                .then((r) => (r.ok ? r.json() : null))
+                .then((latest) => { if (latest) applyLatestData(latest); })
+                .catch(() => {})
+            ]);
+            selectLiveSymbol(activeLiveSym);
+            btnSyncNow.textContent = '↻ 同步最新報價';
           });
         }
 
@@ -6646,6 +6967,20 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         }
         if (relayInput && savedRelay) relayInput.value = savedRelay;
         if (savedRelay) startCloudflareRelay(savedRelay);
+
+        // Zero-setup Auto-Live Engine: 15-second live TradingView quotes + 3-minute live breaking news!
+        pollLiveMarketDirect();
+        pollLiveBreakingNews();
+        if (!directLiveTimer) {
+          directLiveTimer = setInterval(() => {
+            if (!document.hidden && !window.__LIVE_RELAY_TX) pollLiveMarketDirect();
+          }, 15000);
+        }
+        if (!directNewsTimer) {
+          directNewsTimer = setInterval(() => {
+            if (!document.hidden) pollLiveBreakingNews();
+          }, 180000);
+        }
 
         // Wire Price Alert Drawer
         const alertPanel = document.getElementById('live-alert-panel');

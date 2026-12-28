@@ -371,15 +371,97 @@ async function updateLatestJson() {
       }
     },
     engines: {
-      directionScore: -18,
+      directionScore: txChg >= 0 ? 18 : -18,
       riskLight: vixVal >= 30 ? 'RED' : (vixVal >= 22 ? 'YELLOW' : 'GREEN'),
+      riskRegime: vixVal >= 30 ? 'RED' : (vixVal >= 22 ? 'YELLOW' : 'GREEN'),
+      positionCapPct: vixVal >= 30 ? '30–40' : (vixVal >= 22 ? '50–60' : '70–80'),
       maxPositionPct: vixVal >= 30 ? '30%–40%' : (vixVal >= 22 ? '50%–60%' : '70%–80%'),
       invalidationPrice: invPrice
     }
   };
 
+  // Fetch REAL-TIME breaking Taiwan & Global financial news from cnyes 鉅亨網
+  try {
+    const fetchCnyes = async (cat, limit = 6) => {
+      const r = await fetch(`https://api.cnyes.com/media/api/v1/newslist/category/${cat}?limit=${limit}`, { headers: { 'User-Agent': UA } });
+      if (!r.ok) return [];
+      const j = await r.json();
+      return (j?.items?.data || []).map((item) => {
+        const dt = new Date((item.publishAt || 0) * 1000 + 8 * 3600 * 1000);
+        const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getUTCDate()).padStart(2, '0');
+        const hh = String(dt.getUTCHours()).padStart(2, '0');
+        const mi = String(dt.getUTCMinutes()).padStart(2, '0');
+        const title = String(item.title || '').trim();
+        const summary = String(item.summary || '').replace(/<[^>]+>/g, '').trim().slice(0, 140) || title;
+        const isBull = /創高|大漲|買超|上調|AI|台積電|獲利|漲停|擴產|拉抬|強彈/.test(title);
+        const isBear = /重挫|大跌|賣超|下修|關稅|崩|跌停|通膨|升息|警示|縮減/.test(title);
+        return {
+          ts: item.publishAt || 0,
+          time: `${hh}:${mi}`,
+          timeTst: `${mm}/${dd} ${hh}:${mi} TPE`,
+          source: '鉅亨網 cnyes',
+          url: `https://news.cnyes.com/news/id/${item.newsId}`,
+          title,
+          summary,
+          cause: summary,
+          kbar: `${mm}/${dd} ${hh}:${mi}`,
+          impact: isBear ? '利空警戒' : isBull ? '利多催化' : '市場焦點',
+          impactCls: isBear ? 'badge-red' : isBull ? 'badge-bull' : 'badge-gold'
+        };
+      });
+    };
+    const [twNews, usNews, hdNews] = await Promise.all([
+      fetchCnyes('tw_stock', 6),
+      fetchCnyes('us_stock', 4),
+      fetchCnyes('headline', 4)
+    ]);
+    const seenIds = new Set();
+    const mergedNews = [...twNews, ...usNews, ...hdNews]
+      .filter((n) => n.title && !seenIds.has(n.title) && (seenIds.add(n.title), true))
+      .sort((a, b) => b.ts - a.ts);
+    if (mergedNews.length) {
+      const tpeStr = new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 16) + ' TPE';
+      const tpeHm = tpeStr.slice(11, 16);
+      updated.officialData.breakingNews = mergedNews.slice(0, 6);
+      updated.liveIntraday = {
+        ...(updated.liveIntraday || {}),
+        timestampTst: tpeStr,
+        intradayNews: mergedNews.slice(0, 8),
+        orderFlowFeed: [
+          {
+            time: tpeHm,
+            type: 'flow',
+            badge: '官方籌碼快照',
+            badgeCls: foreignB >= 0 ? 'badge-bull' : 'badge-bear',
+            title: `${updated.marketDate} 外資現貨 ${foreignB >= 0 ? '+' : ''}${foreignB} 億｜外資大台淨空 ${fTxNet.toLocaleString()} 口（日變動 ${fTxTrade >= 0 ? '+' : ''}${fTxTrade.toLocaleString()}）`,
+            detail: `加權收 ${taiexClose.toLocaleString()}（${taiexChg >= 0 ? '+' : ''}${taiexChg}）、台指期收 ${txClose.toLocaleString()}（${txChg >= 0 ? '+' : ''}${txChg}），VIX ${vixVal}。`
+          },
+          {
+            time: tpeHm,
+            type: 'level',
+            badge: '週選牆與失效價',
+            badgeCls: 'badge-gold',
+            title: `${activeExp?.exp || '202612F4'} 上檔 Call 牆 ${maxCallWall.p.toLocaleString()}（${maxCallWall.callOI.toLocaleString()} 口）｜下檔 Put 牆 ${maxPutWall.p.toLocaleString()}`,
+            detail: `未平倉 PC 比 ${oiPcCurr}%（較前日 ${r2(oiPcCurr - oiPcPrev) >= 0 ? '+' : ''}${r2(oiPcCurr - oiPcPrev)}%p）；關鍵防守／失效觀察位 ${invPrice.toLocaleString()}。`
+          },
+          {
+            time: tpeHm,
+            type: 'advice',
+            badge: '即時盤面提醒',
+            badgeCls: 'badge-accent',
+            title: `前端每 15 秒自動同步 TradingView 即時台指期（TXF1!／MXF1!）與加權指數，新聞自動同步最新快訊`,
+            detail: `若需期交所逐 5 秒夜盤與證交所 MIS 快照，可在上方「⚙ 設定 5 秒即時中繼」填入 Cloudflare Worker 網址。`
+          }
+        ]
+      };
+    }
+  } catch (e) {
+    console.warn('[update] cnyes news fetch skipped:', e.message);
+  }
+
   fs.writeFileSync(latestPath, JSON.stringify(updated, null, 2));
-  console.log(`[update] Wrote data/latest.json: TX=${txClose}(${txChg}), TAIEX=${taiexClose}(${taiexChg}), VIX=${vixVal}, ForeignSpot=${foreignB}B, ForeignTX=${fTxNet}, PC=${oiPcCurr}%, ActiveOpt=${activeExp?.exp}`);
+  console.log(`[update] Wrote data/latest.json: TX=${txClose}(${txChg}), TAIEX=${taiexClose}(${taiexChg}), VIX=${vixVal}, ForeignSpot=${foreignB}B, ForeignTX=${fTxNet}, PC=${oiPcCurr}%, ActiveOpt=${activeExp?.exp}, News=${updated.officialData.breakingNews?.length || 0}`);
   return updated;
 }
 
