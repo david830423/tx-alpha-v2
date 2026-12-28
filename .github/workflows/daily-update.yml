@@ -1,26 +1,38 @@
 name: Daily TX-ALPHA Market Data Sync
 
 on:
-  schedule:
-    # 06:50 Taipei Time (UTC+8) = 22:50 UTC (Mon-Fri pre-market after night session)
-    - cron: '50 22 * * 0-4'
-    # 09:05 - 13:35 Taipei Time (UTC+8) = 01:05 - 05:35 UTC every 30m during TW trading hours
-    - cron: '5,35 1-5 * * 1-5'
-    # 15:15 Taipei Time (UTC+8) = 07:15 UTC (Mon-Fri after TAIFEX/TWSE official close)
-    - cron: '15 7 * * 1-5'
-    # 16:05 Taipei Time (UTC+8) = 08:05 UTC (Mon-Fri after TWSE T86 & TPEx 3-Inst sector flows publish)
-    - cron: '5 8 * * 1-5'
-    # 22:00 Taipei Time (UTC+8) = 14:00 UTC (Mon-Fri US open / TW night session)
-    - cron: '0 14 * * 1-5'
+  # Primary trigger: Cloudflare Workers Cron Trigger (exact to the second: 06:50, 15:15, 16:05, 16:25, 22:00 TPE)
   workflow_dispatch:
+    inputs:
+      trigger_source:
+        description: 'Trigger source (e.g., cloudflare-cron or manual)'
+        required: false
+        default: 'manual'
+      triggered_at_tpe:
+        description: 'Taipei timestamp from Cloudflare Cron Trigger'
+        required: false
+        default: ''
+  # Single lightweight fallback schedule (16:35 TPE Mon-Fri) in case Cloudflare Cron is not yet deployed
+  schedule:
+    - cron: '35 8 * * 1-5'
 
 permissions:
   contents: write
+
+concurrency:
+  group: tx-alpha-market-sync
+  cancel-in-progress: false
 
 jobs:
   update-market-data:
     runs-on: ubuntu-latest
     steps:
+      - name: Log trigger info
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Source: ${{ github.event.inputs.trigger_source || 'github-fallback-schedule' }}"
+          echo "Triggered at (TPE): ${{ github.event.inputs.triggered_at_tpe || 'N/A' }}"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -29,7 +41,7 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch latest official TWSE, TAIFEX, TPEX & TradingView data
+      - name: Fetch latest official TWSE, TAIFEX, TPEX, cnyes & Sector Tide data
         run: |
           node scripts/update-market-data.mjs
           node scripts/fetch-sector-tide.mjs
@@ -42,6 +54,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No market data changes to commit."
           else
-            git commit -m "chore(data): auto-sync official TWSE/TAIFEX/TPEX/Sector-Tide market data"
+            git commit -m "chore(data): auto-sync official TWSE/TAIFEX/TPEX/Sector-Tide (${{ github.event.inputs.trigger_source || github.event_name }})"
             git push
           fi

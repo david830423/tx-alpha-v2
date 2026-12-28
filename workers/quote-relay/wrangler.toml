@@ -1,3 +1,19 @@
 name = "tx-alpha-quote-relay"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_OWNER = "david830423"
+GITHUB_REPO = "tx-alpha-v2"
+GITHUB_WORKFLOW = "daily-update.yml"
+GITHUB_REF = "main"
+
+# Cloudflare Free Tier supports up to 5 exact-second Cron Triggers per Worker (UTC):
+[triggers]
+crons = [
+  "50 22 * * 0-4",  # 06:50 Taipei (Mon-Fri pre-market after night session)
+  "15 7 * * 1-5",   # 15:15 Taipei (Mon-Fri TAIFEX/TWSE official close, VIX, PC ratio, options walls)
+  "5 8 * * 1-5",    # 16:05 Taipei (Mon-Fri TWSE T86 + TPEx 3-Inst sector capital tide)
+  "25 8 * * 1-5",   # 16:25 Taipei (Mon-Fri backup trigger if exchange publishes late)
+  "0 14 * * 1-5"    # 22:00 Taipei (Mon-Fri US market open + Taiwan night session)
+]
