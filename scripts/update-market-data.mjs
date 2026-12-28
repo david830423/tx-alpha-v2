@@ -269,13 +269,23 @@ async function updateLatestJson() {
 
   const basisPts = r2(txClose - taiexClose);
   const basisPct = r2((basisPts / Math.max(taiexClose, 1)) * 100);
-  const prevFTx = existing?.officialData?.foreign?.txNetOI || -105166;
-  const fTxChg = fTxNet - prevFTx;
-  const invPrice = Math.round((Math.max(txLiveNight?.high || txClose, maxCallWall.p)) / 10) * 10;
+  const { buildDirectionAwareAnalysis } = await import('./build-analysis-archive.mjs');
+  const analysis = buildDirectionAwareAnalysis({
+    date: dt.ymdDash,
+    txContract, txClose, txChg, txChgPct, txSettle, txOi,
+    taiexClose, taiexChg, taiexChgPct, basisPts,
+    vixVal, implied1Sigma, lower1Sigma: txClose - implied1Sigma, upper1Sigma: txClose + implied1Sigma,
+    foreignB, trustB, dealerB, totalInstB,
+    fTxNet, fTxTrade, top10Net,
+    oiPcCurr, oiPcPrev, volPcCurr,
+    activeExpiry: activeExp?.exp || '202612F4',
+    callWall: maxCallWall, putWall: maxPutWall, secondaryPutWall
+  });
+  const invPrice = analysis.invalidationPrice;
 
   const updated = {
     ...existing,
-    schemaVersion: '3.0.0',
+    schemaVersion: '3.1.0',
     generatedAtTaipei: nowTpe.isoTpe,
     marketDate: dt.ymdDash,
     targetDate: getTaipeiDateInfo(1).ymdDash,
@@ -290,19 +300,15 @@ async function updateLatestJson() {
         { label: 'TAIFEX 夜盤最新快照', value: txLiveNight?.timestampTst || nowTpe.isoTpe }
       ],
       preMarketKicker: `${dt.ymdDash} 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步`,
-      preMarketTitle: `高波動震盪測底・輕倉防守（上限 3–4 成）｜上方關鍵反壓 ${invPrice.toLocaleString('en-US')}`,
+      preMarketTitle: analysis.preMarketTitle,
       postMarketKicker: `${dt.ymdDash} 官方盤後終值＋夜盤即時驗證`,
       postMarketTitle: `TX ${txContract} 收 ${txClose.toLocaleString('en-US')} (${txChg >= 0 ? '+' : ''}${txChg})｜加權 ${taiexClose.toLocaleString('en-US')} (${taiexChg >= 0 ? '+' : ''}${taiexChg})`,
-      plainSummaryHtml: `<strong>一句話看懂最新盤勢（${dt.ymdDash} 官方終值）：</strong>大盤長黑重挫 <span class="mono">${taiexChg}</span> 點、台指期收 <strong class="mono">${txClose.toLocaleString('en-US')}（${txChg} / ${txChgPct}%）</strong>，正價差已自 +284.51 大幅收斂至 <strong class="mono">+${basisPts}</strong> 點；盤中急殺後<strong>外資現貨竟逆勢轉買 +${foreignB} 億、期貨淨空大回補至 ${fTxNet.toLocaleString('en-US')} 口</strong>，但 TAIFEX VIX 攀升至 <strong class="mono">${vixVal.toFixed(2)}</strong>（單日 1σ ±${implied1Sigma} 點），仍屬紅燈高波動，倉位上限嚴控 <strong>30%–40%</strong>。`,
-      directionNote: `12/23 重挫後出現「現貨外資轉買 +${foreignB} 億＋期貨空單回補」的短線止跌訊號，但前十大淨多續減至 +${top10Net.toLocaleString('en-US')} 口、未平倉 PC 比降至 ${oiPcCurr.toFixed(2)}%，屬空方急殺後的弱勢築底震盪。`,
-      riskNote: `VIX 升至 ${vixVal.toFixed(2)}，換算單日 1σ 潛在波動 ±${implied1Sigma} 點（${(txClose - implied1Sigma).toLocaleString('en-US')}–${(txClose + implied1Sigma).toLocaleString('en-US')}），紅燈高波動期間務必縮倉並緊盯夜盤高低點（${txLiveNight?.low?.toLocaleString('en-US')}–${txLiveNight?.high?.toLocaleString('en-US')}）。`,
-      invalidationNote: `若日盤站穩夜盤高點／週選壓力 ${invPrice.toLocaleString('en-US')} 以上則短空失效轉區間反彈；若跌破 ${maxPutWall.p.toLocaleString('en-US')}（${activeExp?.exp} Put 牆）需提防下檔擴散。`,
-      postMarketBullets: [
-        `<strong>日盤重挫與夜盤止穩：</strong>${dt.ymdDash} 台指期 ${txContract} 收 <span class="mono c-down">${txClose.toLocaleString('en-US')}（${txChg} / ${txChgPct}%）</span>、結算 <span class="mono c-1">${txSettle.toLocaleString('en-US')}</span>、OI <span class="mono c-1">${txOi.toLocaleString('en-US')}</span> 口；夜盤最新 <span class="mono c-up">${txLiveNight?.last?.toLocaleString('en-US')}（${txLiveNight?.diff >= 0 ? '+' : ''}${txLiveNight?.diff}）</span>，高 ${txLiveNight?.high?.toLocaleString('en-US')} / 低 ${txLiveNight?.low?.toLocaleString('en-US')}。`,
-        `<strong>現貨與正價差收斂：</strong>加權收 <span class="mono c-down">${taiexClose.toLocaleString('en-US')}（${taiexChg} / ${taiexChgPct}%）</span>，成交值 <span class="mono">${turnoverBillion} 億</span>；正價差大幅收斂至 <span class="mono">+${basisPts} 點</span>（低於 250 點防禦門檻）。`,
-        `<strong>三大法人籌碼分歧：</strong>外資現貨逆勢轉買 <span class="mono c-up">+${foreignB} 億</span>、投信賣超 <span class="mono c-down">${trustB} 億</span>、自營賣超 <span class="mono c-down">${dealerB} 億</span>（合計 ${totalInstB} 億）；外資期貨淨空大幅回補至 <span class="mono">${fTxNet.toLocaleString('en-US')}</span> 口（當日交易淨多 +${fTxTrade.toLocaleString('en-US')} 口）。`,
-        `<strong>最新選擇權結構（${activeExp?.exp || '202612F4'}）：</strong>未平倉 PC 比降至 <span class="mono">${oiPcCurr.toFixed(2)}%</span>（成交量 PC 比 ${volPcCurr.toFixed(2)}%）；上方壓力 Call 牆 <span class="mono">${maxCallWall.p.toLocaleString('en-US')}（${maxCallWall.callOI.toLocaleString('en-US')} 口）</span>、下方支撐 Put 牆 <span class="mono">${secondaryPutWall.p.toLocaleString('en-US')} / ${maxPutWall.p.toLocaleString('en-US')}</span>。`
-      ]
+      plainSummaryHtml: analysis.plainSummaryHtml,
+      directionNote: analysis.directionNote,
+      riskNote: analysis.riskNote,
+      invalidationNote: analysis.invalidationNote,
+      postMarketBullets: analysis.postMarketBullets,
+      sellerDiagnosis: analysis.sellerDiagnosis
     },
     officialData: {
       ...(existing.officialData || {}),
@@ -322,8 +328,10 @@ async function updateLatestJson() {
         pct: basisPct,
         over250RuleTriggered: basisPts > 250,
         arbitrageNote: basisPts > 250
-          ? '正價差超過 +250 點防禦門檻，套利「空期貨、買現貨」收斂賣壓偏重'
-          : `正價差已由 +284.51 收斂至 +${basisPts} 點（<250 點門檻），極端套利補跌壓力明顯緩解`
+          ? `正價差達 +${basisPts} 點（超過 250 點防禦門檻），套利「空期貨、買現貨」收斂賣壓偏重`
+          : basisPts >= 0
+            ? `正價差 +${basisPts} 點（低於 250 點防禦門檻，處常態收斂區間）`
+            : `逆價差 ${basisPts} 點（期貨折價反映短線避險情緒）`
       },
       vix: {
         value: vixVal,
@@ -371,11 +379,14 @@ async function updateLatestJson() {
       }
     },
     engines: {
-      directionScore: txChg >= 0 ? 18 : -18,
-      riskLight: vixVal >= 30 ? 'RED' : (vixVal >= 22 ? 'YELLOW' : 'GREEN'),
-      riskRegime: vixVal >= 30 ? 'RED' : (vixVal >= 22 ? 'YELLOW' : 'GREEN'),
-      positionCapPct: vixVal >= 30 ? '30–40' : (vixVal >= 22 ? '50–60' : '70–80'),
-      maxPositionPct: vixVal >= 30 ? '30%–40%' : (vixVal >= 22 ? '50%–60%' : '70%–80%'),
+      directionScore: analysis.directionScore,
+      directionLabel: analysis.directionLabel,
+      bias: analysis.bias,
+      riskLight: analysis.riskRegime,
+      riskRegime: analysis.riskRegime,
+      riskLabel: analysis.riskLabel,
+      positionCapPct: analysis.positionCapPct,
+      maxPositionPct: `${analysis.positionCapPct}%`,
       invalidationPrice: invPrice
     }
   };

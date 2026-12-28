@@ -949,6 +949,76 @@
       .tide-rank-row { grid-template-columns: 20px 1fr auto; }
       .tide-rank-5d { display: none; }
     }
+
+    /* ===== 30-Day Analysis Archive & Day-by-Day Options S/R Controls ===== */
+    .archive-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; padding: 12px 16px;
+      border-radius: 12px; border: 1px solid var(--accent-border);
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface));
+    }
+    .archive-controls {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .archive-select {
+      height: 32px; padding: 0 10px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface);
+      color: var(--text-1); font-size: 12.5px; font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer; max-width: 100%;
+    }
+    .archive-score-pills {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .verify-card {
+      margin-top: 14px; margin-bottom: 16px; padding: 14px 16px;
+      border-radius: 10px; border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent); background: var(--bg-subtle);
+    }
+    .verify-card.verify-hit { border-left-color: var(--green); background: var(--green-soft); }
+    .verify-card.verify-miss { border-left-color: var(--red); background: var(--red-soft); }
+    .verify-card.verify-neutral { border-left-color: var(--gold); background: var(--gold-soft); }
+    .verify-metrics {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .verify-cell {
+      padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-surface);
+      font-size: 12px;
+    }
+    .micro-ctrl-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; padding: 10px 12px; margin-bottom: 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .sr-mode-group {
+      display: inline-flex; gap: 4px; padding: 3px;
+      border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-surface); flex-wrap: wrap;
+    }
+    .sr-mode-btn {
+      border: 0; background: transparent; color: var(--text-2);
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all .15s; white-space: nowrap;
+    }
+    .sr-mode-btn:hover { color: var(--text-1); background: var(--bg-subtle); }
+    .sr-mode-btn.active { background: var(--accent); color: #fff; }
+    .sr-mode-btn.active-put { background: var(--green); color: #fff; }
+    .sr-mode-btn.active-call { background: var(--red); color: #fff; }
+    .strike-detail-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px;
+      border-radius: 9px; border: 1px solid var(--accent-border);
+      background: var(--accent-soft); font-size: 12.5px;
+    }
+    .strike-row-g { cursor: pointer; }
+    .strike-row-g:hover .strike-row-bg { fill: var(--accent-soft); }
+    @media (max-width: 760px) {
+      .verify-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .archive-select { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -1383,6 +1453,20 @@
              TAB 2: 決策總覽（白話結論 + Hover 說明 + MXF1! 互動 K 線圖 + 8 KPI 利多空 + 夜盤美股新聞 + 3步驟劇本）
              ================================================================ -->
         <section id="tab-overview" class="hidden stack">
+          <!-- 1-Month Rolling Analysis Archive Bar & Retrospective Verification Scorecard -->
+          <div id="ov-archive-bar" class="archive-bar">
+            <div class="archive-controls">
+              <strong style="font-size:13px; white-space:nowrap;">📅 近 1 個月分析回溯（保留 30 個交易日）</strong>
+              <button id="btn-ov-arch-prev" type="button" class="btn btn-sm" title="往前一天">◀ 前一天</button>
+              <select id="ov-archive-select" class="archive-select" aria-label="選擇歷史分析日期"></select>
+              <button id="btn-ov-arch-next" type="button" class="btn btn-sm" title="往後一天">後一天 ▶</button>
+              <button id="btn-ov-arch-latest" type="button" class="btn btn-sm btn-primary" style="display:none;">回到最新日</button>
+            </div>
+            <div id="ov-scorecard-pills" class="archive-score-pills">
+              <span class="badge mono">載入 1 個月歷史封存成績單中…</span>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-hd">
               <div>
@@ -1467,6 +1551,9 @@
                 </div>
               </div>
             </div>
+
+            <!-- Next-Day Real Market Outcome Verification Card (Visible when browsing any historical archived day) -->
+            <div id="ov-verify-box" class="verify-card hidden"></div>
 
             <!-- Post-market 15:15 Summary (when toggled to 盤後 15:15) -->
             <div id="postmarket-box" class="hidden" style="margin-bottom:16px;">
@@ -1643,34 +1730,50 @@
              ================================================================ -->
         <section id="tab-micro" class="hidden stack">
           <div class="grid-12">
-            <!-- Left 7 Cols: Vertical Strike Structure Chart (2026/12/23 Active Weekly 202612F4) -->
+            <!-- Left 7 Cols: Zero-Overlap Day-by-Day Vertical Strike Structure Chart -->
             <div class="card col-7">
-              <div class="card-hd">
+              <div class="card-hd" style="margin-bottom:10px;">
                 <div>
-                  <div class="kicker">ATM ±10% ACTIVE WEEKLY OPTIONS STRUCTURE (LEFT PUT · RIGHT CALL)</div>
-                  <h2 id="micro-strike-title">垂直履約價結構圖（202612F4）：Call 牆 37,700 vs Put 牆 36,000 / 37,000</h2>
+                  <div class="kicker">DAY-BY-DAY OPTIONS SUPPORT &amp; RESISTANCE LADDER (LEFT PUT · RIGHT CALL)</div>
+                  <h2 id="micro-strike-title">垂直履約價結構圖（202612F4）：Call 牆 38,000 vs Put 牆 37,000</h2>
                 </div>
                 <span
                   id="micro-pc-badge"
                   class="badge mono"
-                  data-tip-title="未平倉 PC 比 45.46% 怎麼看？"
-                  data-tip="2026/12/23 W4 週選結算後，未平倉 PC 比由 61.35% 驟降至 45.46%（-15.89%p），賣權未平倉（32,997 口）明顯少於買權（72,583 口），顯示短線市場避險與看多防守意願仍弱。"
-                >未平倉 PC 45.46% (-15.89%p)<span class="tip-icon">?</span></span>
+                  data-tip-title="未平倉 PC 比怎麼看？"
+                  data-tip="未平倉 PC 比 = 賣權未平倉 ÷ 買權未平倉。數值升高代表下方賣權防守部位增加、偏多支撐轉強；驟降代表賣權退場或買權壓力牆大增。"
+                >未平倉 PC --%<span class="tip-icon">?</span></span>
               </div>
+
+              <!-- Day-by-Day Picker & Separate Support / Resistance Toggle -->
+              <div class="micro-ctrl-strip">
+                <div class="archive-controls">
+                  <span style="font-size:12px; font-weight:700; white-space:nowrap;">📅 按天看支撐／壓力：</span>
+                  <button id="btn-micro-arch-prev" type="button" class="btn btn-sm" title="往前一天">◀</button>
+                  <select id="micro-archive-select" class="archive-select" style="min-width:195px;" aria-label="按天選擇期權支撐與壓力"></select>
+                  <button id="btn-micro-arch-next" type="button" class="btn btn-sm" title="往後一天">▶</button>
+                </div>
+                <div id="micro-sr-mode" class="sr-mode-group" role="group" aria-label="支撐與壓力篩選">
+                  <button type="button" class="sr-mode-btn active" data-sr-mode="all">全部（支撐＋壓力）</button>
+                  <button type="button" class="sr-mode-btn" data-sr-mode="put">🟢 只看下檔支撐（Put）</button>
+                  <button type="button" class="sr-mode-btn" data-sr-mode="call">🔴 只看上檔壓力（Call）</button>
+                </div>
+              </div>
+
               <div id="vertical-strike-svg" style="width:100%; overflow-x:auto;"></div>
-              <div id="micro-strike-note" class="c-3" style="font-size:12px; margin-top:10px; line-height:1.55;">
-                • 聚焦 2026/12/23 活躍週選 <strong>202612F4</strong>（現貨價平 37,391 ±10%）：上方買權壓力牆 <strong>37,700（3,629 口）＆ 37,900（3,617 口）</strong>、下方賣權支撐牆 <strong>37,000（1,287 口）＆ 36,000（1,506 口）</strong>；灰色帶為 VIX 39.16 隱含 ±1σ 日波動（36,469–38,313）。<br />
-                • 月選 202701 全契約最大未平倉位於價外極端履約價 42,000（1,439 口，屬深度價外履約價、非遠月契約），另行標註以免壓縮近價平主結構。
+              <div id="micro-strike-detail" class="strike-detail-bar">
+                <span class="c-2">💡 <strong>互動提示：</strong>點擊圖中任一「履約價橫列」，可查看該價位距離收盤點數與 Put／Call 未平倉支撐壓力細項。</span>
               </div>
+              <div id="micro-strike-note" class="c-3" style="font-size:12px; margin-top:10px; line-height:1.55;"></div>
             </div>
 
-            <!-- Right 5 Cols: Real 12/23 Market Readout + Collapsible Formula Teaching Tool -->
+            <!-- Right 5 Cols: Dynamic Market Seller Readout + Collapsible Formula Teaching Tool -->
             <div class="card col-5" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
               <div>
                 <div class="card-hd" style="margin-bottom:10px;">
                   <div>
                     <div class="kicker">OPTIONS SELLER FLOW &amp; MTM DIAGNOSIS</div>
-                    <h2>選擇權賣方 12/23 實況解讀（防誤判假壓力牆）</h2>
+                    <h2 id="micro-seller-heading">選擇權賣方實況解讀（防誤判假壓力牆）</h2>
                   </div>
                   <span
                     class="badge badge-gold"
@@ -3203,20 +3306,25 @@ hline(38952, "TX Prev Close", color=color.new(color.blue, 25), linestyle=hline.s
 hline(38034, "-1σ Lower (VIX 37.42)", color=color.new(color.gray, 45), linestyle=hline.style_dashed)
 hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2)`;
 
+      let STRIKE_VIEW_MODE = 'all'; // 'all' | 'put' | 'call'
+      let ACTIVE_SELECTED_STRIKE = null;
       let ACTIVE_STRIKE_CFG = {
+        date: '2026-12-28',
+        activeExpiry: '202612F4',
         strikes: [
-          { p: 40500 },
-          { p: 40000, callOI: 5199 },
-          { p: 39500 },
-          { p: 39000 },
-          { p: 38500, putOI: 1795 },
-          { p: 38000, putOI: 2802 },
-          { p: 37500 }
+          { p: 39000, callOI: 3906, putOI: 45 },
+          { p: 38500, callOI: 2974, putOI: 958 },
+          { p: 38200, callOI: 3346, putOI: 265 },
+          { p: 38000, callOI: 5153, putOI: 1960 },
+          { p: 37600, callOI: 558, putOI: 2149 },
+          { p: 37500, callOI: 765, putOI: 3894 },
+          { p: 37000, callOI: 113, putOI: 3907 },
+          { p: 36000, callOI: 1, putOI: 3569 }
         ],
-        upper1Sigma: 39870,
-        lower1Sigma: 38034,
-        invalidation: 39180,
-        txClose: 38952,
+        upper1Sigma: 38931,
+        lower1Sigma: 37029,
+        invalidation: 38000,
+        txClose: 37980,
         txLiveNight: null
       };
 
@@ -3247,64 +3355,257 @@ hline(38000, "PUT Wall (2,802 OI)", color=color.new(color.teal, 15), linewidth=2
         `).join('');
       }
 
-      function renderVerticalStrikeChart() {
-        const cfg = ACTIVE_STRIKE_CFG;
-        const strikes = cfg.strikes && cfg.strikes.length ? cfg.strikes : [{ p: 40000 }, { p: 38000 }];
-        const W = 620, H = 310, padT = 32, padB = 24, center = 310, maxBar = 165;
-        const oiVals = strikes.flatMap((s) => [s.callOI || 0, s.putOI || 0]);
-        const maxOI = Math.max(1000, ...oiVals) * 1.08;
-        const allPs = strikes.map((s) => s.p).concat([cfg.upper1Sigma, cfg.lower1Sigma, cfg.invalidation, cfg.txClose].filter(Number.isFinite));
-        const minP = Math.min(...allPs) - 120;
-        const maxP = Math.max(...allPs) + 120;
-        const yOf = (p) => padT + ((maxP - p) / (maxP - minP)) * (H - padT - padB);
-        const yU = yOf(cfg.upper1Sigma), yL = yOf(cfg.lower1Sigma), yInv = yOf(cfg.invalidation), yTx = yOf(cfg.txClose);
-
-        const bars = strikes.map((st) => {
-          const y = yOf(st.p);
-          let out = `<line x1="24" y1="${y}" x2="${W - 24}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1" />`;
-          out += `<text x="${center}" y="${y + 4}" text-anchor="middle" fill="var(--chart-label)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="600">${fmt(st.p)}</text>`;
-          if (st.putOI) {
-            const w = (st.putOI / maxOI) * maxBar;
-            out += `<rect x="${center - 34 - w}" y="${y - 9}" width="${w}" height="18" rx="3" fill="var(--chart-put)" fill-opacity="0.86" />`;
-            out += `<text x="${center - 40 - w}" y="${y + 4}" text-anchor="end" fill="var(--chart-put)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">PUT ${fmt(st.putOI)}口</text>`;
-          }
-          if (st.callOI) {
-            const w = (st.callOI / maxOI) * maxBar;
-            out += `<rect x="${center + 34}" y="${y - 9}" width="${w}" height="18" rx="3" fill="var(--chart-call)" fill-opacity="0.86" />`;
-            out += `<text x="${center + 40 + w}" y="${y + 4}" text-anchor="start" fill="var(--chart-call)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">CALL ${fmt(st.callOI)}口</text>`;
-          }
-          return out;
-        }).join('');
-
-        let nightSvg = '';
-        if (Number.isFinite(cfg.txLiveNight) && cfg.txLiveNight >= minP && cfg.txLiveNight <= maxP) {
-          const yN = yOf(cfg.txLiveNight);
-          nightSvg = `
-            <line x1="24" y1="${yN}" x2="${W - 24}" y2="${yN}" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="3 2" />
-            <text x="30" y="${yN - 5}" fill="var(--red)" font-size="11" font-family="ui-monospace,monospace" font-weight="700">夜盤即時 ${fmt(cfg.txLiveNight)}</text>
+      function renderSellerDiagnosis(diag) {
+        if (!diag) return;
+        const hd = document.getElementById('micro-seller-heading');
+        const box = document.getElementById('micro-seller-cards');
+        const shortDt = (diag.date || '').slice(5).replace('-', '/');
+        if (hd) hd.textContent = `選擇權賣方 ${shortDt || '最新'} 實況解讀（防誤判假壓力牆）`;
+        if (box) {
+          box.innerHTML = `
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>${diag.callTitle || '上檔 Call 壓力牆'}</strong>
+                <span class="badge ${diag.callBadgeCls || 'badge-green'}">${diag.callBadge || '壓力有效'}</span>
+              </div>
+              <div class="c-2">${diag.callText || ''}</div>
+            </div>
+            <div class="box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>${diag.putTitle || '下檔 Put 支撐牆'}</strong>
+                <span class="badge ${diag.putBadgeCls || 'badge-red'}">${diag.putBadge || '高波動警戒'}</span>
+              </div>
+              <div class="c-2">${diag.putText || ''}</div>
+            </div>
           `;
         }
+      }
 
-        document.getElementById('vertical-strike-svg').innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:480px; display:block; background:var(--chart-bg); border:1px solid var(--border); border-radius:9px;">
-            <text x="28" y="20" fill="var(--chart-put)" font-size="11.5" font-weight="700">← PUT 未平倉支撐牆</text>
-            <text x="${center}" y="20" text-anchor="middle" fill="var(--text-3)" font-size="11" font-family="ui-monospace,monospace">履約價</text>
-            <text x="${W - 28}" y="20" text-anchor="end" fill="var(--chart-call)" font-size="11.5" font-weight="700">CALL 未平倉壓力牆 →</text>
-            <rect x="24" y="${yU}" width="${W - 48}" height="${Math.max(0, yL - yU)}" fill="var(--accent)" fill-opacity="0.06" />
-            <line x1="24" y1="${yU}" x2="${W - 24}" y2="${yU}" stroke="var(--chart-axis)" stroke-dasharray="3 3" />
-            <text x="30" y="${yU - 4}" fill="var(--chart-label)" font-size="11" font-family="ui-monospace,monospace">+1σ ${fmt(cfg.upper1Sigma)}</text>
-            <line x1="24" y1="${yL}" x2="${W - 24}" y2="${yL}" stroke="var(--chart-axis)" stroke-dasharray="3 3" />
-            <text x="${W - 30}" y="${yL - 4}" text-anchor="end" fill="var(--chart-label)" font-size="11" font-family="ui-monospace,monospace">-1σ ${fmt(cfg.lower1Sigma)}</text>
-            <line x1="${center - 32}" y1="${padT}" x2="${center - 32}" y2="${H - padB}" stroke="var(--chart-grid)" />
-            <line x1="${center + 32}" y1="${padT}" x2="${center + 32}" y2="${H - padB}" stroke="var(--chart-grid)" />
-            ${bars}
-            <line x1="24" y1="${yInv}" x2="${W - 24}" y2="${yInv}" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="5 3" />
-            <text x="${W - 30}" y="${yInv - 5}" text-anchor="end" fill="var(--gold)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">失效價 ${fmt(cfg.invalidation)}</text>
-            <line x1="24" y1="${yTx}" x2="${W - 24}" y2="${yTx}" stroke="var(--accent)" stroke-width="1.8" />
-            <text x="30" y="${yTx + 14}" fill="var(--accent)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">TX 日收 ${fmt(cfg.txClose)}</text>
-            ${nightSvg}
+      function updateStrikeDetailBar(st, cfg, maxCallP, maxPutP) {
+        const detailEl = document.getElementById('micro-strike-detail');
+        if (!detailEl) return;
+        if (!st) {
+          detailEl.innerHTML = `<span class="c-2">💡 <strong>互動提示：</strong>點擊圖中任一「履約價橫列」，可查看該價位距離收盤點數與 Put／Call 未平倉支撐壓力細項。</span>`;
+          return;
+        }
+        const diff = st.p - (cfg.txClose || 0);
+        const roleBadges = [];
+        if (st.p === maxCallP && (st.callOI || 0) > 0) roleBadges.push('<span class="badge badge-bear" style="padding:1px 7px; font-size:11px;">★ 上檔最大壓力牆</span>');
+        if (st.p === maxPutP && (st.putOI || 0) > 0) roleBadges.push('<span class="badge badge-bull" style="padding:1px 7px; font-size:11px;">★ 下檔最大支撐牆</span>');
+        if (st.p === cfg.invalidation) roleBadges.push('<span class="badge badge-gold" style="padding:1px 7px; font-size:11px;">失效參考位</span>');
+        detailEl.innerHTML = `
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong class="mono" style="font-size:14px;">履約價 ${fmt(st.p)}</strong>
+            <span class="mono ${diff >= 0 ? 'c-up' : 'c-down'}" style="font-weight:700;">距日收 ${fmtS(diff)} 點</span>
+            ${roleBadges.join('')}
+          </div>
+          <div class="mono" style="display:flex; gap:12px; flex-wrap:wrap;">
+            <span style="color:var(--chart-put); font-weight:700;">Put 支撐 OI：${fmt(st.putOI || 0)} 口</span>
+            <span style="color:var(--chart-call); font-weight:700;">Call 壓力 OI：${fmt(st.callOI || 0)} 口</span>
+          </div>
+        `;
+      }
+
+      function renderVerticalStrikeChart() {
+        const container = document.getElementById('vertical-strike-svg');
+        if (!container) return;
+        const cfg = ACTIVE_STRIKE_CFG;
+        const raw = (cfg.strikes && cfg.strikes.length ? cfg.strikes : [{ p: 38000, callOI: 1000 }, { p: 37000, putOI: 1000 }])
+          .slice()
+          .sort((a, b) => b.p - a.p);
+
+        const txClose = Number(cfg.txClose || 37980);
+        const mode = STRIKE_VIEW_MODE || 'all';
+
+        // Compute true primary Call & Put walls across full list
+        const maxCallRow = raw.filter((s) => s.p >= txClose - 200 && (s.callOI || 0) > 0).sort((a, b) => (b.callOI || 0) - (a.callOI || 0))[0]
+          || raw.slice().sort((a, b) => (b.callOI || 0) - (a.callOI || 0))[0];
+        const maxPutRow = raw.filter((s) => s.p <= txClose + 200 && (s.putOI || 0) > 0).sort((a, b) => (b.putOI || 0) - (a.putOI || 0))[0]
+          || raw.slice().sort((a, b) => (b.putOI || 0) - (a.putOI || 0))[0];
+        const maxCallP = maxCallRow ? maxCallRow.p : null;
+        const maxPutP = maxPutRow ? maxPutRow.p : null;
+
+        // Filter strikes cleanly by selected mode (Put Support only / Call Resistance only / Balanced All)
+        let rows = raw;
+        if (mode === 'put') {
+          rows = raw.filter((s) => (s.putOI || 0) > 0 && (s.p <= txClose + 300 || s.p === maxPutP));
+          if (rows.length < 3) rows = raw.filter((s) => (s.putOI || 0) > 0);
+        } else if (mode === 'call') {
+          rows = raw.filter((s) => (s.callOI || 0) > 0 && (s.p >= txClose - 300 || s.p === maxCallP));
+          if (rows.length < 3) rows = raw.filter((s) => (s.callOI || 0) > 0);
+        }
+        if (!rows.length) rows = raw;
+
+        // Equal-spacing discrete layout (ZERO OVERLAP GUARANTEED!)
+        const W = 660;
+        const padT = 44;
+        const padB = 46;
+        const rowH = 38;
+        const sepH = 30;
+
+        // Find exact slot to insert TX Close horizontal divider cleanly BETWEEN two rows
+        let sepAfterIdx = -1;
+        for (let i = 0; i < rows.length - 1; i++) {
+          if (rows[i].p > txClose && rows[i + 1].p <= txClose) {
+            sepAfterIdx = i;
+            break;
+          }
+        }
+        if (sepAfterIdx === -1) {
+          if (rows[0].p <= txClose) sepAfterIdx = -2; // Spot is above top strike
+          else if (rows[rows.length - 1].p > txClose) sepAfterIdx = rows.length - 1; // Spot is below bottom strike
+        }
+
+        const hasSep = true;
+        const H = padT + rows.length * rowH + (hasSep ? sepH : 0) + padB;
+
+        // Compute non-overlapping center Y for each row & for the TX Close divider
+        const rowY = [];
+        let curY = padT;
+        let sepY = padT + 14;
+        if (sepAfterIdx === -2) {
+          sepY = curY + sepH / 2;
+          curY += sepH;
+        }
+        for (let i = 0; i < rows.length; i++) {
+          rowY.push(curY + rowH / 2);
+          curY += rowH;
+          if (i === sepAfterIdx) {
+            sepY = curY + sepH / 2;
+            curY += sepH;
+          }
+        }
+
+        const oiVals = mode === 'put'
+          ? rows.map((s) => s.putOI || 0)
+          : mode === 'call'
+            ? rows.map((s) => s.callOI || 0)
+            : rows.flatMap((s) => [s.callOI || 0, s.putOI || 0]);
+        const maxOI = Math.max(500, ...oiVals) * 1.08;
+
+        let headerSvg = '';
+        let rowsSvg = '';
+
+        if (mode === 'all') {
+          const cx = 330;
+          const halfBox = 44;
+          const maxBar = 152; // leaves 110px dedicated text margin on BOTH sides
+          headerSvg = `
+            <text x="18" y="26" fill="var(--chart-put)" font-size="12" font-weight="700">← PUT 下檔支撐牆（未平倉）</text>
+            <text x="${cx}" y="26" text-anchor="middle" fill="var(--text-3)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">履約價</text>
+            <text x="${W - 18}" y="26" text-anchor="end" fill="var(--chart-call)" font-size="12" font-weight="700">CALL 上檔壓力牆（未平倉）→</text>
+            <line x1="16" y1="36" x2="${W - 16}" y2="36" stroke="var(--border)" />
+            <line x1="${cx - halfBox}" y1="38" x2="${cx - halfBox}" y2="${H - padB + 4}" stroke="var(--chart-grid)" />
+            <line x1="${cx + halfBox}" y1="38" x2="${cx + halfBox}" y2="${H - padB + 4}" stroke="var(--chart-grid)" />
+          `;
+
+          rowsSvg = rows.map((st, idx) => {
+            const y = rowY[idx];
+            const isSel = ACTIVE_SELECTED_STRIKE === st.p;
+            const isMaxCall = st.p === maxCallP && (st.callOI || 0) > 0;
+            const isMaxPut = st.p === maxPutP && (st.putOI || 0) > 0;
+            const putW = st.putOI > 0 ? Math.max(4, (st.putOI / maxOI) * maxBar) : 0;
+            const callW = st.callOI > 0 ? Math.max(4, (st.callOI / maxOI) * maxBar) : 0;
+            const bgFill = isSel ? 'var(--accent-soft)' : (idx % 2 === 0 ? 'transparent' : 'rgba(148,163,184,0.04)');
+            const strikePillFill = (isMaxCall || isMaxPut) ? 'var(--bg-surface)' : 'transparent';
+            const strikeStroke = isMaxCall ? 'var(--chart-call)' : isMaxPut ? 'var(--chart-put)' : 'transparent';
+
+            return `
+              <g class="strike-row-g" data-strike-p="${st.p}">
+                <rect class="strike-row-bg" x="14" y="${y - rowH / 2 + 2}" width="${W - 28}" height="${rowH - 4}" rx="6" fill="${bgFill}" />
+                <rect x="${cx - halfBox + 4}" y="${y - 12}" width="${halfBox * 2 - 8}" height="24" rx="5" fill="${strikePillFill}" stroke="${strikeStroke}" stroke-width="${(isMaxCall || isMaxPut) ? 1.3 : 0}" />
+                <text x="${cx}" y="${y + 4}" text-anchor="middle" fill="var(--text-1)" font-size="12" font-family="ui-monospace,monospace" font-weight="700">${fmt(st.p)}</text>
+                ${putW > 0 ? `
+                  <rect x="${cx - halfBox - 4 - putW}" y="${y - 10}" width="${putW}" height="20" rx="4" fill="var(--chart-put)" fill-opacity="${isMaxPut ? '0.96' : '0.72'}" />
+                  <text x="${cx - halfBox - 10 - putW}" y="${y + 4}" text-anchor="end" fill="var(--chart-put)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="${isMaxPut ? '800' : '600'}">${isMaxPut ? '★ ' : ''}${fmt(st.putOI)} 口</text>
+                ` : ''}
+                ${callW > 0 ? `
+                  <rect x="${cx + halfBox + 4}" y="${y - 10}" width="${callW}" height="20" rx="4" fill="var(--chart-call)" fill-opacity="${isMaxCall ? '0.96' : '0.72'}" />
+                  <text x="${cx + halfBox + 10 + callW}" y="${y + 4}" text-anchor="start" fill="var(--chart-call)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="${isMaxCall ? '800' : '600'}">${fmt(st.callOI)} 口${isMaxCall ? ' ★' : ''}</text>
+                ` : ''}
+              </g>
+            `;
+          }).join('');
+        } else {
+          // Single-side focused mode: 'put' (Support Only) OR 'call' (Resistance Only)
+          const isPut = mode === 'put';
+          const barColor = isPut ? 'var(--chart-put)' : 'var(--chart-call)';
+          const modeHeading = isPut ? '🟢 僅顯示下檔支撐牆（Put 未平倉量分布）' : '🔴 僅顯示上檔壓力牆（Call 未平倉量分布）';
+          const maxBar = 315;
+          const barStartX = 112;
+
+          headerSvg = `
+            <text x="18" y="26" fill="${barColor}" font-size="12.5" font-weight="700">${modeHeading}</text>
+            <text x="${W - 18}" y="26" text-anchor="end" fill="var(--text-3)" font-size="11.5" font-family="ui-monospace,monospace">未平倉口數 ｜ 距日收點數</text>
+            <line x1="16" y1="36" x2="${W - 16}" y2="36" stroke="var(--border)" />
+          `;
+
+          rowsSvg = rows.map((st, idx) => {
+            const y = rowY[idx];
+            const oi = isPut ? (st.putOI || 0) : (st.callOI || 0);
+            const isMain = isPut ? (st.p === maxPutP) : (st.p === maxCallP);
+            const isSel = ACTIVE_SELECTED_STRIKE === st.p;
+            const w = oi > 0 ? Math.max(8, (oi / maxOI) * maxBar) : 0;
+            const diff = st.p - txClose;
+            const bgFill = isSel ? 'var(--accent-soft)' : (idx % 2 === 0 ? 'transparent' : 'rgba(148,163,184,0.04)');
+
+            return `
+              <g class="strike-row-g" data-strike-p="${st.p}">
+                <rect class="strike-row-bg" x="14" y="${y - rowH / 2 + 2}" width="${W - 28}" height="${rowH - 4}" rx="6" fill="${bgFill}" />
+                <rect x="20" y="${y - 12}" width="80" height="24" rx="5" fill="var(--bg-surface)" stroke="${isMain ? barColor : 'var(--border)'}" stroke-width="${isMain ? 1.5 : 1}" />
+                <text x="60" y="${y + 4}" text-anchor="middle" fill="var(--text-1)" font-size="12" font-family="ui-monospace,monospace" font-weight="700">${fmt(st.p)}</text>
+                <rect x="${barStartX}" y="${y - 11}" width="${w}" height="22" rx="4" fill="${barColor}" fill-opacity="${isMain ? '0.96' : '0.72'}" />
+                <text x="${barStartX + w + 10}" y="${y + 4}" text-anchor="start" fill="${barColor}" font-size="12" font-family="ui-monospace,monospace" font-weight="${isMain ? '800' : '600'}">${fmt(oi)} 口${isMain ? (isPut ? ' ★主支撐' : ' ★主壓力') : ''}</text>
+                <text x="${W - 18}" y="${y + 4}" text-anchor="end" fill="var(--text-3)" font-size="11.5" font-family="ui-monospace,monospace">${fmtS(diff)} 點</text>
+              </g>
+            `;
+          }).join('');
+        }
+
+        // Dedicated non-overlapping TX Close divider inside its own 30px lane
+        const spotPillText = `TX ${cfg.date ? cfg.date.slice(5).replace('-', '/') + ' ' : ''}日收 ${fmt(txClose)}`;
+        const spotDividerSvg = `
+          <line x1="16" y1="${sepY}" x2="${W - 16}" y2="${sepY}" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5 3" />
+          <rect x="${W / 2 - 82}" y="${sepY - 11}" width="164" height="22" rx="11" fill="var(--accent)" />
+          <text x="${W / 2}" y="${sepY + 4}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">${spotPillText}</text>
+        `;
+
+        // Dedicated non-overlapping bottom reference legend strip (VIX ±1σ, Invalidation, Night Live)
+        const footerY = H - 18;
+        const nightTxt = Number.isFinite(cfg.txLiveNight) ? ` ｜ 夜盤 ${fmt(cfg.txLiveNight)}` : '';
+        const footerSvg = `
+          <line x1="16" y1="${H - padB + 8}" x2="${W - 16}" y2="${H - padB + 8}" stroke="var(--border)" />
+          <text x="18" y="${footerY}" fill="var(--gold)" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">● 失效參考位 ${fmt(cfg.invalidation)}</text>
+          <text x="${W - 18}" y="${footerY}" text-anchor="end" fill="var(--text-2)" font-size="11.5" font-family="ui-monospace,monospace">1σ 波動帶 ${fmt(cfg.lower1Sigma)} ～ ${fmt(cfg.upper1Sigma)}${nightTxt}</text>
+        `;
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; min-width:500px; display:block; background:var(--chart-bg); border:1px solid var(--border); border-radius:9px;">
+            ${headerSvg}
+            ${rowsSvg}
+            ${spotDividerSvg}
+            ${footerSvg}
           </svg>
         `;
+
+        // Bind interactive click on each strike row
+        container.querySelectorAll('.strike-row-g').forEach((g) => {
+          g.addEventListener('click', () => {
+            const p = Number(g.dataset.strikeP);
+            ACTIVE_SELECTED_STRIKE = p;
+            const found = raw.find((s) => s.p === p);
+            updateStrikeDetailBar(found, cfg, maxCallP, maxPutP);
+            renderVerticalStrikeChart();
+          });
+        });
+
+        // Keep detail bar synced if a strike is selected
+        if (ACTIVE_SELECTED_STRIKE != null) {
+          const found = raw.find((s) => s.p === ACTIVE_SELECTED_STRIKE);
+          if (found) updateStrikeDetailBar(found, cfg, maxCallP, maxPutP);
+        } else {
+          updateStrikeDetailBar(null, cfg, maxCallP, maxPutP);
+        }
       }
 
       function updateSellerMath() {
@@ -4616,6 +4917,8 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
 
         // 9) Tab 3 Microstructure (Strike Chart, PC Ratio, Institutional + Retail MTX/TMF, Basis)
         ACTIVE_STRIKE_CFG = {
+          date: data.marketDate || '',
+          activeExpiry: activeExp,
           strikes: od.options?.strikesChart || ACTIVE_STRIKE_CFG.strikes,
           upper1Sigma: up1,
           lower1Sigma: lo1,
@@ -4623,17 +4926,19 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
           txClose: txClose,
           txLiveNight: nightLast
         };
-        const secPutTxt = od.options?.secondaryPutWall ? ` / ${fmt(od.options.secondaryPutWall.strike)}` : '';
-        setTxt('micro-strike-title', `垂直履約價結構圖（${activeExp}）：Call 牆 ${fmt(callW.strike)} vs Put 牆 ${fmt(putW.strike)}${secPutTxt}`);
+        const secPutTxt = od.options?.secondaryPutWall && od.options.secondaryPutWall.strike !== putW.strike
+          ? ` / ${fmt(od.options.secondaryPutWall.strike)}` : '';
+        setTxt('micro-strike-title', `垂直履約價結構圖（${data.marketDate || ''} · ${activeExp}）：Call 牆 ${fmt(callW.strike)} vs Put 牆 ${fmt(putW.strike)}${secPutTxt}`);
         if (od.options?.oiPcRatio) {
           const pc = od.options.oiPcRatio;
           setHtml('micro-pc-badge', `未平倉 PC ${pc.curr}% (${fmtS(pc.dailyChangePctPt, 2)}%p)<span class="tip-icon">?</span>`);
         }
         const otmOutlier = od.options?.allContractsOtmOutlier || od.options?.allContractsFarCallOutlier || 42000;
         setHtml('micro-strike-note', `
-          • 聚焦 ${activeExp} 價平（${fmt(txClose)}）±10% 區間：最大買權壓力牆 <strong>${fmt(callW.strike)}（${fmt(callW.oi)} 口）</strong>、最大賣權支撐牆 <strong>${fmt(putW.strike)}（${fmt(putW.oi)} 口）</strong>；灰色虛線帶為 VIX ${od.vix?.value ?? 39.16} 隱含 ±1σ 日波動（${fmt(lo1)}–${fmt(up1)}）。<br />
-          • 同近月價外極端履約價（非遠月契約）位於 ${fmt(otmOutlier)}，列為備註以避免拉空近價平主結構。${nightLast ? `紅虛線標示最新夜盤位置 ${fmt(nightLast)}。` : ''}
+          • 聚焦 ${data.marketDate || ''} 活躍契約 <strong>${activeExp}</strong>（日收 ${fmt(txClose)}）：最大買權壓力牆 <strong>${fmt(callW.strike)}（${fmt(callW.oi)} 口）</strong>、最大賣權支撐牆 <strong>${fmt(putW.strike)}（${fmt(putW.oi)} 口）</strong>；VIX ${od.vix?.value ?? 39.73} 隱含 ±1σ 波動帶為 ${fmt(lo1)}–${fmt(up1)}。<br />
+          • 同近月價外極端履約價位於 ${fmt(otmOutlier)}，列為備註以避免拉空近價平結構；可點擊上方按鈕分開檢視「下檔支撐 Put」或「上檔壓力 Call」，並按天回溯過去一個月變化。
         `);
+        if (meta.sellerDiagnosis) renderSellerDiagnosis(meta.sellerDiagnosis);
 
         if (od.foreign) {
           setHtml('micro-inst-badge', `大台折算小台 ${fmt(od.foreign.txOnlyMtxEquivalent)} 口<span class="tip-icon">?</span>`);
@@ -10335,12 +10640,396 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         renderSectorTideTab();
       }
 
-      // Async Boot: Fetch ./data/latest.json, ./data/sector_tide.json, AND ./data/tv_market_index.json in parallel!
+      /* ========================================================================
+         1-MONTH ROLLING ANALYSIS ARCHIVE & DAY-BY-DAY OPTIONS S/R PLAYBACK
+         ======================================================================== */
+      let ANALYSIS_ARCHIVE = null;
+      let ARCHIVE_SELECTED_IDX = -1; // index into ANALYSIS_ARCHIVE.days (ascending)
+      let LATEST_KPIS_CACHE = null;
+
+      function buildArchiveDayKPIs(d) {
+        const m = d.metrics;
+        const a = d.analysis;
+        const pcDelta = Number(((m.oiPcCurr || 0) - (m.oiPcPrev || 0)).toFixed(2));
+        return [
+          {
+            label: `台指期日收 (${m.txContract})`,
+            val: fmt(m.txClose),
+            delta: `${fmtS(m.txChg)} (${fmtS(m.txChgPct, 2)}%)`,
+            tone: m.txChg >= 0 ? 'up' : 'down',
+            verdict: m.txChg > 80 ? '利多' : m.txChg < -80 ? '利空' : '中性',
+            vCls: m.txChg > 80 ? 'badge-bull' : m.txChg < -80 ? 'badge-bear' : 'badge-gold',
+            reason: `開 ${fmt(m.txOpen)}｜高 ${fmt(m.txHigh)}｜低 ${fmt(m.txLow)}｜未平倉 ${fmt(m.txOi)} 口。`,
+            tip: `TAIFEX ${d.date} 官方日盤收盤與區間數據。`
+          },
+          {
+            label: '加權現貨 ＆ 期現價差',
+            val: fmt(m.taiexClose, 2),
+            delta: `${fmtS(m.taiexChg, 2)}｜價差 ${fmtS(m.basisPts, 2)}`,
+            tone: m.taiexChg >= 0 ? 'up' : 'down',
+            verdict: m.basisPts > 250 ? '警戒' : m.taiexChg >= 0 ? '偏多' : '偏空',
+            vCls: m.basisPts > 250 ? 'badge-red' : m.taiexChg >= 0 ? 'badge-bull' : 'badge-bear',
+            reason: m.basisPts > 250 ? '正價差超過 250 點防禦門檻，留意空期買現套利壓力。' : `正逆價差 ${fmtS(m.basisPts, 2)} 點（${fmtS(m.basisPct, 2)}%）。`,
+            tip: `TWSE ${d.date} 發行量加權股價指數終值與期現價差。`
+          },
+          {
+            label: '外資現貨買賣超',
+            val: `${fmtS(m.foreignB, 2)} 億`,
+            delta: `三大法人合計 ${fmtS(m.totalInstB, 2)} 億`,
+            tone: m.foreignB >= 0 ? 'up' : 'down',
+            verdict: m.foreignB >= 50 ? '利多' : m.foreignB <= -50 ? '利空' : '中性',
+            vCls: m.foreignB >= 50 ? 'badge-bull' : m.foreignB <= -50 ? 'badge-bear' : 'badge-gold',
+            reason: `投信 ${fmtS(m.trustB, 2)} 億、自營商 ${fmtS(m.dealerB, 2)} 億。`,
+            tip: `TWSE BFI82U ${d.date} 三大法人買賣金額統計表。`
+          },
+          {
+            label: '外資大台淨未平倉',
+            val: `${fmt(m.fTxNet)} 口`,
+            delta: `當日交易 ${fmtS(m.fTxTrade)} 口`,
+            tone: m.fTxTrade >= 0 ? 'up' : 'down',
+            verdict: m.fTxTrade >= 2000 ? '偏多回補' : m.fTxTrade <= -2000 ? '偏空加碼' : '中性',
+            vCls: m.fTxTrade >= 2000 ? 'badge-bull' : m.fTxTrade <= -2000 ? 'badge-bear' : 'badge-gold',
+            reason: m.fTxTrade >= 0 ? '當日空單回補減壓，留意是否配合現貨同步買超。' : '當日外資偏空增倉，留意避險或壓盤力道。',
+            tip: `TAIFEX ${d.date} 三大法人臺股期貨（TXF）未平倉餘額。`
+          },
+          {
+            label: '前十大所有契約淨部位',
+            val: `${fmtS(m.top10Net)} 口`,
+            delta: m.top10Net >= 0 ? '大戶淨多格局' : '大戶淨空格局',
+            tone: m.top10Net >= 0 ? 'up' : 'down',
+            verdict: m.top10Net >= 5000 ? '偏多' : m.top10Net <= -5000 ? '偏空' : '中性',
+            vCls: m.top10Net >= 5000 ? 'badge-bull' : m.top10Net <= -5000 ? 'badge-bear' : 'badge-gold',
+            reason: '涵蓋大台所有到期月份前十大交易人淨口數。',
+            tip: `TAIFEX ${d.date} 大額交易人未沖銷部位結構表。`
+          },
+          {
+            label: '選擇權未平倉 PC 比',
+            val: `${Number(m.oiPcCurr || 0).toFixed(2)}%`,
+            delta: `日變動 ${fmtS(pcDelta, 2)}%p`,
+            tone: pcDelta >= 0 ? 'up' : 'down',
+            verdict: pcDelta >= 3 ? '支撐轉強' : pcDelta <= -3 ? '防線轉弱' : '中性',
+            vCls: pcDelta >= 3 ? 'badge-bull' : pcDelta <= -3 ? 'badge-bear' : 'badge-gold',
+            reason: `前日 ${Number(m.oiPcPrev || 0).toFixed(2)}%｜成交量 PC 比 ${Number(m.volPcCurr || 0).toFixed(2)}%。`,
+            tip: `TAIFEX ${d.date} 臺指選擇權 Put/Call Ratio。`
+          },
+          {
+            label: 'TAIFEX VIX 波動率',
+            val: Number(m.vixVal || 0).toFixed(2),
+            delta: `1σ 波動 ±${fmt(m.implied1Sigma)} 點`,
+            tone: m.vixVal >= 30 ? 'red' : m.vixVal >= 22 ? 'gold' : 'accent',
+            verdict: m.vixVal >= 30 ? '紅燈高壓' : m.vixVal >= 22 ? '黃燈留意' : '綠燈常態',
+            vCls: m.vixVal >= 30 ? 'badge-red' : m.vixVal >= 22 ? 'badge-gold' : 'badge-green',
+            reason: `隱含日波動區間 ${fmt(m.lower1Sigma)} ～ ${fmt(m.upper1Sigma)}。`,
+            tip: `TAIFEX ${d.date} 臺指選擇權波動率指數（TVIX）。`
+          },
+          {
+            label: `活躍契約牆 (${m.activeExpiry})`,
+            val: `${fmt(m.putWall.p)}–${fmt(m.callWall.p)}`,
+            delta: `Call ${fmt(m.callWall.callOI)} / Put ${fmt(m.putWall.putOI)}`,
+            tone: 'accent',
+            verdict: a.directionLabel,
+            vCls: a.bias === 'BULL' ? 'badge-bull' : a.bias === 'BEAR' ? 'badge-bear' : 'badge-gold',
+            reason: `失效參考位 ${fmt(a.invalidationPrice)}；最大壓力 ${fmt(m.callWall.p)}、支撐 ${fmt(m.putWall.p)}。`,
+            tip: `TAIFEX ${d.date} ${m.activeExpiry} 近價平最大未平倉牆。`
+          }
+        ];
+      }
+
+      function renderArchiveScorecard() {
+        const pillsEl = document.getElementById('ov-scorecard-pills');
+        if (!pillsEl || !ANALYSIS_ARCHIVE || !ANALYSIS_ARCHIVE.scorecard) return;
+        const sc = ANALYSIS_ARCHIVE.scorecard;
+        const hitCls = (sc.hitRatePct || 0) >= 55 ? 'badge-green' : (sc.hitRatePct || 0) >= 45 ? 'badge-gold' : 'badge-red';
+        pillsEl.innerHTML = `
+          <span class="badge mono" data-tip-title="1 個月歷史分析封存機制" data-tip="系統每日自動封存當日官方數據與 AI 預判（最多保留 30 個交易日），過去紀錄永久唯讀、絕不事後修改，確保回溯檢驗 100% 公開透明。">已封存 ${sc.totalArchivedDays} 天（可檢驗 ${sc.evaluatedDays} 天）<span class="tip-icon">?</span></span>
+          <span class="badge ${hitCls} mono" data-tip-title="方向預判命中率（剔除中性日）" data-tip="僅統計系統給出明確『偏多（≥+15）』或『偏空（≤-15）』訊號的交易日，對照次一交易日台指期實際漲跌；高 VIX 劇震期亦完整如實揭露，絕不灌水。">方向命中 ${sc.hitRatePct != null ? sc.hitRatePct.toFixed(1) + '%' : '--'} (${sc.directionHits}/${sc.directionalCalls})<span class="tip-icon">?</span></span>
+          <span class="badge badge-bull mono" data-tip-title="上檔 Call 壓力牆守住率" data-tip="次一交易日台指期盤中最高價未有效突破前日最大 Call 牆（含 50 點容許誤差）的比例。">Call 牆守住 ${sc.callWallHoldRatePct != null ? sc.callWallHoldRatePct.toFixed(1) + '%' : '--'}<span class="tip-icon">?</span></span>
+          <span class="badge badge-accent mono" data-tip-title="下檔 Put 支撐牆守住率" data-tip="次一交易日台指期盤中最低價未有效跌破前日最大 Put 牆（含 50 點容許誤差）的比例。">Put 牆守住 ${sc.putWallHoldRatePct != null ? sc.putWallHoldRatePct.toFixed(1) + '%' : '--'}<span class="tip-icon">?</span></span>
+        `;
+      }
+
+      function renderNextDayVerificationCard(d) {
+        const box = document.getElementById('ov-verify-box');
+        if (!box) return;
+        const chk = d && d.nextDayCheck;
+        if (!chk) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        const cls = chk.directionHit === 'HIT' ? 'verify-hit' : chk.directionHit === 'MISS' ? 'verify-miss' : 'verify-neutral';
+        box.className = `verify-card ${cls}`;
+        const badgeHtml = chk.directionHit === 'HIT'
+          ? '<span class="badge badge-green">✅ 方向命中</span>'
+          : chk.directionHit === 'MISS'
+            ? '<span class="badge badge-red">❌ 方向反向</span>'
+            : '<span class="badge badge-gold">⚖ 中性區間</span>';
+        const chgCls = chk.nextTxChange >= 0 ? 'c-up' : 'c-down';
+
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="font-weight:800; font-size:13.5px;">🔎 次日實盤結果對照檢驗（${d.date} 預判 → ${chk.nextDate} 實際走勢）</div>
+            ${badgeHtml}
+          </div>
+          <div class="c-1" style="font-size:13px; margin-top:6px; line-height:1.55;">${chk.verdictText}</div>
+          <div class="verify-metrics">
+            <div class="verify-cell">
+              <div class="c-3" style="font-size:11px;">次日 (${chk.nextDate.slice(5)}) 實際收盤</div>
+              <div class="mono ${chgCls}" style="font-size:15px; font-weight:800; margin-top:2px;">${fmt(chk.nextTxClose)} (${fmtS(chk.nextTxChange)})</div>
+              <div class="mono c-2" style="font-size:11px;">漲跌幅 ${fmtS(chk.nextTxChangePct, 2)}%</div>
+            </div>
+            <div class="verify-cell">
+              <div class="c-3" style="font-size:11px;">次日實際開／高／低</div>
+              <div class="mono c-1" style="font-size:13px; font-weight:700; margin-top:3px;">開 ${fmt(chk.nextTxOpen)}</div>
+              <div class="mono c-2" style="font-size:11.5px;">高 ${fmt(chk.nextTxHigh)} ／ 低 ${fmt(chk.nextTxLow)}</div>
+            </div>
+            <div class="verify-cell">
+              <div class="c-3" style="font-size:11px;">失效價 (${fmt(d.analysis.invalidationPrice)}) 檢驗</div>
+              <div style="font-size:13px; font-weight:700; margin-top:3px;" class="${chk.invalidationTriggered ? 'c-gold' : 'c-green'}">
+                ${d.analysis.bias === 'NEUTRAL' ? '區間震盪無單邊失效' : (chk.invalidationTriggered ? '⚠ 盤中觸發撤退線' : '✓ 全程未觸發失效')}
+              </div>
+            </div>
+            <div class="verify-cell">
+              <div class="c-3" style="font-size:11px;">期權 Call / Put 牆檢驗</div>
+              <div style="font-size:12.5px; font-weight:700; margin-top:3px;">
+                <span class="${chk.callWallHeld ? 'c-green' : 'c-red'}">Call ${fmt(d.analysis.keyResistance)} ${chk.callWallHeld ? '守住✓' : '突破✗'}</span><br/>
+                <span class="${chk.putWallHeld ? 'c-green' : 'c-red'}">Put ${fmt(d.analysis.keySupport)} ${chk.putWallHeld ? '守住✓' : '跌破✗'}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function applyArchivedDay(idx) {
+        if (!ANALYSIS_ARCHIVE || !Array.isArray(ANALYSIS_ARCHIVE.days) || !ANALYSIS_ARCHIVE.days.length) return;
+        const days = ANALYSIS_ARCHIVE.days;
+        const safeIdx = Math.max(0, Math.min(days.length - 1, idx));
+        ARCHIVE_SELECTED_IDX = safeIdx;
+        const d = days[safeIdx];
+        const isLatest = safeIdx === days.length - 1;
+        const m = d.metrics;
+        const a = d.analysis;
+
+        // Sync both dropdowns & buttons
+        const ovSel = document.getElementById('ov-archive-select');
+        const miSel = document.getElementById('micro-archive-select');
+        if (ovSel) ovSel.value = d.date;
+        if (miSel) miSel.value = d.date;
+
+        const btnLatest = document.getElementById('btn-ov-arch-latest');
+        if (btnLatest) btnLatest.style.display = isLatest ? 'none' : '';
+        const setDis = (id, dis) => { const el = document.getElementById(id); if (el) el.disabled = dis; };
+        setDis('btn-ov-arch-prev', safeIdx <= 0);
+        setDis('btn-ov-arch-next', safeIdx >= days.length - 1);
+        setDis('btn-micro-arch-prev', safeIdx <= 0);
+        setDis('btn-micro-arch-next', safeIdx >= days.length - 1);
+
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.textContent = v; };
+        const setHtml = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.innerHTML = v; };
+
+        // If latest day AND latest.json matches date, restore full live latest.json view!
+        if (isLatest && window.__LATEST_DATA && window.__LATEST_DATA.marketDate === d.date) {
+          applyLatestData(window.__LATEST_DATA);
+          if (LATEST_KPIS_CACHE) { KPIS = LATEST_KPIS_CACHE; renderKPIs(); }
+          renderNextDayVerificationCard(null);
+          ACTIVE_SELECTED_STRIKE = null;
+          renderVerticalStrikeChart();
+          return;
+        }
+
+        // ---- Historical Archived Day View: Tab 2 Overview ----
+        setTxt('ov-kicker', `📜 歷史封存回溯模式｜${d.date} 官方終值分析（封存於 ${d.archivedAtTaipei}）· 下方附次日實盤驗證`);
+        setTxt('ov-title', a.preMarketTitle);
+        setHtml('ov-cap-badge', `建議倉位上限 ${a.positionCapPct}%<span class="tip-icon">?</span>`);
+        setHtml('ov-plain-summary', `${a.plainSummaryHtml}<span class="tip-icon">?</span>`);
+
+        const score = Number(a.directionScore || 0);
+        const dirEl = document.getElementById('eng-dir-score');
+        if (dirEl) {
+          dirEl.className = `mono ${score > 10 ? 'c-up' : score < -10 ? 'c-down' : 'c-gold'}`;
+          dirEl.textContent = `${fmtS(score)} 分（${a.directionLabel}）`;
+        }
+        const pinEl = document.getElementById('eng-dir-pin');
+        if (pinEl) pinEl.style.left = `${Math.max(4, Math.min(96, ((score + 100) / 200) * 100))}%`;
+        setTxt('eng-dir-note', a.directionNote);
+
+        const regime = String(a.riskRegime || 'RED').toUpperCase();
+        const riskLbl = document.getElementById('eng-risk-label');
+        if (riskLbl) {
+          riskLbl.className = regime === 'GREEN' ? 'c-green' : regime === 'YELLOW' ? 'c-gold' : 'c-red';
+          riskLbl.textContent = a.riskLabel;
+        }
+        setHtml('eng-risk-lights', `
+          <div class="tlight ${regime === 'GREEN' ? 'active-green' : ''}">綠燈 100%</div>
+          <div class="tlight ${regime === 'YELLOW' ? 'active-yellow' : ''}">黃燈 60%</div>
+          <div class="tlight ${regime === 'RED' ? 'active-red' : ''}">紅燈 40%</div>
+        `);
+        setHtml('eng-risk-note', a.riskNote);
+
+        const invDiff = a.invalidationPrice - m.txClose;
+        setTxt('eng-inv-diff', `距當日收 ${fmtS(invDiff)} 點`);
+        setTxt('eng-inv-price', fmt(a.invalidationPrice));
+        setTxt('eng-inv-note', a.invalidationNote);
+
+        // Next-day real outcome verification card!
+        renderNextDayVerificationCard(d);
+
+        // Historical levels strip
+        setHtml('ov-levels-strip', `
+          <span class="c-3">${d.date.slice(5).replace('-', '/')} 歷史關鍵水位（${m.activeExpiry}）：</span>
+          <span class="c-up">CALL 牆 ${fmt(m.callWall.p)}</span>
+          <span class="c-3">|</span>
+          <span class="c-2">+1σ ${fmt(m.upper1Sigma)}</span>
+          <span class="c-3">|</span>
+          <strong class="c-gold">失效價 ${fmt(a.invalidationPrice)}</strong>
+          <span class="c-3">|</span>
+          <span class="c-accent">TX 日收 ${fmt(m.txClose)}</span>
+          <span class="c-3">|</span>
+          <span class="c-2">-1σ ${fmt(m.lower1Sigma)}</span>
+          <span class="c-3">|</span>
+          <span class="c-down">PUT 牆 ${fmt(m.putWall.p)}</span>
+        `);
+
+        // Historical 8 KPIs
+        KPIS = buildArchiveDayKPIs(d);
+        renderKPIs();
+
+        // ---- Historical Archived Day View: Tab 3 Microstructure ----
+        ACTIVE_SELECTED_STRIKE = null;
+        ACTIVE_STRIKE_CFG = {
+          date: d.date,
+          activeExpiry: m.activeExpiry,
+          strikes: m.strikesChart || [],
+          upper1Sigma: m.upper1Sigma,
+          lower1Sigma: m.lower1Sigma,
+          invalidation: a.invalidationPrice,
+          txClose: m.txClose,
+          txLiveNight: null
+        };
+        const secPutTxt = m.secondaryPutWall && m.secondaryPutWall.p !== m.putWall.p ? ` / ${fmt(m.secondaryPutWall.p)}` : '';
+        setTxt('micro-strike-title', `垂直履約價結構圖（${d.date} · ${m.activeExpiry}）：Call 牆 ${fmt(m.callWall.p)} vs Put 牆 ${fmt(m.putWall.p)}${secPutTxt}`);
+        const pcDelta = Number(((m.oiPcCurr || 0) - (m.oiPcPrev || 0)).toFixed(2));
+        setHtml('micro-pc-badge', `未平倉 PC ${Number(m.oiPcCurr || 0).toFixed(2)}% (${fmtS(pcDelta, 2)}%p)<span class="tip-icon">?</span>`);
+        setHtml('micro-strike-note', `
+          • 檢視 <strong>${d.date}</strong> 活躍契約 <strong>${m.activeExpiry}</strong>（日收 ${fmt(m.txClose)}）：最大買權壓力牆 <strong>${fmt(m.callWall.p)}（${fmt(m.callWall.callOI)} 口）</strong>、最大賣權支撐牆 <strong>${fmt(m.putWall.p)}（${fmt(m.putWall.putOI)} 口）</strong>；當日 VIX ${Number(m.vixVal).toFixed(2)} 隱含 ±1σ 波動帶 ${fmt(m.lower1Sigma)}–${fmt(m.upper1Sigma)}。<br />
+          • ${d.nextDayCheck ? `次日（${d.nextDayCheck.nextDate}）實際高低點為 <strong>${fmt(d.nextDayCheck.nextTxLow)}–${fmt(d.nextDayCheck.nextTxHigh)}</strong>（Call 牆${d.nextDayCheck.callWallHeld ? '守住 ✓' : '突破 ✗'}、Put 牆${d.nextDayCheck.putWallHeld ? '守住 ✓' : '跌破 ✗'}）。` : '最新交易日，待次日開盤後驗證。'}
+        `);
+        renderVerticalStrikeChart();
+        renderSellerDiagnosis(a.sellerDiagnosis);
+
+        // Update Tab 3 institutional & basis cards for the selected day
+        setHtml('micro-inst-badge', `大台折算小台 ${fmt(m.fTxNet * 4)} 口<span class="tip-icon">?</span>`);
+        const fChgWord = m.fTxTrade >= 0 ? '回補' : '加空';
+        setHtml('micro-inst-cards', `
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
+              <strong>外資大台淨未平倉與單日變化（${d.date}）</strong>
+              <span class="mono"><span class="c-down">${fmt(m.fTxNet)}</span>（當日交易 <span class="${m.fTxTrade >= 0 ? 'c-up' : 'c-down'}">${fmtS(m.fTxTrade)}</span> ${fChgWord}）</span>
+            </div>
+            <div class="c-2" style="font-size:12.5px;">${d.date} 外資現貨 ${fmtS(m.foreignB, 2)} 億、投信 ${fmtS(m.trustB, 2)} 億、三大法人合計 ${fmtS(m.totalInstB, 2)} 億；前十大所有契約淨部位 ${fmtS(m.top10Net)} 口。</div>
+          </div>
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px; gap:6px; flex-wrap:wrap;">
+              <strong>投信期貨淨多 ${fmtS(m.tTxNet)} 口（獨立解讀）</strong>
+              <span class="badge">00631L 被動曝險為主</span>
+            </div>
+            <div class="c-2" style="font-size:12.5px;">投信多單主為槓桿 ETF 被動部位，不應解讀為替外資對鎖。</div>
+          </div>
+        `);
+        setTxt('micro-basis-title', `價差 ${fmtS(m.basisPts, 2)} 與波動帶解讀（${d.date}）`);
+        setHtml('micro-basis-badge', `現貨價差率 ${fmtS(m.basisPct, 2)}%<span class="tip-icon">?</span>`);
+        setHtml('micro-basis-cards', `
+          <div class="box">
+            <div style="font-weight:700; margin-bottom:4px;">價差狀態：${m.basisPts > 250 ? '超過 +250 點防禦門檻（空期買現套利警戒）' : m.basisPts >= 0 ? '常態正價差區間' : '逆價差偏空警戒'}</div>
+            <div class="c-2" style="font-size:12.5px;">${d.date} 台指日收 ${fmt(m.txClose)} vs 加權收 ${fmt(m.taiexClose, 2)}，價差 ${fmtS(m.basisPts, 2)} 點（${fmtS(m.basisPct, 2)}%）。</div>
+          </div>
+          <div class="box">
+            <div style="font-weight:700; margin-bottom:4px;">VIX ${Number(m.vixVal).toFixed(2)} 單日 1σ 波動帶：${fmt(m.lower1Sigma)} ～ ${fmt(m.upper1Sigma)}（±${fmt(m.implied1Sigma)} 點）</div>
+            <div class="c-2" style="font-size:12.5px;">公式：${fmt(m.txClose)} × (${Number(m.vixVal).toFixed(2)}% ÷ √252) ≈ ±${fmt(m.implied1Sigma)} 點。</div>
+          </div>
+        `);
+      }
+
+      function initAnalysisArchive() {
+        // Bind S/R filter mode buttons (always works even without archive!)
+        const modeWrap = document.getElementById('micro-sr-mode');
+        if (modeWrap && !modeWrap.dataset.bound) {
+          modeWrap.dataset.bound = '1';
+          modeWrap.querySelectorAll('.sr-mode-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              STRIKE_VIEW_MODE = btn.dataset.srMode || 'all';
+              modeWrap.querySelectorAll('.sr-mode-btn').forEach((b) => {
+                b.classList.remove('active', 'active-put', 'active-call');
+              });
+              if (STRIKE_VIEW_MODE === 'put') btn.classList.add('active-put');
+              else if (STRIKE_VIEW_MODE === 'call') btn.classList.add('active-call');
+              else btn.classList.add('active');
+              renderVerticalStrikeChart();
+            });
+          });
+        }
+
+        if (!ANALYSIS_ARCHIVE || !Array.isArray(ANALYSIS_ARCHIVE.days) || !ANALYSIS_ARCHIVE.days.length) return;
+        const days = ANALYSIS_ARCHIVE.days; // chronological ascending
+        LATEST_KPIS_CACHE = Array.isArray(KPIS) ? KPIS.slice() : null;
+
+        // Populate both <select> newest-first for quick access
+        const ovSel = document.getElementById('ov-archive-select');
+        const miSel = document.getElementById('micro-archive-select');
+        const ovOpts = [];
+        const miOpts = [];
+        for (let i = days.length - 1; i >= 0; i--) {
+          const d = days[i];
+          const isNew = i === days.length - 1;
+          const tag = isNew
+            ? '最新・待次日驗證'
+            : d.nextDayCheck?.directionHit === 'HIT'
+              ? '✅ 命中'
+              : d.nextDayCheck?.directionHit === 'MISS'
+                ? '❌ 反向'
+                : '⚖ 中性';
+          ovOpts.push(`<option value="${d.date}">${d.date}｜${d.analysis.directionLabel} (${fmtS(d.analysis.directionScore)})｜${tag}</option>`);
+          miOpts.push(`<option value="${d.date}">${d.date}${isNew ? '（最新）' : ''}｜Put ${fmt(d.metrics.putWall.p)} / Call ${fmt(d.metrics.callWall.p)}</option>`);
+        }
+        if (ovSel) ovSel.innerHTML = ovOpts.join('');
+        if (miSel) miSel.innerHTML = miOpts.join('');
+
+        const findIdx = (dt) => days.findIndex((x) => x.date === dt);
+        const bindSelect = (sel) => {
+          if (!sel || sel.dataset.bound) return;
+          sel.dataset.bound = '1';
+          sel.addEventListener('change', () => {
+            const idx = findIdx(sel.value);
+            if (idx >= 0) applyArchivedDay(idx);
+          });
+        };
+        bindSelect(ovSel);
+        bindSelect(miSel);
+
+        const bindClick = (id, fn) => {
+          const el = document.getElementById(id);
+          if (el && !el.dataset.bound) { el.dataset.bound = '1'; el.addEventListener('click', fn); }
+        };
+        bindClick('btn-ov-arch-prev', () => applyArchivedDay(ARCHIVE_SELECTED_IDX - 1));
+        bindClick('btn-ov-arch-next', () => applyArchivedDay(ARCHIVE_SELECTED_IDX + 1));
+        bindClick('btn-ov-arch-latest', () => applyArchivedDay(days.length - 1));
+        bindClick('btn-micro-arch-prev', () => applyArchivedDay(ARCHIVE_SELECTED_IDX - 1));
+        bindClick('btn-micro-arch-next', () => applyArchivedDay(ARCHIVE_SELECTED_IDX + 1));
+
+        renderArchiveScorecard();
+        applyArchivedDay(days.length - 1);
+      }
+
+      // Async Boot: Fetch ./data/latest.json, ./data/analysis_archive.json, ./data/sector_tide.json, AND ./data/tv_market_index.json in parallel!
       async function boot() {
         await Promise.all([
           fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
             .then((latest) => { if (latest) applyLatestData(latest); })
+            .catch(() => {}),
+          fetch(`./data/analysis_archive.json?t=${Date.now()}`, { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((arch) => { if (arch && Array.isArray(arch.days)) ANALYSIS_ARCHIVE = arch; })
             .catch(() => {}),
           fetch(`./data/sector_tide.json?t=${Date.now()}`, { cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : null))
@@ -10354,6 +11043,7 @@ hline(${putW.strike}, "PUT Wall (${fmt(putW.oi)} OI)", color=color.new(color.tea
         initDarkHorseTab();
         initPortfolioTab();
         renderKPIs();
+        initAnalysisArchive();
         updateOverviewChart();
         renderVerticalStrikeChart();
         updateSellerMath();

@@ -41,16 +41,17 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch latest official TWSE, TAIFEX, TPEX, cnyes & Sector Tide data
+      - name: Fetch latest official TWSE, TAIFEX, TPEX, cnyes, Archive & Sector Tide data
         run: |
           node scripts/update-market-data.mjs
+          node scripts/build-analysis-archive.mjs
           node scripts/fetch-sector-tide.mjs
 
       - name: Commit and push updated JSON data
         run: |
           git config user.name "tx-alpha-bot"
           git config user.email "tx-alpha-bot@users.noreply.github.com"
-          git add data/latest.json data/tv_market_index.json data/tpex_candles.json data/sector_tide.json
+          git add data/latest.json data/analysis_archive.json data/tv_market_index.json data/tpex_candles.json data/sector_tide.json
           if git diff --cached --quiet; then
             echo "No market data changes to commit."
           else
