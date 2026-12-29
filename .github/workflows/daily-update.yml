@@ -12,8 +12,11 @@ on:
         description: 'Taipei timestamp from Cloudflare Cron Trigger'
         required: false
         default: ''
-  # Single lightweight fallback schedule (16:35 TPE Mon-Fri) in case Cloudflare Cron is not yet deployed
+  # Hourly auto-sync (runs every 1 hour at :05 to avoid :00 GitHub Actions queue spikes)
+  # plus exact post-close institutional slots (15:15 & 16:35 TPE Mon-Fri)
   schedule:
+    - cron: '5 * * * *'
+    - cron: '15 7 * * 1-5'
     - cron: '35 8 * * 1-5'
 
 permissions:

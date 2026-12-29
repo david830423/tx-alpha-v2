@@ -478,7 +478,10 @@ export async function runAnalysisArchiveUpdate({ targetDays = 22 } = {}) {
   for (const dt of candidates) {
     const sortedKeys = [...existingMap.keys()].sort().reverse();
     if (sortedKeys.length >= targetDays && dt < sortedKeys[targetDays - 1]) break;
-    if (existingMap.has(dt)) continue;
+    const prevEntry = existingMap.get(dt);
+    // Keep finalized days permanently immutable; only re-fetch if an earlier hourly run ran before 15:15 TPE institutional release
+    const isComplete = prevEntry && prevEntry.metrics && prevEntry.metrics.fTxNet !== 0 && prevEntry.metrics.oiPcCurr > 0;
+    if (isComplete) continue;
 
     process.stdout.write(`[archive] Fetching ${dt}... `);
     const entry = await fetchOneTradingDay(dt, pcMap);
