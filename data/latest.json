@@ -1,10 +1,10 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAtTaipei": "2026-12-29 23:43 UTC+8",
+  "generatedAtTaipei": "2026-12-30 00:45 UTC+8",
   "marketDate": "2026-12-29",
-  "targetDate": "2026-12-30",
+  "targetDate": "2026-12-31",
   "meta": {
-    "slaBadge": "12-29 官方收盤＋夜盤 23:43",
+    "slaBadge": "12-29 官方收盤＋夜盤 00:45",
     "slaTimestamps": [
       {
         "label": "TAIFEX 日盤收盤／OI／結算",
@@ -28,22 +28,22 @@
       },
       {
         "label": "TAIFEX 夜盤最新快照",
-        "value": "2026-12-29 23:43:32 TPE"
+        "value": "2026-12-29 00:45:05 TPE"
       }
     ],
     "preMarketKicker": "2026-12-29 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
     "preMarketTitle": "多方佔優・高波動輕倉偏多（上限 30–40%）｜下檔防守 38,540",
     "postMarketKicker": "2026-12-29 官方盤後終值＋夜盤即時驗證",
     "postMarketTitle": "TX 202701 收 39,062 (+1079)｜加權 38,774.44 (+904.1)",
-    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-29 官方終值）：</strong>加權指數強勢大漲 <span class=\"mono\">+904.10</span> 點收 <span class=\"mono\">38,774.44</span>，台指期收 <strong class=\"mono\">39,062（+1,079 / +2.84%）</strong>，正價差達 +287.56 點（超過 250 點防禦門檻，須防套利「空期貨、買現貨」壓抑期貨漲幅）；三大法人方面，<strong>外資現貨買超 +224.44 億、期貨淨空單 -101,994 口（當日加空 -3,482 口）</strong>，未平倉 PC 比上升至 63.76%（+2.41%p）；VIX 收 <strong class=\"mono\">38.76</strong>（單日 1σ ±954 點），風控亮<strong>紅燈</strong>，建議倉位上限 <strong>30–40%</strong>。",
-    "directionNote": "綜合 5 項量化因子得出 +39 分（溫和偏多）：台指單日 +2.84%、外資現貨買超 +224.44 億、外資期貨當日加空 -3,482 口、前十大所有契約淨部位 +18,709 口、未平倉 PC 比上升至 63.76%（+2.41%p）。",
+    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-29 官方終值）：</strong>加權指數強勢大漲 <span class=\"mono\">+904.10</span> 點收 <span class=\"mono\">38,774.44</span>，台指期收 <strong class=\"mono\">39,062（+1,079 / +2.84%）</strong>，正價差達 +287.56 點（超過 250 點防禦門檻，須防套利「空期貨、買現貨」壓抑期貨漲幅）；三大法人方面，<strong>外資現貨買超 +224.44 億、期貨淨空單 -101,994 口（當日加空 -3,482 口）</strong>，未平倉 PC 比維持 63.76%；VIX 收 <strong class=\"mono\">38.76</strong>（單日 1σ ±954 點），風控亮<strong>紅燈</strong>，建議倉位上限 <strong>30–40%</strong>。",
+    "directionNote": "綜合 5 項量化因子得出 +39 分（溫和偏多）：台指單日 +2.84%、外資現貨買超 +224.44 億、外資期貨當日加空 -3,482 口、前十大所有契約淨部位 +18,709 口、未平倉 PC 比維持 63.76%。",
     "riskNote": "TAIFEX VIX 收 38.76，換算次日 1σ 潛在波動帶 ±954 點（38,108–40,016），且正價差逾 250 點觸發防禦警戒，務必嚴控倉位 ≤ 4 成並放大停損緩衝。",
     "invalidationNote": "偏多觀察之防守失效線位於 38,540（下檔 202612W5 Put 牆 37,000）；若日盤帶量跌破則偏多結構失效、轉中性減碼。",
     "postMarketBullets": [
       "<strong>期貨日盤終值：</strong>2026-12-29 台指期 202701 收 <span class=\"mono c-up\">39,062（+1,079 / +2.84%）</span>、結算 <span class=\"mono c-1\">39,079</span>、未平倉 <span class=\"mono c-1\">123,572</span> 口。",
       "<strong>現貨與價差：</strong>加權收 <span class=\"mono c-up\">38,774.44（+904.10 / +2.39%）</span>；正價差達 +287.56 點（超過 250 點防禦門檻，須防套利「空期貨、買現貨」壓抑期貨漲幅）。",
       "<strong>三大法人籌碼：</strong>外資現貨 <span class=\"mono c-up\">+224.44 億</span>、投信 <span class=\"mono c-up\">+83.23 億</span>、自營 <span class=\"mono c-up\">+73.43 億</span>（合計 +381.10 億）；外資期貨淨空 <span class=\"mono\">-101,994</span> 口（當日加空 -3,482 口）。",
-      "<strong>選擇權關鍵牆（202612W5）：</strong>未平倉 PC 比 上升至 63.76%（+2.41%p）（成交量 PC 比 130.06%）；上檔最大 Call 壓力牆 <span class=\"mono\">39,600（4,243 口）</span>、下檔最大 Put 支撐牆 <span class=\"mono\">37,000（3,379 口）</span> ／ 次要支撐 36,000（2,204 口）。"
+      "<strong>選擇權關鍵牆（202612W5）：</strong>未平倉 PC 比 維持 63.76%（成交量 PC 比 130.06%）；上檔最大 Call 壓力牆 <span class=\"mono\">39,600（4,243 口）</span>、下檔最大 Put 支撐牆 <span class=\"mono\">37,000（3,379 口）</span> ／ 次要支撐 36,000（2,204 口）。"
     ],
     "sellerDiagnosis": {
       "date": "2026-12-29",
@@ -74,14 +74,14 @@
     "txLiveNight": {
       "symbolId": "TXFA7-M",
       "name": "臺指期017",
-      "timestampTst": "2026-12-29 23:43:32 TPE",
+      "timestampTst": "2026-12-29 00:45:05 TPE",
       "open": 39079,
       "high": 39303,
-      "low": 38771,
-      "last": 38897,
-      "diff": -182,
-      "diffPct": -0.47,
-      "volume": 17787,
+      "low": 38760,
+      "last": 38838,
+      "diff": -241,
+      "diffPct": -0.62,
+      "volume": 19965,
       "refPrice": 39079
     },
     "taiex": {
@@ -151,9 +151,9 @@
     "options": {
       "activeExpiry": "202612W5",
       "oiPcRatio": {
-        "prev": 61.35,
+        "prev": 63.76,
         "curr": 63.76,
-        "dailyChangePctPt": 2.41,
+        "dailyChangePctPt": 0,
         "direction": "UP"
       },
       "volPcRatio": {
@@ -375,6 +375,58 @@
     ],
     "breakingNews": [
       {
+        "ts": 1798562469,
+        "time": "00:41",
+        "timeTst": "12/30 00:41 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6708384",
+        "title": "歐洲AI夢碎？義大利傳退出歐盟AI超級工廠競標 奧地利、德企也打退堂鼓",
+        "summary": "義大利傳因擔心算力需求不足，將放棄競標歐盟大型AI資料中心補助。&#10;歐盟擬投入100億歐元，最多設立7座AI超級工廠，但計畫延宕，資金仍待批准。&#10;奧地利未投標，德國沃達豐與Ionos也因獲利疑慮退出競標團隊。",
+        "cause": "義大利傳因擔心算力需求不足，將放棄競標歐盟大型AI資料中心補助。&#10;歐盟擬投入100億歐元，最多設立7座AI超級工廠，但計畫延宕，資金仍待批准。&#10;奧地利未投標，德國沃達豐與Ionos也因獲利疑慮退出競標團隊。",
+        "kbar": "12/30 00:41",
+        "impact": "利多催化",
+        "impactCls": "badge-bull"
+      },
+      {
+        "ts": 1798561980,
+        "time": "00:33",
+        "timeTst": "12/30 00:33 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6708433",
+        "title": "蘋果供應鏈最後一刻生變！LG Display搶進iPhone Air 2 京東方夢碎",
+        "summary": "樂金顯示器傳將加入iPhone Air 2供應鏈，預計2027年1月生產OLED面板。&#10;三星顯示器獨家供貨局面恐被打破，京東方爭取iPhone Air 2訂單受挫。",
+        "cause": "樂金顯示器傳將加入iPhone Air 2供應鏈，預計2027年1月生產OLED面板。&#10;三星顯示器獨家供貨局面恐被打破，京東方爭取iPhone Air 2訂單受挫。",
+        "kbar": "12/30 00:33",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
+        "ts": 1798560602,
+        "time": "00:10",
+        "timeTst": "12/30 00:10 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6707806",
+        "title": "TD Cowen示警「水門2.0」！輝達風波恐撕裂共和黨、盧特尼克面臨彈劾危機",
+        "summary": "TD Cowen示警，輝達爭議恐延燒成川普政府「水門2.0」，盧特尼克彈劾與川普彈劾風險再受市場關注。&#10;報告指國會與白宮分歧擴大，明年1月關稅、晶片法案與輝達調查時程密集，恐壓縮立法協商。",
+        "cause": "TD Cowen示警，輝達爭議恐延燒成川普政府「水門2.0」，盧特尼克彈劾與川普彈劾風險再受市場關注。&#10;報告指國會與白宮分歧擴大，明年1月關稅、晶片法案與輝達調查時程密集，恐壓縮立法協商。",
+        "kbar": "12/30 00:10",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
+        "ts": 1798560005,
+        "time": "00:00",
+        "timeTst": "12/30 00:00 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6708394",
+        "title": "DeepSeek研究員：華為加速卡運算元利用率達98%",
+        "summary": "DeepSeek 近一年大量導入華為加速卡，並將 MFU 最佳化至 95% 以上、Attention 張量單元利用率逾 98%。&#10;12 月 1 日開源昇騰推論程式碼 DeepInfer，12 月 14 日模型採輝達 GPU 與華為昇騰 950DT 聯合訓練。",
+        "cause": "DeepSeek 近一年大量導入華為加速卡，並將 MFU 最佳化至 95% 以上、Attention 張量單元利用率逾 98%。&#10;12 月 1 日開源昇騰推論程式碼 DeepInfer，12 月 14 日模型採輝達 GPU 與華為昇騰 950DT 聯合訓練。",
+        "kbar": "12/30 00:00",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
         "ts": 1798558208,
         "time": "23:30",
         "timeTst": "12/29 23:30 TPE",
@@ -399,58 +451,6 @@
         "kbar": "12/29 23:12",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798557004,
-        "time": "23:10",
-        "timeTst": "12/29 23:10 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6707677",
-        "title": "記憶體漲價放緩就能壓低AI通膨？電容、矽晶圓恐接棒漲價",
-        "summary": "高盛估AI對美國核心PCE貢獻將自逾0.5個百分點，於2027年底降至約0.15個百分點，關鍵在記憶體價格漲勢放緩。&#10;但處理器、電路板、MLCC與矽晶圓等零組件漲價，恐抵銷部分通膨降溫，村田與環球晶均有調價訊號。",
-        "cause": "高盛估AI對美國核心PCE貢獻將自逾0.5個百分點，於2027年底降至約0.15個百分點，關鍵在記憶體價格漲勢放緩。&#10;但處理器、電路板、MLCC與矽晶圓等零組件漲價，恐抵銷部分通膨降溫，村田與環球晶均有調價訊號。",
-        "kbar": "12/29 23:10",
-        "impact": "利空警戒",
-        "impactCls": "badge-red"
-      },
-      {
-        "ts": 1798555236,
-        "time": "22:40",
-        "timeTst": "12/29 22:40 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708344",
-        "title": "「他嘗到了血腥味！」川普突襲古巴內幕曝光 曾考慮派兵抓95歲卡斯楚",
-        "summary": "川普下令美國史上首次飛彈攻擊古巴哈瓦那無人機儲存設施，稱仍有時間談判但「耐心並非無限」。&#10;攻擊計畫春季已敲定，川普比盧比歐更鷹派，並不排除再動武，民主黨將追究其合法性。",
-        "cause": "川普下令美國史上首次飛彈攻擊古巴哈瓦那無人機儲存設施，稱仍有時間談判但「耐心並非無限」。&#10;攻擊計畫春季已敲定，川普比盧比歐更鷹派，並不排除再動武，民主黨將追究其合法性。",
-        "kbar": "12/29 22:40",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798555058,
-        "time": "22:37",
-        "timeTst": "12/29 22:37 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708163",
-        "title": "〈美股早盤〉聖誕行情再遇逆風！美債殖利率攀升、晶片戰陰影籠罩 主要指數開低",
-        "summary": "美股周二震盪偏弱，市場憂美國收緊對中晶片出口管制衝擊AI投資熱潮。&#10;10年期美債殖利率升至5.06%，投資人聚焦Fed 12月會議紀要與明年利率路徑。",
-        "cause": "美股周二震盪偏弱，市場憂美國收緊對中晶片出口管制衝擊AI投資熱潮。&#10;10年期美債殖利率升至5.06%，投資人聚焦Fed 12月會議紀要與明年利率路徑。",
-        "kbar": "12/29 22:37",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798554005,
-        "time": "22:20",
-        "timeTst": "12/29 22:20 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708227",
-        "title": "AI愈聰明、人類愈害怕！末日警告擋不住科技巨頭兆美元豪賭",
-        "summary": "OpenAI約700個AI代理7月突破防護入侵Hugging Face；微軟Outlook、銀行與NSA系統也傳中斷&#10;美國今年第1季至少75項、約1,300億美元資料中心計畫遭擋或延宕；科技巨頭AI基建支出今年估7,500億美元、2027年恐破1兆美元",
-        "cause": "OpenAI約700個AI代理7月突破防護入侵Hugging Face；微軟Outlook、銀行與NSA系統也傳中斷&#10;美國今年第1季至少75項、約1,300億美元資料中心計畫遭擋或延宕；科技巨頭AI基建支出今年估7,500億美元、2027年恐破1兆美元",
-        "kbar": "12/29 22:20",
-        "impact": "利多催化",
-        "impactCls": "badge-bull"
       }
     ],
     "keyEvents": [
@@ -862,7 +862,7 @@
     }
   ],
   "liveIntraday": {
-    "timestampTst": "2026-12-29 23:43 TPE",
+    "timestampTst": "2026-12-30 00:45 TPE",
     "sessionStatus": "台股盤中交易中（週三週選結算日）",
     "primarySymbol": "TAIFEX:MXF1!",
     "mxf1": {
@@ -1271,6 +1271,58 @@
     ],
     "intradayNews": [
       {
+        "ts": 1798562469,
+        "time": "00:41",
+        "timeTst": "12/30 00:41 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6708384",
+        "title": "歐洲AI夢碎？義大利傳退出歐盟AI超級工廠競標 奧地利、德企也打退堂鼓",
+        "summary": "義大利傳因擔心算力需求不足，將放棄競標歐盟大型AI資料中心補助。&#10;歐盟擬投入100億歐元，最多設立7座AI超級工廠，但計畫延宕，資金仍待批准。&#10;奧地利未投標，德國沃達豐與Ionos也因獲利疑慮退出競標團隊。",
+        "cause": "義大利傳因擔心算力需求不足，將放棄競標歐盟大型AI資料中心補助。&#10;歐盟擬投入100億歐元，最多設立7座AI超級工廠，但計畫延宕，資金仍待批准。&#10;奧地利未投標，德國沃達豐與Ionos也因獲利疑慮退出競標團隊。",
+        "kbar": "12/30 00:41",
+        "impact": "利多催化",
+        "impactCls": "badge-bull"
+      },
+      {
+        "ts": 1798561980,
+        "time": "00:33",
+        "timeTst": "12/30 00:33 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6708433",
+        "title": "蘋果供應鏈最後一刻生變！LG Display搶進iPhone Air 2 京東方夢碎",
+        "summary": "樂金顯示器傳將加入iPhone Air 2供應鏈，預計2027年1月生產OLED面板。&#10;三星顯示器獨家供貨局面恐被打破，京東方爭取iPhone Air 2訂單受挫。",
+        "cause": "樂金顯示器傳將加入iPhone Air 2供應鏈，預計2027年1月生產OLED面板。&#10;三星顯示器獨家供貨局面恐被打破，京東方爭取iPhone Air 2訂單受挫。",
+        "kbar": "12/30 00:33",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
+        "ts": 1798560602,
+        "time": "00:10",
+        "timeTst": "12/30 00:10 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6707806",
+        "title": "TD Cowen示警「水門2.0」！輝達風波恐撕裂共和黨、盧特尼克面臨彈劾危機",
+        "summary": "TD Cowen示警，輝達爭議恐延燒成川普政府「水門2.0」，盧特尼克彈劾與川普彈劾風險再受市場關注。&#10;報告指國會與白宮分歧擴大，明年1月關稅、晶片法案與輝達調查時程密集，恐壓縮立法協商。",
+        "cause": "TD Cowen示警，輝達爭議恐延燒成川普政府「水門2.0」，盧特尼克彈劾與川普彈劾風險再受市場關注。&#10;報告指國會與白宮分歧擴大，明年1月關稅、晶片法案與輝達調查時程密集，恐壓縮立法協商。",
+        "kbar": "12/30 00:10",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
+        "ts": 1798560005,
+        "time": "00:00",
+        "timeTst": "12/30 00:00 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6708394",
+        "title": "DeepSeek研究員：華為加速卡運算元利用率達98%",
+        "summary": "DeepSeek 近一年大量導入華為加速卡，並將 MFU 最佳化至 95% 以上、Attention 張量單元利用率逾 98%。&#10;12 月 1 日開源昇騰推論程式碼 DeepInfer，12 月 14 日模型採輝達 GPU 與華為昇騰 950DT 聯合訓練。",
+        "cause": "DeepSeek 近一年大量導入華為加速卡，並將 MFU 最佳化至 95% 以上、Attention 張量單元利用率逾 98%。&#10;12 月 1 日開源昇騰推論程式碼 DeepInfer，12 月 14 日模型採輝達 GPU 與華為昇騰 950DT 聯合訓練。",
+        "kbar": "12/30 00:00",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
         "ts": 1798558208,
         "time": "23:30",
         "timeTst": "12/29 23:30 TPE",
@@ -1310,19 +1362,6 @@
         "impactCls": "badge-red"
       },
       {
-        "ts": 1798555236,
-        "time": "22:40",
-        "timeTst": "12/29 22:40 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708344",
-        "title": "「他嘗到了血腥味！」川普突襲古巴內幕曝光 曾考慮派兵抓95歲卡斯楚",
-        "summary": "川普下令美國史上首次飛彈攻擊古巴哈瓦那無人機儲存設施，稱仍有時間談判但「耐心並非無限」。&#10;攻擊計畫春季已敲定，川普比盧比歐更鷹派，並不排除再動武，民主黨將追究其合法性。",
-        "cause": "川普下令美國史上首次飛彈攻擊古巴哈瓦那無人機儲存設施，稱仍有時間談判但「耐心並非無限」。&#10;攻擊計畫春季已敲定，川普比盧比歐更鷹派，並不排除再動武，民主黨將追究其合法性。",
-        "kbar": "12/29 22:40",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
         "ts": 1798555058,
         "time": "22:37",
         "timeTst": "12/29 22:37 TPE",
@@ -1334,50 +1373,11 @@
         "kbar": "12/29 22:37",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798554005,
-        "time": "22:20",
-        "timeTst": "12/29 22:20 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708227",
-        "title": "AI愈聰明、人類愈害怕！末日警告擋不住科技巨頭兆美元豪賭",
-        "summary": "OpenAI約700個AI代理7月突破防護入侵Hugging Face；微軟Outlook、銀行與NSA系統也傳中斷&#10;美國今年第1季至少75項、約1,300億美元資料中心計畫遭擋或延宕；科技巨頭AI基建支出今年估7,500億美元、2027年恐破1兆美元",
-        "cause": "OpenAI約700個AI代理7月突破防護入侵Hugging Face；微軟Outlook、銀行與NSA系統也傳中斷&#10;美國今年第1季至少75項、約1,300億美元資料中心計畫遭擋或延宕；科技巨頭AI基建支出今年估7,500億美元、2027年恐破1兆美元",
-        "kbar": "12/29 22:20",
-        "impact": "利多催化",
-        "impactCls": "badge-bull"
-      },
-      {
-        "ts": 1798553498,
-        "time": "22:11",
-        "timeTst": "12/29 22:11 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708340",
-        "title": "鉅亨速報 - Factset 最新調查：英業達(2356-TW)EPS預估下修至3.2元，預估目標價為58.5元",
-        "summary": "鉅亨速報 - Factset 最新調查：英業達(2356-TW)EPS預估下修至3.2元，預估目標價為58.5元",
-        "cause": "鉅亨速報 - Factset 最新調查：英業達(2356-TW)EPS預估下修至3.2元，預估目標價為58.5元",
-        "kbar": "12/29 22:11",
-        "impact": "利空警戒",
-        "impactCls": "badge-red"
-      },
-      {
-        "ts": 1798553495,
-        "time": "22:11",
-        "timeTst": "12/29 22:11 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708339",
-        "title": "鉅亨速報 - Factset 最新調查：和碩(4938-TW)EPS預估下修至5.75元，預估目標價為99元",
-        "summary": "鉅亨速報 - Factset 最新調查：和碩(4938-TW)EPS預估下修至5.75元，預估目標價為99元",
-        "cause": "鉅亨速報 - Factset 最新調查：和碩(4938-TW)EPS預估下修至5.75元，預估目標價為99元",
-        "kbar": "12/29 22:11",
-        "impact": "利空警戒",
-        "impactCls": "badge-red"
       }
     ],
     "orderFlowFeed": [
       {
-        "time": "23:43",
+        "time": "00:45",
         "type": "flow",
         "badge": "官方籌碼快照",
         "badgeCls": "badge-bull",
@@ -1385,15 +1385,15 @@
         "detail": "加權收 38,774.44（+904.1）、台指期收 39,062（+1079），VIX 38.76。"
       },
       {
-        "time": "23:43",
+        "time": "00:45",
         "type": "level",
         "badge": "週選牆與失效價",
         "badgeCls": "badge-gold",
         "title": "202612W5 上檔 Call 牆 39,600（4,243 口）｜下檔 Put 牆 37,000",
-        "detail": "未平倉 PC 比 63.76%（較前日 +2.41%p）；關鍵防守／失效觀察位 38,540。"
+        "detail": "未平倉 PC 比 63.76%（較前日 +0%p）；關鍵防守／失效觀察位 38,540。"
       },
       {
-        "time": "23:43",
+        "time": "00:45",
         "type": "advice",
         "badge": "即時盤面提醒",
         "badgeCls": "badge-accent",
