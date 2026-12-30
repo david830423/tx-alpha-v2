@@ -1,132 +1,132 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAtTaipei": "2026-12-30 11:26 UTC+8",
-  "marketDate": "2026-12-29",
+  "generatedAtTaipei": "2026-12-30 19:45 UTC+8",
+  "marketDate": "2026-12-30",
   "targetDate": "2026-12-31",
   "meta": {
-    "slaBadge": "12-29 官方收盤＋夜盤 04:59",
+    "slaBadge": "12-30 官方收盤＋夜盤 19:45",
     "slaTimestamps": [
       {
         "label": "TAIFEX 日盤收盤／OI／結算",
-        "value": "2026-12-29 15:10 TPE"
+        "value": "2026-12-30 15:10 TPE"
       },
       {
         "label": "TAIFEX 三大法人／前十大／PC比",
-        "value": "2026-12-29 15:15 TPE"
+        "value": "2026-12-30 15:15 TPE"
       },
       {
         "label": "TAIFEX 選擇權 202612W5 牆",
-        "value": "2026-12-29 15:15 TPE"
+        "value": "2026-12-30 15:15 TPE"
       },
       {
         "label": "TWSE 加權現貨／三大法人終值",
-        "value": "2026-12-29 15:30 TPE"
+        "value": "2026-12-30 15:30 TPE"
       },
       {
         "label": "TAIFEX VIX 波動率終值",
-        "value": "2026-12-29 38.76"
+        "value": "2026-12-30 38.08"
       },
       {
         "label": "TAIFEX 夜盤最新快照",
-        "value": "2026-12-29 04:59:59 TPE"
+        "value": "2026-12-30 19:45:05 TPE"
       }
     ],
-    "preMarketKicker": "2026-12-29 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
-    "preMarketTitle": "多方佔優・高波動輕倉偏多（上限 30–40%）｜下檔防守 38,540",
-    "postMarketKicker": "2026-12-29 官方盤後終值＋夜盤即時驗證",
-    "postMarketTitle": "TX 202701 收 39,062 (+1079)｜加權 38,774.44 (+904.1)",
-    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-29 官方終值）：</strong>加權指數強勢大漲 <span class=\"mono\">+904.10</span> 點收 <span class=\"mono\">38,774.44</span>，台指期收 <strong class=\"mono\">39,062（+1,079 / +2.84%）</strong>，正價差達 +287.56 點（超過 250 點防禦門檻，須防套利「空期貨、買現貨」壓抑期貨漲幅）；三大法人方面，<strong>外資現貨買超 +224.44 億、期貨淨空單 -101,994 口（當日加空 -3,482 口）</strong>，未平倉 PC 比維持 63.76%；VIX 收 <strong class=\"mono\">38.76</strong>（單日 1σ ±954 點），風控亮<strong>紅燈</strong>，建議倉位上限 <strong>30–40%</strong>。",
-    "directionNote": "綜合 5 項量化因子得出 +39 分（溫和偏多）：台指單日 +2.84%、外資現貨買超 +224.44 億、外資期貨當日加空 -3,482 口、前十大所有契約淨部位 +18,709 口、未平倉 PC 比維持 63.76%。",
-    "riskNote": "TAIFEX VIX 收 38.76，換算次日 1σ 潛在波動帶 ±954 點（38,108–40,016），且正價差逾 250 點觸發防禦警戒，務必嚴控倉位 ≤ 4 成並放大停損緩衝。",
-    "invalidationNote": "偏多觀察之防守失效線位於 38,540（下檔 202612W5 Put 牆 37,000）；若日盤帶量跌破則偏多結構失效、轉中性減碼。",
+    "preMarketKicker": "2026-12-30 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
+    "preMarketTitle": "空方佔優・高波動輕倉偏空（上限 30–40%）｜上方失效 39,500",
+    "postMarketKicker": "2026-12-30 官方盤後終值＋夜盤即時驗證",
+    "postMarketTitle": "TX 202701 收 39,205 (+126)｜加權 39,075.91 (+301.47)",
+    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-30 官方終值）：</strong>加權指數強勢大漲 <span class=\"mono\">+301.47</span> 點收 <span class=\"mono\">39,075.91</span>，台指期收 <strong class=\"mono\">39,205（+126 / +0.32%）</strong>，正價差 +129.09 點（處常態區間）；三大法人方面，<strong>外資現貨賣超 -164.41 億、期貨淨空單 -104,552 口（當日加空 -2,391 口）</strong>，未平倉 PC 比回落至 45.84%（-17.92%p）；VIX 收 <strong class=\"mono\">38.08</strong>（單日 1σ ±940 點），風控亮<strong>紅燈</strong>，建議倉位上限 <strong>30–40%</strong>。",
+    "directionNote": "綜合 5 項量化因子得出 -22 分（偏空震盪）：台指單日 +0.32%、外資現貨賣超 -164.41 億、外資期貨當日加空 -2,391 口、前十大所有契約淨部位 +15,545 口、未平倉 PC 比回落至 45.84%（-17.92%p）。",
+    "riskNote": "TAIFEX VIX 收 38.08，換算次日 1σ 潛在波動帶 ±940 點（38,265–40,145），務必嚴控倉位 ≤ 4 成並放大停損緩衝。",
+    "invalidationNote": "偏空觀察之防守失效線位於 39,500（上檔 202612W5 Call 牆 39,500）；若日盤有效站穩以上則偏空作廢、嚴守紀律撤退。",
     "postMarketBullets": [
-      "<strong>期貨日盤終值：</strong>2026-12-29 台指期 202701 收 <span class=\"mono c-up\">39,062（+1,079 / +2.84%）</span>、結算 <span class=\"mono c-1\">39,079</span>、未平倉 <span class=\"mono c-1\">123,572</span> 口。",
-      "<strong>現貨與價差：</strong>加權收 <span class=\"mono c-up\">38,774.44（+904.10 / +2.39%）</span>；正價差達 +287.56 點（超過 250 點防禦門檻，須防套利「空期貨、買現貨」壓抑期貨漲幅）。",
-      "<strong>三大法人籌碼：</strong>外資現貨 <span class=\"mono c-up\">+224.44 億</span>、投信 <span class=\"mono c-up\">+83.23 億</span>、自營 <span class=\"mono c-up\">+73.43 億</span>（合計 +381.10 億）；外資期貨淨空 <span class=\"mono\">-101,994</span> 口（當日加空 -3,482 口）。",
-      "<strong>選擇權關鍵牆（202612W5）：</strong>未平倉 PC 比 維持 63.76%（成交量 PC 比 130.06%）；上檔最大 Call 壓力牆 <span class=\"mono\">39,600（4,243 口）</span>、下檔最大 Put 支撐牆 <span class=\"mono\">37,000（3,379 口）</span> ／ 次要支撐 36,000（2,204 口）。"
+      "<strong>期貨日盤終值：</strong>2026-12-30 台指期 202701 收 <span class=\"mono c-up\">39,205（+126 / +0.32%）</span>、結算 <span class=\"mono c-1\">39,190</span>、未平倉 <span class=\"mono c-1\">123,182</span> 口。",
+      "<strong>現貨與價差：</strong>加權收 <span class=\"mono c-up\">39,075.91（+301.47 / +0.78%）</span>；正價差 +129.09 點（處常態區間）。",
+      "<strong>三大法人籌碼：</strong>外資現貨 <span class=\"mono c-down\">-164.41 億</span>、投信 <span class=\"mono c-up\">+19.60 億</span>、自營 <span class=\"mono c-up\">+64.05 億</span>（合計 -80.76 億）；外資期貨淨空 <span class=\"mono\">-104,552</span> 口（當日加空 -2,391 口）。",
+      "<strong>選擇權關鍵牆（202612W5）：</strong>未平倉 PC 比 回落至 45.84%（-17.92%p）（成交量 PC 比 73.16%）；上檔最大 Call 壓力牆 <span class=\"mono\">39,500（5,137 口）</span>、下檔最大 Put 支撐牆 <span class=\"mono\">37,000（3,764 口）</span> ／ 次要支撐 38,000（3,724 口）。"
     ],
     "sellerDiagnosis": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "activeExpiry": "202612W5",
-      "callTitle": "上檔 39,600 Call 壓力牆（4,243 口）",
+      "callTitle": "上檔 39,500 Call 壓力牆（5,137 口）",
       "callBadge": "價漲權利金升・留意軋空測試",
       "callBadgeCls": "badge-gold",
-      "callText": "2026-12-29 上漲 +1,079 點推升近月買權權利金，若次日帶量逼近 39,600 須提防 Call 賣方停損回補誘發 Gamma 助漲。",
-      "putTitle": "下檔 37,000 / 36,000 Put 支撐牆（3,379 口）",
-      "putBadge": "VIX 38.76 波動高壓・防劇震",
+      "callText": "2026-12-30 上漲 +126 點推升近月買權權利金，若次日帶量逼近 39,500 須提防 Call 賣方停損回補誘發 Gamma 助漲。",
+      "putTitle": "下檔 37,000 / 38,000 Put 支撐牆（3,764 口）",
+      "putBadge": "VIX 38.08 波動高壓・防劇震",
       "putBadgeCls": "badge-red",
-      "putText": "VIX 達 38.76（1σ ±954 點），Put 賣方承受高波動浮虧敏感度；一旦跌破 37,000 易引發動態空期避險放大下殺斜率。"
+      "putText": "VIX 達 38.08（1σ ±940 點），Put 賣方承受高波動浮虧敏感度；一旦跌破 37,000 易引發動態空期避險放大下殺斜率。"
     }
   },
   "officialData": {
     "tx202701": {
       "contract": "202701",
-      "open": 38720,
-      "high": 39279,
-      "low": 38301,
-      "close": 39062,
-      "change": 1079,
-      "changePct": 2.84,
-      "volume": 81100,
-      "settlement": 39079,
-      "oi": 123572
+      "open": 38856,
+      "high": 39329,
+      "low": 38580,
+      "close": 39205,
+      "change": 126,
+      "changePct": 0.32,
+      "volume": 66750,
+      "settlement": 39190,
+      "oi": 123182
     },
     "txLiveNight": {
       "symbolId": "TXFA7-M",
       "name": "臺指期017",
-      "timestampTst": "2026-12-29 04:59:59 TPE",
-      "open": 39079,
-      "high": 39303,
-      "low": 38613,
-      "last": 38709,
-      "diff": -370,
-      "diffPct": -0.95,
-      "volume": 23648,
-      "refPrice": 39079
+      "timestampTst": "2026-12-30 19:45:05 TPE",
+      "open": 39178,
+      "high": 39179,
+      "low": 38990,
+      "last": 39121,
+      "diff": -69,
+      "diffPct": -0.18,
+      "volume": 4793,
+      "refPrice": 39190
     },
     "taiex": {
-      "close": 38774.44,
-      "change": 904.1,
-      "changePct": 2.39,
-      "turnoverBillion": 5451.98
+      "close": 39075.91,
+      "change": 301.47,
+      "changePct": 0.78,
+      "turnoverBillion": 4750.19
     },
     "basis": {
-      "points": 287.56,
-      "settlementBasis": 304.56,
-      "pct": 0.74,
-      "over250RuleTriggered": true,
-      "arbitrageNote": "正價差達 +287.56 點（超過 250 點防禦門檻），套利「空期貨、買現貨」收斂賣壓偏重"
+      "points": 129.09,
+      "settlementBasis": 114.09,
+      "pct": 0.33,
+      "over250RuleTriggered": false,
+      "arbitrageNote": "正價差 +129.09 點（低於 250 點防禦門檻，處常態收斂區間）"
     },
     "vix": {
-      "value": 38.76,
-      "implied1SigmaPts": 954,
-      "lower1Sigma": 38108,
-      "upper1Sigma": 40016
+      "value": 38.08,
+      "implied1SigmaPts": 940,
+      "lower1Sigma": 38265,
+      "upper1Sigma": 40145
     },
     "twseInst": {
-      "foreignBillion": 224.44,
-      "trustBillion": 83.23,
-      "dealerPropBillion": 50.32,
-      "dealerHedgeBillion": 23.11,
-      "dealerBillion": 73.43,
-      "totalBillion": 381.1
+      "foreignBillion": -164.41,
+      "trustBillion": 19.6,
+      "dealerPropBillion": 66.16,
+      "dealerHedgeBillion": -2.11,
+      "dealerBillion": 64.05,
+      "totalBillion": -80.76
     },
     "foreign": {
-      "spotBillion": 224.44,
-      "txNetOI": -101994,
-      "txDailyChange": -3482,
-      "txOnlyMtxEquivalent": -407976
+      "spotBillion": -164.41,
+      "txNetOI": -104552,
+      "txDailyChange": -2391,
+      "txOnlyMtxEquivalent": -418208
     },
     "trust": {
-      "spotBillion": 83.23,
-      "txNetOI": 101311,
-      "txDailyChange": 2994,
+      "spotBillion": 19.6,
+      "txNetOI": 100671,
+      "txDailyChange": -640,
       "note": "主為槓桿型 ETF（00631L）被動曝險，非替外資對鎖"
     },
     "dealer": {
-      "spotBillion": 73.43,
-      "txNetOI": -4364,
-      "txDailyChange": -997
+      "spotBillion": 64.05,
+      "txNetOI": -3416,
+      "txDailyChange": 994
     },
     "retail": {
       "mtx": {
@@ -144,101 +144,101 @@
       }
     },
     "top10AllContracts": {
-      "curr": 18709,
-      "specCurr": 15069,
-      "nearTop5Net": 31954
+      "curr": 15545,
+      "specCurr": 12084,
+      "nearTop5Net": 29442
     },
     "options": {
       "activeExpiry": "202612W5",
       "oiPcRatio": {
         "prev": 63.76,
-        "curr": 63.76,
-        "dailyChangePctPt": 0,
-        "direction": "UP"
+        "curr": 45.84,
+        "dailyChangePctPt": -17.92,
+        "direction": "DOWN"
       },
       "volPcRatio": {
-        "curr": 130.06
+        "curr": 73.16
       },
       "atm10PctCallWall": {
-        "strike": 39600,
-        "oi": 4243
+        "strike": 39500,
+        "oi": 5137
       },
       "atm10PctPutWall": {
         "strike": 37000,
-        "oi": 3379
+        "oi": 3764
       },
       "secondaryPutWall": {
-        "strike": 36000,
-        "oi": 2204
+        "strike": 38000,
+        "oi": 3724
       },
       "allContractsOtmOutlier": 42000,
       "instOptionsAmtBillion": {
-        "foreignCall": 7.98,
-        "foreignPut": 0.49,
-        "dealerCall": 10.05,
-        "dealerPut": 1.37,
-        "trustCall": -19.36
+        "foreignCall": 8.83,
+        "foreignPut": 0.64,
+        "dealerCall": 6.42,
+        "dealerPut": 1.5,
+        "trustCall": -16.24
       },
       "strikesChart": [
         {
           "p": 40000,
-          "callOI": 2721,
-          "putOI": 20
+          "callOI": 4190,
+          "putOI": 19
         },
         {
           "p": 39600,
-          "callOI": 4243,
-          "putOI": 9
+          "callOI": 4170,
+          "putOI": 17
         },
         {
           "p": 39500,
-          "callOI": 3135,
-          "putOI": 44
+          "callOI": 5137,
+          "putOI": 56
         },
         {
           "p": 39000,
-          "callOI": 2132,
-          "putOI": 363
+          "callOI": 6410,
+          "putOI": 1237
         },
         {
           "p": 38800,
-          "callOI": 1891,
-          "putOI": 321
+          "callOI": 3008,
+          "putOI": 1703
+        },
+        {
+          "p": 38700,
+          "callOI": 895,
+          "putOI": 2471
         },
         {
           "p": 38000,
-          "callOI": 1024,
-          "putOI": 1942
+          "callOI": 904,
+          "putOI": 3724
         },
         {
           "p": 37500,
-          "callOI": 2044,
-          "putOI": 1642
+          "callOI": 2016,
+          "putOI": 2445
         },
         {
           "p": 37200,
           "callOI": 3621,
-          "putOI": 775
+          "putOI": 754
         },
         {
           "p": 37000,
-          "callOI": 75,
-          "putOI": 3379
+          "callOI": 67,
+          "putOI": 3764
         },
         {
           "p": 36900,
-          "callOI": 3627,
-          "putOI": 619
+          "callOI": 3619,
+          "putOI": 579
         },
         {
           "p": 36800,
           "callOI": 3616,
-          "putOI": 1111
-        },
-        {
-          "p": 36000,
-          "callOI": 1,
-          "putOI": 2204
+          "putOI": 1017
         }
       ]
     },
@@ -375,80 +375,80 @@
     ],
     "breakingNews": [
       {
-        "ts": 1798601094,
-        "time": "11:24",
-        "timeTst": "12/30 11:24 TPE",
+        "ts": 1798630975,
+        "time": "19:42",
+        "timeTst": "12/30 19:42 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708862",
-        "title": "〈房產〉央行鬆綁前豪宅交易量縮價揚 雙北這些豪宅今年身價都創新高",
-        "summary": "〈房產〉央行鬆綁前豪宅交易量縮價揚 雙北這些豪宅今年身價都創新高",
-        "cause": "〈房產〉央行鬆綁前豪宅交易量縮價揚 雙北這些豪宅今年身價都創新高",
-        "kbar": "12/30 11:24",
+        "url": "https://news.cnyes.com/news/id/6709444",
+        "title": "台壽總座正式交接！莊中慶退休 葉栢宏接棒帶領80年老店邁向新里程",
+        "summary": "台灣人壽總經理莊中慶退休，董事會通過策略長葉栢宏接任，待主管機關核准生效。&#10;葉栢宏具FSA、FAICT資歷，主導IFRS 17、TW-ICS接軌與商品創新，將帶台壽邁向新高峰。",
+        "cause": "台灣人壽總經理莊中慶退休，董事會通過策略長葉栢宏接任，待主管機關核准生效。&#10;葉栢宏具FSA、FAICT資歷，主導IFRS 17、TW-ICS接軌與商品創新，將帶台壽邁向新高峰。",
+        "kbar": "12/30 19:42",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798600805,
-        "time": "11:20",
-        "timeTst": "12/30 11:20 TPE",
+        "ts": 1798630717,
+        "time": "19:38",
+        "timeTst": "12/30 19:38 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708835",
-        "title": "川普評估重啟對伊朗軍事行動！范斯會晤以色列國安顧問磋商區域局勢",
-        "summary": "范斯與以色列國安顧問阿隆在辛辛那提會談3小時，討論伊朗衝突與中東安全，川普正評估未來幾周是否對伊朗再動武。&#10;美方同時推動與伊朗直接談判，但德黑蘭要求先解除制裁與海上封鎖，否則不會展開談判。",
-        "cause": "范斯與以色列國安顧問阿隆在辛辛那提會談3小時，討論伊朗衝突與中東安全，川普正評估未來幾周是否對伊朗再動武。&#10;美方同時推動與伊朗直接談判，但德黑蘭要求先解除制裁與海上封鎖，否則不會展開談判。",
-        "kbar": "12/30 11:20",
+        "url": "https://news.cnyes.com/news/id/6709437",
+        "title": "美對中晶片禁令將殃及台灣？北京警告半導體供應鏈難逃衝擊",
+        "summary": "美國通過限制中國取得先進AI晶片出口管制法案，國台辦警告恐衝擊台灣半導體供應鏈。&#10;朱鳳蓮批民進黨迎合美方、出賣產業利益；北京稱將反制，台灣對華府政策轉變感疑慮。",
+        "cause": "美國通過限制中國取得先進AI晶片出口管制法案，國台辦警告恐衝擊台灣半導體供應鏈。&#10;朱鳳蓮批民進黨迎合美方、出賣產業利益；北京稱將反制，台灣對華府政策轉變感疑慮。",
+        "kbar": "12/30 19:38",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798600278,
-        "time": "11:11",
-        "timeTst": "12/30 11:11 TPE",
+        "ts": 1798630141,
+        "time": "19:29",
+        "timeTst": "12/30 19:29 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708225",
-        "title": "輝達「以租代買」有望翻轉估值！華爾街看本益比上看20倍",
-        "summary": "出口管制壓力下，分析師看好輝達推AI晶片租賃模式，稱可增經常性收入、提升獲利可預測性，本益比或升至15至20倍。&#10;中國業務過去估占營收25%至30%，美國擬禁向中國售Blackwell；輝達收跌1.23%至140.10美元，技術面仍弱。",
-        "cause": "出口管制壓力下，分析師看好輝達推AI晶片租賃模式，稱可增經常性收入、提升獲利可預測性，本益比或升至15至20倍。&#10;中國業務過去估占營收25%至30%，美國擬禁向中國售Blackwell；輝達收跌1.23%至140.10美元，技術面仍弱。",
-        "kbar": "12/30 11:11",
+        "url": "https://news.cnyes.com/news/id/6709371",
+        "title": "鈺邦明年營收及毛利率向上 伺服器比重衝5成",
+        "summary": "鈺邦估2027年伺服器營收占比近5成，CAP、V-Chip出貨比重提升，帶動營收與毛利率向上。&#10;伺服器訂單見度約至2027年Q1，受客戶遞延與美國政策影響，2026年營收估增15%，Q4季減約2成。",
+        "cause": "鈺邦估2027年伺服器營收占比近5成，CAP、V-Chip出貨比重提升，帶動營收與毛利率向上。&#10;伺服器訂單見度約至2027年Q1，受客戶遞延與美國政策影響，2026年營收估增15%，Q4季減約2成。",
+        "kbar": "12/30 19:29",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798600080,
-        "time": "11:08",
-        "timeTst": "12/30 11:08 TPE",
+        "ts": 1798629999,
+        "time": "19:26",
+        "timeTst": "12/30 19:26 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708841",
-        "title": "金正恩：將在軍事上繼續全力支持俄羅斯",
-        "summary": "金正恩：將在軍事上繼續全力支持俄羅斯",
-        "cause": "金正恩：將在軍事上繼續全力支持俄羅斯",
-        "kbar": "12/30 11:08",
+        "url": "https://news.cnyes.com/news/id/6709370",
+        "title": "非紅供應鏈加速擴張！投審會拍板鴻海、緯創、台達電等大廠對外投資逾459億",
+        "summary": "經濟部投審會核准11件重大投資案，對外投資8件近13億8800萬美元，鴻海、台達電、緯創等加碼美國AI與越南產能&#10;NVIDIA增資台灣輝達15億元、鵬鼎科獲准增資20億元；巨大間接受讓大陸鼎鎂新材料股權",
+        "cause": "經濟部投審會核准11件重大投資案，對外投資8件近13億8800萬美元，鴻海、台達電、緯創等加碼美國AI與越南產能&#10;NVIDIA增資台灣輝達15億元、鵬鼎科獲准增資20億元；巨大間接受讓大陸鼎鎂新材料股權",
+        "kbar": "12/30 19:26",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798599857,
-        "time": "11:04",
-        "timeTst": "12/30 11:04 TPE",
+        "ts": 1798629003,
+        "time": "19:10",
+        "timeTst": "12/30 19:10 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708843",
-        "title": "〈調薪成風潮〉近7成企業Q1加薪！平均調幅3.2% 輸給軍公教與基本工資",
-        "summary": "1111調查：69.3%企業擬於2027年Q1調薪，平均幅度3.2%，低於軍公教4%與基本工資4.75%。&#10;缺工集中業務、餐飲、醫事等職務；45%企業受AI衝擊，需重分工並提高AI技能要求。",
-        "cause": "1111調查：69.3%企業擬於2027年Q1調薪，平均幅度3.2%，低於軍公教4%與基本工資4.75%。&#10;缺工集中業務、餐飲、醫事等職務；45%企業受AI衝擊，需重分工並提高AI技能要求。",
-        "kbar": "12/30 11:04",
+        "url": "https://news.cnyes.com/news/id/6709032",
+        "title": "長鑫存儲獲美軍方除名並非個案！兩份公告相隔13天 都指向同一判決",
+        "summary": "美國國防部依禾賽科技勝訴判決，將諾禾致源、長鑫存儲移出中國軍事企業名單&#10;長鑫除名僅解除第1260H條採購限制，仍受第5949條聯邦採購禁令約束",
+        "cause": "美國國防部依禾賽科技勝訴判決，將諾禾致源、長鑫存儲移出中國軍事企業名單&#10;長鑫除名僅解除第1260H條採購限制，仍受第5949條聯邦採購禁令約束",
+        "kbar": "12/30 19:10",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798599847,
-        "time": "11:04",
-        "timeTst": "12/30 11:04 TPE",
+        "ts": 1798628448,
+        "time": "19:00",
+        "timeTst": "12/30 19:00 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708854",
-        "title": "MyData爆45.8萬戶個資疑外洩 數發部致歉並於今日10時開放官網查詢",
-        "summary": "MyData爆資安事件，45萬8986戶戶籍與身分證資料疑遭不當讀取；民眾可至check.moda.gov.tw查詢。&#10;數發部已通報調查局並封鎖境外IP，稱未外洩金融與通訊資料，弱點係後續AI複檢才發現。",
-        "cause": "MyData爆資安事件，45萬8986戶戶籍與身分證資料疑遭不當讀取；民眾可至check.moda.gov.tw查詢。&#10;數發部已通報調查局並封鎖境外IP，稱未外洩金融與通訊資料，弱點係後續AI複檢才發現。",
-        "kbar": "12/30 11:04",
+        "url": "https://news.cnyes.com/news/id/6709368",
+        "title": "台灣高鐵通車20年來最大規模改點 將增班近3成",
+        "summary": "高鐵自2027/3/15起採新世代時刻表，未來二年周班次由1134班增至1457班，增幅逾28%。&#10;尖峰每小時7班升至10班，台中站北上最長候車24分鐘縮至14分鐘，2027/7起導入N700ST。",
+        "cause": "高鐵自2027/3/15起採新世代時刻表，未來二年周班次由1134班增至1457班，增幅逾28%。&#10;尖峰每小時7班升至10班，台中站北上最長候車24分鐘縮至14分鐘，2027/7起導入N700ST。",
+        "kbar": "12/30 19:00",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       }
@@ -517,15 +517,15 @@
     ]
   },
   "engines": {
-    "directionScore": 39,
-    "directionLabel": "溫和偏多",
-    "bias": "BULL",
+    "directionScore": -22,
+    "directionLabel": "偏空震盪",
+    "bias": "BEAR",
     "riskLight": "RED",
     "riskRegime": "RED",
     "riskLabel": "紅燈警戒（最多 4 成倉）",
     "positionCapPct": "30–40",
     "maxPositionPct": "30–40%",
-    "invalidationPrice": 38540
+    "invalidationPrice": 39500
   },
   "kpis": [
     {
@@ -862,7 +862,7 @@
     }
   ],
   "liveIntraday": {
-    "timestampTst": "2026-12-30 11:27 TPE",
+    "timestampTst": "2026-12-30 19:45 TPE",
     "sessionStatus": "台股盤中交易中（週三週選結算日）",
     "primarySymbol": "TAIFEX:MXF1!",
     "mxf1": {
@@ -1271,129 +1271,129 @@
     ],
     "intradayNews": [
       {
-        "ts": 1798601094,
-        "time": "11:24",
-        "timeTst": "12/30 11:24 TPE",
+        "ts": 1798630975,
+        "time": "19:42",
+        "timeTst": "12/30 19:42 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708862",
-        "title": "〈房產〉央行鬆綁前豪宅交易量縮價揚 雙北這些豪宅今年身價都創新高",
-        "summary": "〈房產〉央行鬆綁前豪宅交易量縮價揚 雙北這些豪宅今年身價都創新高",
-        "cause": "〈房產〉央行鬆綁前豪宅交易量縮價揚 雙北這些豪宅今年身價都創新高",
-        "kbar": "12/30 11:24",
+        "url": "https://news.cnyes.com/news/id/6709444",
+        "title": "台壽總座正式交接！莊中慶退休 葉栢宏接棒帶領80年老店邁向新里程",
+        "summary": "台灣人壽總經理莊中慶退休，董事會通過策略長葉栢宏接任，待主管機關核准生效。&#10;葉栢宏具FSA、FAICT資歷，主導IFRS 17、TW-ICS接軌與商品創新，將帶台壽邁向新高峰。",
+        "cause": "台灣人壽總經理莊中慶退休，董事會通過策略長葉栢宏接任，待主管機關核准生效。&#10;葉栢宏具FSA、FAICT資歷，主導IFRS 17、TW-ICS接軌與商品創新，將帶台壽邁向新高峰。",
+        "kbar": "12/30 19:42",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798600805,
-        "time": "11:20",
-        "timeTst": "12/30 11:20 TPE",
+        "ts": 1798630717,
+        "time": "19:38",
+        "timeTst": "12/30 19:38 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708835",
-        "title": "川普評估重啟對伊朗軍事行動！范斯會晤以色列國安顧問磋商區域局勢",
-        "summary": "范斯與以色列國安顧問阿隆在辛辛那提會談3小時，討論伊朗衝突與中東安全，川普正評估未來幾周是否對伊朗再動武。&#10;美方同時推動與伊朗直接談判，但德黑蘭要求先解除制裁與海上封鎖，否則不會展開談判。",
-        "cause": "范斯與以色列國安顧問阿隆在辛辛那提會談3小時，討論伊朗衝突與中東安全，川普正評估未來幾周是否對伊朗再動武。&#10;美方同時推動與伊朗直接談判，但德黑蘭要求先解除制裁與海上封鎖，否則不會展開談判。",
-        "kbar": "12/30 11:20",
+        "url": "https://news.cnyes.com/news/id/6709437",
+        "title": "美對中晶片禁令將殃及台灣？北京警告半導體供應鏈難逃衝擊",
+        "summary": "美國通過限制中國取得先進AI晶片出口管制法案，國台辦警告恐衝擊台灣半導體供應鏈。&#10;朱鳳蓮批民進黨迎合美方、出賣產業利益；北京稱將反制，台灣對華府政策轉變感疑慮。",
+        "cause": "美國通過限制中國取得先進AI晶片出口管制法案，國台辦警告恐衝擊台灣半導體供應鏈。&#10;朱鳳蓮批民進黨迎合美方、出賣產業利益；北京稱將反制，台灣對華府政策轉變感疑慮。",
+        "kbar": "12/30 19:38",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798600278,
-        "time": "11:11",
-        "timeTst": "12/30 11:11 TPE",
+        "ts": 1798630141,
+        "time": "19:29",
+        "timeTst": "12/30 19:29 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708225",
-        "title": "輝達「以租代買」有望翻轉估值！華爾街看本益比上看20倍",
-        "summary": "出口管制壓力下，分析師看好輝達推AI晶片租賃模式，稱可增經常性收入、提升獲利可預測性，本益比或升至15至20倍。&#10;中國業務過去估占營收25%至30%，美國擬禁向中國售Blackwell；輝達收跌1.23%至140.10美元，技術面仍弱。",
-        "cause": "出口管制壓力下，分析師看好輝達推AI晶片租賃模式，稱可增經常性收入、提升獲利可預測性，本益比或升至15至20倍。&#10;中國業務過去估占營收25%至30%，美國擬禁向中國售Blackwell；輝達收跌1.23%至140.10美元，技術面仍弱。",
-        "kbar": "12/30 11:11",
+        "url": "https://news.cnyes.com/news/id/6709371",
+        "title": "鈺邦明年營收及毛利率向上 伺服器比重衝5成",
+        "summary": "鈺邦估2027年伺服器營收占比近5成，CAP、V-Chip出貨比重提升，帶動營收與毛利率向上。&#10;伺服器訂單見度約至2027年Q1，受客戶遞延與美國政策影響，2026年營收估增15%，Q4季減約2成。",
+        "cause": "鈺邦估2027年伺服器營收占比近5成，CAP、V-Chip出貨比重提升，帶動營收與毛利率向上。&#10;伺服器訂單見度約至2027年Q1，受客戶遞延與美國政策影響，2026年營收估增15%，Q4季減約2成。",
+        "kbar": "12/30 19:29",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798600080,
-        "time": "11:08",
-        "timeTst": "12/30 11:08 TPE",
+        "ts": 1798629999,
+        "time": "19:26",
+        "timeTst": "12/30 19:26 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708841",
-        "title": "金正恩：將在軍事上繼續全力支持俄羅斯",
-        "summary": "金正恩：將在軍事上繼續全力支持俄羅斯",
-        "cause": "金正恩：將在軍事上繼續全力支持俄羅斯",
-        "kbar": "12/30 11:08",
+        "url": "https://news.cnyes.com/news/id/6709370",
+        "title": "非紅供應鏈加速擴張！投審會拍板鴻海、緯創、台達電等大廠對外投資逾459億",
+        "summary": "經濟部投審會核准11件重大投資案，對外投資8件近13億8800萬美元，鴻海、台達電、緯創等加碼美國AI與越南產能&#10;NVIDIA增資台灣輝達15億元、鵬鼎科獲准增資20億元；巨大間接受讓大陸鼎鎂新材料股權",
+        "cause": "經濟部投審會核准11件重大投資案，對外投資8件近13億8800萬美元，鴻海、台達電、緯創等加碼美國AI與越南產能&#10;NVIDIA增資台灣輝達15億元、鵬鼎科獲准增資20億元；巨大間接受讓大陸鼎鎂新材料股權",
+        "kbar": "12/30 19:26",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798599857,
-        "time": "11:04",
-        "timeTst": "12/30 11:04 TPE",
+        "ts": 1798629003,
+        "time": "19:10",
+        "timeTst": "12/30 19:10 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708843",
-        "title": "〈調薪成風潮〉近7成企業Q1加薪！平均調幅3.2% 輸給軍公教與基本工資",
-        "summary": "1111調查：69.3%企業擬於2027年Q1調薪，平均幅度3.2%，低於軍公教4%與基本工資4.75%。&#10;缺工集中業務、餐飲、醫事等職務；45%企業受AI衝擊，需重分工並提高AI技能要求。",
-        "cause": "1111調查：69.3%企業擬於2027年Q1調薪，平均幅度3.2%，低於軍公教4%與基本工資4.75%。&#10;缺工集中業務、餐飲、醫事等職務；45%企業受AI衝擊，需重分工並提高AI技能要求。",
-        "kbar": "12/30 11:04",
+        "url": "https://news.cnyes.com/news/id/6709032",
+        "title": "長鑫存儲獲美軍方除名並非個案！兩份公告相隔13天 都指向同一判決",
+        "summary": "美國國防部依禾賽科技勝訴判決，將諾禾致源、長鑫存儲移出中國軍事企業名單&#10;長鑫除名僅解除第1260H條採購限制，仍受第5949條聯邦採購禁令約束",
+        "cause": "美國國防部依禾賽科技勝訴判決，將諾禾致源、長鑫存儲移出中國軍事企業名單&#10;長鑫除名僅解除第1260H條採購限制，仍受第5949條聯邦採購禁令約束",
+        "kbar": "12/30 19:10",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798599847,
-        "time": "11:04",
-        "timeTst": "12/30 11:04 TPE",
+        "ts": 1798628448,
+        "time": "19:00",
+        "timeTst": "12/30 19:00 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708854",
-        "title": "MyData爆45.8萬戶個資疑外洩 數發部致歉並於今日10時開放官網查詢",
-        "summary": "MyData爆資安事件，45萬8986戶戶籍與身分證資料疑遭不當讀取；民眾可至check.moda.gov.tw查詢。&#10;數發部已通報調查局並封鎖境外IP，稱未外洩金融與通訊資料，弱點係後續AI複檢才發現。",
-        "cause": "MyData爆資安事件，45萬8986戶戶籍與身分證資料疑遭不當讀取；民眾可至check.moda.gov.tw查詢。&#10;數發部已通報調查局並封鎖境外IP，稱未外洩金融與通訊資料，弱點係後續AI複檢才發現。",
-        "kbar": "12/30 11:04",
+        "url": "https://news.cnyes.com/news/id/6709368",
+        "title": "台灣高鐵通車20年來最大規模改點 將增班近3成",
+        "summary": "高鐵自2027/3/15起採新世代時刻表，未來二年周班次由1134班增至1457班，增幅逾28%。&#10;尖峰每小時7班升至10班，台中站北上最長候車24分鐘縮至14分鐘，2027/7起導入N700ST。",
+        "cause": "高鐵自2027/3/15起採新世代時刻表，未來二年周班次由1134班增至1457班，增幅逾28%。&#10;尖峰每小時7班升至10班，台中站北上最長候車24分鐘縮至14分鐘，2027/7起導入N700ST。",
+        "kbar": "12/30 19:00",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798599798,
-        "time": "11:03",
-        "timeTst": "12/30 11:03 TPE",
+        "ts": 1798626296,
+        "time": "18:24",
+        "timeTst": "12/30 18:24 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708844",
-        "title": "昇達科獲1.06億元研發補助 加速布局新世代LEO通訊商機",
-        "summary": "昇達科獲經濟部兩項研發補助共1.06億元，聚焦Q、V、E頻段天線與W、D頻段最高170 GHz次太赫茲衛星酬載系統&#10;看好低軌衛星需求與SpaceX星艦完整回收帶動產業成長，昇達科將擴大產能與研發布局",
-        "cause": "昇達科獲經濟部兩項研發補助共1.06億元，聚焦Q、V、E頻段天線與W、D頻段最高170 GHz次太赫茲衛星酬載系統&#10;看好低軌衛星需求與SpaceX星艦完整回收帶動產業成長，昇達科將擴大產能與研發布局",
-        "kbar": "12/30 11:03",
+        "url": "https://news.cnyes.com/news/id/6709351",
+        "title": "威強電取得IEC 62443-4-1國際認證 強化產品開發生命週期資安管理",
+        "summary": "威強電取得DEKRA德凱評估的IEC 62443-4-1國際認證，確認產品安全開發流程符合標準，並將持續強化產品生命週期資安管理。&#10;威強電已建PSIRT、加入FIRST並導入SBOM，將協助客戶處理漏洞與更新，同時推進歐盟CRA合規準備。",
+        "cause": "威強電取得DEKRA德凱評估的IEC 62443-4-1國際認證，確認產品安全開發流程符合標準，並將持續強化產品生命週期資安管理。&#10;威強電已建PSIRT、加入FIRST並導入SBOM，將協助客戶處理漏洞與更新，同時推進歐盟CRA合規準備。",
+        "kbar": "12/30 18:24",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798599318,
-        "time": "10:55",
-        "timeTst": "12/30 10:55 TPE",
+        "ts": 1798626005,
+        "time": "18:20",
+        "timeTst": "12/30 18:20 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6708842",
-        "title": "〈焦點股〉元晶日本市場展望正面、明年H2拚單季損平 漲逾半根停板",
-        "summary": "〈焦點股〉元晶日本市場展望正面、明年H2拚單季損平 漲逾半根停板",
-        "cause": "〈焦點股〉元晶日本市場展望正面、明年H2拚單季損平 漲逾半根停板",
-        "kbar": "12/30 10:55",
+        "url": "https://news.cnyes.com/news/id/6709274",
+        "title": "機構：行動DRAM價格喊漲21% NAND走勢疲軟 記憶體市場兩極化",
+        "summary": "AI伺服器需求排擠產能，Sigmaintell估明年Q1行動DRAM固定價最高漲21%，三星向蘋果調漲約30%獲接受&#10;NAND因終端需求疲弱與庫存壓力走跌，UFS 3.1 256GB跌8%，eMMC 5.1 16GB跌16%",
+        "cause": "AI伺服器需求排擠產能，Sigmaintell估明年Q1行動DRAM固定價最高漲21%，三星向蘋果調漲約30%獲接受&#10;NAND因終端需求疲弱與庫存壓力走跌，UFS 3.1 256GB跌8%，eMMC 5.1 16GB跌16%",
+        "kbar": "12/30 18:20",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       }
     ],
     "orderFlowFeed": [
       {
-        "time": "11:27",
+        "time": "19:45",
         "type": "flow",
         "badge": "官方籌碼快照",
-        "badgeCls": "badge-bull",
-        "title": "2026-12-29 外資現貨 +224.44 億｜外資大台淨空 -101,994 口（日變動 -3,482）",
-        "detail": "加權收 38,774.44（+904.1）、台指期收 39,062（+1079），VIX 38.76。"
+        "badgeCls": "badge-bear",
+        "title": "2026-12-30 外資現貨 -164.41 億｜外資大台淨空 -104,552 口（日變動 -2,391）",
+        "detail": "加權收 39,075.91（+301.47）、台指期收 39,205（+126），VIX 38.08。"
       },
       {
-        "time": "11:27",
+        "time": "19:45",
         "type": "level",
         "badge": "週選牆與失效價",
         "badgeCls": "badge-gold",
-        "title": "202612W5 上檔 Call 牆 39,600（4,243 口）｜下檔 Put 牆 37,000",
-        "detail": "未平倉 PC 比 63.76%（較前日 +0%p）；關鍵防守／失效觀察位 38,540。"
+        "title": "202612W5 上檔 Call 牆 39,500（5,137 口）｜下檔 Put 牆 37,000",
+        "detail": "未平倉 PC 比 45.84%（較前日 -17.92%p）；關鍵防守／失效觀察位 39,500。"
       },
       {
-        "time": "11:27",
+        "time": "19:45",
         "type": "advice",
         "badge": "即時盤面提醒",
         "badgeCls": "badge-accent",
