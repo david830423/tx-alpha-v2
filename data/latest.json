@@ -1,10 +1,10 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAtTaipei": "2027-01-01 00:17 UTC+8",
+  "generatedAtTaipei": "2027-01-01 00:42 UTC+8",
   "marketDate": "2026-12-31",
   "targetDate": "2027-01-02",
   "meta": {
-    "slaBadge": "12-31 官方收盤＋夜盤 00:17",
+    "slaBadge": "12-31 官方收盤＋夜盤 00:42",
     "slaTimestamps": [
       {
         "label": "TAIFEX 日盤收盤／OI／結算",
@@ -28,7 +28,7 @@
       },
       {
         "label": "TAIFEX 夜盤最新快照",
-        "value": "2026-12-31 00:17:13 TPE"
+        "value": "2026-12-31 00:42:15 TPE"
       }
     ],
     "preMarketKicker": "2026-12-31 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
@@ -74,14 +74,14 @@
     "txLiveNight": {
       "symbolId": "TXFA7-M",
       "name": "臺指期017",
-      "timestampTst": "2026-12-31 00:17:13 TPE",
+      "timestampTst": "2026-12-31 00:42:15 TPE",
       "open": 38780,
       "high": 39041,
-      "low": 38444,
-      "last": 38476,
-      "diff": -399,
-      "diffPct": -1.03,
-      "volume": 18168,
+      "low": 38396,
+      "last": 38422,
+      "diff": -453,
+      "diffPct": -1.17,
+      "volume": 19025,
       "refPrice": 38875
     },
     "taiex": {
@@ -375,6 +375,19 @@
     ],
     "breakingNews": [
       {
+        "ts": 1798734906,
+        "time": "00:35",
+        "timeTst": "01/01 00:35 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6710710",
+        "title": "不准再拿人命下注！川普簽署《死亡賭注法》 預測市場禁押戰爭、暗殺",
+        "summary": "川普簽署法案，禁止預測市場推出涉及戰爭、恐攻、暗殺與個人死亡的合約。&#10;法案獲參眾兩院一致通過，支持者認為此類賭注恐危害國安、助長暴力及內線獲利。&#10;Kalshi 反而引用新法，主張預測市場不受各州博弈法規管轄。",
+        "cause": "川普簽署法案，禁止預測市場推出涉及戰爭、恐攻、暗殺與個人死亡的合約。&#10;法案獲參眾兩院一致通過，支持者認為此類賭注恐危害國安、助長暴力及內線獲利。&#10;Kalshi 反而引用新法，主張預測市場不受各州博弈法規管轄。",
+        "kbar": "01/01 00:35",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
         "ts": 1798733265,
         "time": "00:07",
         "timeTst": "01/01 00:07 TPE",
@@ -438,19 +451,6 @@
         "kbar": "12/31 22:11",
         "impact": "利空警戒",
         "impactCls": "badge-red"
-      },
-      {
-        "ts": 1798726302,
-        "time": "22:11",
-        "timeTst": "12/31 22:11 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6710762",
-        "title": "鉅亨速報 - Factset 最新調查：創意(3443-TW)EPS預估上修至62.76元，預估目標價為9000元",
-        "summary": "鉅亨速報 - Factset 最新調查：創意(3443-TW)EPS預估上修至62.76元，預估目標價為9000元",
-        "cause": "鉅亨速報 - Factset 最新調查：創意(3443-TW)EPS預估上修至62.76元，預估目標價為9000元",
-        "kbar": "12/31 22:11",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
       }
     ],
     "keyEvents": [
@@ -862,7 +862,7 @@
     }
   ],
   "liveIntraday": {
-    "timestampTst": "2027-01-01 00:17 TPE",
+    "timestampTst": "2027-01-01 00:42 TPE",
     "sessionStatus": "台股盤中交易中（週三週選結算日）",
     "primarySymbol": "TAIFEX:MXF1!",
     "mxf1": {
@@ -1271,6 +1271,19 @@
     ],
     "intradayNews": [
       {
+        "ts": 1798734906,
+        "time": "00:35",
+        "timeTst": "01/01 00:35 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6710710",
+        "title": "不准再拿人命下注！川普簽署《死亡賭注法》 預測市場禁押戰爭、暗殺",
+        "summary": "川普簽署法案，禁止預測市場推出涉及戰爭、恐攻、暗殺與個人死亡的合約。&#10;法案獲參眾兩院一致通過，支持者認為此類賭注恐危害國安、助長暴力及內線獲利。&#10;Kalshi 反而引用新法，主張預測市場不受各州博弈法規管轄。",
+        "cause": "川普簽署法案，禁止預測市場推出涉及戰爭、恐攻、暗殺與個人死亡的合約。&#10;法案獲參眾兩院一致通過，支持者認為此類賭注恐危害國安、助長暴力及內線獲利。&#10;Kalshi 反而引用新法，主張預測市場不受各州博弈法規管轄。",
+        "kbar": "01/01 00:35",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
         "ts": 1798733265,
         "time": "00:07",
         "timeTst": "01/01 00:07 TPE",
@@ -1349,19 +1362,6 @@
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798724597,
-        "time": "21:43",
-        "timeTst": "12/31 21:43 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6710674",
-        "title": "美上周初領失業金微升至 18.8 萬人 仍近 57 年低點",
-        "summary": "美國上周初領失業金18.8萬人，符合預期，仍處1969年來低檔。&#10;續領失業金163.7萬人低於預期，顯示勞動市場依然穩定。",
-        "cause": "美國上周初領失業金18.8萬人，符合預期，仍處1969年來低檔。&#10;續領失業金163.7萬人低於預期，顯示勞動市場依然穩定。",
-        "kbar": "12/31 21:43",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
         "ts": 1798721892,
         "time": "20:58",
         "timeTst": "12/31 20:58 TPE",
@@ -1377,7 +1377,7 @@
     ],
     "orderFlowFeed": [
       {
-        "time": "00:17",
+        "time": "00:42",
         "type": "flow",
         "badge": "官方籌碼快照",
         "badgeCls": "badge-bear",
@@ -1385,7 +1385,7 @@
         "detail": "加權收 38,835.27（-240.64）、台指期收 38,870（-320），VIX 37.67。"
       },
       {
-        "time": "00:17",
+        "time": "00:42",
         "type": "level",
         "badge": "週選牆與失效價",
         "badgeCls": "badge-gold",
@@ -1393,7 +1393,7 @@
         "detail": "未平倉 PC 比 54.12%（較前日 +0%p）；關鍵防守／失效觀察位 39,380。"
       },
       {
-        "time": "00:17",
+        "time": "00:42",
         "type": "advice",
         "badge": "即時盤面提醒",
         "badgeCls": "badge-accent",
