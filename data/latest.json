@@ -1,132 +1,132 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAtTaipei": "2026-12-31 08:58 UTC+8",
-  "marketDate": "2026-12-30",
+  "generatedAtTaipei": "2026-12-31 15:52 UTC+8",
+  "marketDate": "2026-12-31",
   "targetDate": "2027-01-01",
   "meta": {
-    "slaBadge": "12-30 官方收盤＋夜盤 04:59",
+    "slaBadge": "12-31 官方收盤＋夜盤 15:52",
     "slaTimestamps": [
       {
         "label": "TAIFEX 日盤收盤／OI／結算",
-        "value": "2026-12-30 15:10 TPE"
+        "value": "2026-12-31 15:10 TPE"
       },
       {
         "label": "TAIFEX 三大法人／前十大／PC比",
-        "value": "2026-12-30 15:15 TPE"
+        "value": "2026-12-31 15:15 TPE"
       },
       {
-        "label": "TAIFEX 選擇權 202612W5 牆",
-        "value": "2026-12-30 15:15 TPE"
+        "label": "TAIFEX 選擇權 202701F1 牆",
+        "value": "2026-12-31 15:15 TPE"
       },
       {
         "label": "TWSE 加權現貨／三大法人終值",
-        "value": "2026-12-30 15:30 TPE"
+        "value": "2026-12-31 15:30 TPE"
       },
       {
         "label": "TAIFEX VIX 波動率終值",
-        "value": "2026-12-30 38.08"
+        "value": "2026-12-31 37.67"
       },
       {
         "label": "TAIFEX 夜盤最新快照",
-        "value": "2026-12-30 04:59:59 TPE"
+        "value": "2026-12-31 15:52:28 TPE"
       }
     ],
-    "preMarketKicker": "2026-12-30 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
-    "preMarketTitle": "空方佔優・高波動輕倉偏空（上限 30–40%）｜上方失效 39,500",
-    "postMarketKicker": "2026-12-30 官方盤後終值＋夜盤即時驗證",
-    "postMarketTitle": "TX 202701 收 39,205 (+126)｜加權 39,075.91 (+301.47)",
-    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-30 官方終值）：</strong>加權指數強勢大漲 <span class=\"mono\">+301.47</span> 點收 <span class=\"mono\">39,075.91</span>，台指期收 <strong class=\"mono\">39,205（+126 / +0.32%）</strong>，正價差 +129.09 點（處常態區間）；三大法人方面，<strong>外資現貨賣超 -164.41 億、期貨淨空單 -104,552 口（當日加空 -2,391 口）</strong>，未平倉 PC 比維持 45.84%；VIX 收 <strong class=\"mono\">38.08</strong>（單日 1σ ±940 點），風控亮<strong>紅燈</strong>，建議倉位上限 <strong>30–40%</strong>。",
-    "directionNote": "綜合 5 項量化因子得出 -22 分（偏空震盪）：台指單日 +0.32%、外資現貨賣超 -164.41 億、外資期貨當日加空 -2,391 口、前十大所有契約淨部位 +15,545 口、未平倉 PC 比維持 45.84%。",
-    "riskNote": "TAIFEX VIX 收 38.08，換算次日 1σ 潛在波動帶 ±940 點（38,265–40,145），務必嚴控倉位 ≤ 4 成並放大停損緩衝。",
-    "invalidationNote": "偏空觀察之防守失效線位於 39,500（上檔 202612W5 Call 牆 39,500）；若日盤有效站穩以上則偏空作廢、嚴守紀律撤退。",
+    "preMarketKicker": "2026-12-31 官方收盤與次日決策視角 · 單一資料源 data/latest.json 自動同步",
+    "preMarketTitle": "空方佔優・高波動輕倉偏空（上限 30–40%）｜上方失效 39,380",
+    "postMarketKicker": "2026-12-31 官方盤後終值＋夜盤即時驗證",
+    "postMarketTitle": "TX 202701 收 38,870 (-320)｜加權 38,835.27 (-240.64)",
+    "plainSummaryHtml": "<strong>一句話看懂最新盤勢（2026-12-31 官方終值）：</strong>加權指數收黑走跌 <span class=\"mono\">-240.64</span> 點收 <span class=\"mono\">38,835.27</span>，台指期收 <strong class=\"mono\">38,870（-320 / -0.82%）</strong>，正價差 +34.73 點（處常態區間）；三大法人方面，<strong>外資現貨賣超 -214.71 億、期貨淨空單 -102,910 口（當日回補 +1,547 口）</strong>，未平倉 PC 比上升至 54.12%（+8.28%p）；VIX 收 <strong class=\"mono\">37.67</strong>（單日 1σ ±922 點），風控亮<strong>紅燈</strong>，建議倉位上限 <strong>30–40%</strong>。",
+    "directionNote": "綜合 5 項量化因子得出 -26 分（偏空震盪）：台指單日 -0.82%、外資現貨賣超 -214.71 億、外資期貨當日回補 +1,547 口、前十大所有契約淨部位 +15,843 口、未平倉 PC 比上升至 54.12%（+8.28%p）。",
+    "riskNote": "TAIFEX VIX 收 37.67，換算次日 1σ 潛在波動帶 ±922 點（37,948–39,792），務必嚴控倉位 ≤ 4 成並放大停損緩衝。",
+    "invalidationNote": "偏空觀察之防守失效線位於 39,380（上檔 202701F1 Call 牆 40,000）；若日盤有效站穩以上則偏空作廢、嚴守紀律撤退。",
     "postMarketBullets": [
-      "<strong>期貨日盤終值：</strong>2026-12-30 台指期 202701 收 <span class=\"mono c-up\">39,205（+126 / +0.32%）</span>、結算 <span class=\"mono c-1\">39,190</span>、未平倉 <span class=\"mono c-1\">123,182</span> 口。",
-      "<strong>現貨與價差：</strong>加權收 <span class=\"mono c-up\">39,075.91（+301.47 / +0.78%）</span>；正價差 +129.09 點（處常態區間）。",
-      "<strong>三大法人籌碼：</strong>外資現貨 <span class=\"mono c-down\">-164.41 億</span>、投信 <span class=\"mono c-up\">+19.60 億</span>、自營 <span class=\"mono c-up\">+64.05 億</span>（合計 -80.76 億）；外資期貨淨空 <span class=\"mono\">-104,552</span> 口（當日加空 -2,391 口）。",
-      "<strong>選擇權關鍵牆（202612W5）：</strong>未平倉 PC 比 維持 45.84%（成交量 PC 比 73.16%）；上檔最大 Call 壓力牆 <span class=\"mono\">39,500（5,137 口）</span>、下檔最大 Put 支撐牆 <span class=\"mono\">37,000（3,764 口）</span> ／ 次要支撐 38,000（3,724 口）。"
+      "<strong>期貨日盤終值：</strong>2026-12-31 台指期 202701 收 <span class=\"mono c-down\">38,870（-320 / -0.82%）</span>、結算 <span class=\"mono c-1\">38,875</span>、未平倉 <span class=\"mono c-1\">122,518</span> 口。",
+      "<strong>現貨與價差：</strong>加權收 <span class=\"mono c-down\">38,835.27（-240.64 / -0.62%）</span>；正價差 +34.73 點（處常態區間）。",
+      "<strong>三大法人籌碼：</strong>外資現貨 <span class=\"mono c-down\">-214.71 億</span>、投信 <span class=\"mono c-down\">-18.74 億</span>、自營 <span class=\"mono c-up\">+19.30 億</span>（合計 -214.15 億）；外資期貨淨空 <span class=\"mono\">-102,910</span> 口（當日回補 +1,547 口）。",
+      "<strong>選擇權關鍵牆（202701F1）：</strong>未平倉 PC 比 上升至 54.12%（+8.28%p）（成交量 PC 比 101.25%）；上檔最大 Call 壓力牆 <span class=\"mono\">40,000（2,201 口）</span>、下檔最大 Put 支撐牆 <span class=\"mono\">38,000（1,201 口）</span> ／ 次要支撐 38,500（1,129 口）。"
     ],
     "sellerDiagnosis": {
-      "date": "2026-12-30",
-      "activeExpiry": "202612W5",
-      "callTitle": "上檔 39,500 Call 壓力牆（5,137 口）",
-      "callBadge": "價漲權利金升・留意軋空測試",
-      "callBadgeCls": "badge-gold",
-      "callText": "2026-12-30 上漲 +126 點推升近月買權權利金，若次日帶量逼近 39,500 須提防 Call 賣方停損回補誘發 Gamma 助漲。",
-      "putTitle": "下檔 37,000 / 38,000 Put 支撐牆（3,764 口）",
-      "putBadge": "VIX 38.08 波動高壓・防劇震",
+      "date": "2026-12-31",
+      "activeExpiry": "202701F1",
+      "callTitle": "上檔 40,000 Call 壓力牆（2,201 口）",
+      "callBadge": "賣方獲利收斂・壓力有效",
+      "callBadgeCls": "badge-green",
+      "callText": "2026-12-31 下跌 320 點使買權權利金縮水（ΔP < 0），Call 賣方帳面獲利擴大、無被迫回補壓力，40,000 構成實質上檔反壓。",
+      "putTitle": "下檔 38,000 / 38,500 Put 支撐牆（1,201 口）",
+      "putBadge": "VIX 37.67 波動高壓・防劇震",
       "putBadgeCls": "badge-red",
-      "putText": "VIX 達 38.08（1σ ±940 點），Put 賣方承受高波動浮虧敏感度；一旦跌破 37,000 易引發動態空期避險放大下殺斜率。"
+      "putText": "VIX 達 37.67（1σ ±922 點），Put 賣方承受高波動浮虧敏感度；一旦跌破 38,000 易引發動態空期避險放大下殺斜率。"
     }
   },
   "officialData": {
     "tx202701": {
       "contract": "202701",
-      "open": 38856,
-      "high": 39329,
-      "low": 38580,
-      "close": 39205,
-      "change": 126,
-      "changePct": 0.32,
-      "volume": 66750,
-      "settlement": 39190,
-      "oi": 123182
+      "open": 38425,
+      "high": 39205,
+      "low": 38424,
+      "close": 38870,
+      "change": -320,
+      "changePct": -0.82,
+      "volume": 66892,
+      "settlement": 38875,
+      "oi": 122518
     },
     "txLiveNight": {
       "symbolId": "TXFA7-M",
       "name": "臺指期017",
-      "timestampTst": "2026-12-30 04:59:59 TPE",
-      "open": 39178,
-      "high": 39358,
-      "low": 38215,
-      "last": 38470,
-      "diff": -720,
-      "diffPct": -1.84,
-      "volume": 28435,
-      "refPrice": 39190
+      "timestampTst": "2026-12-31 15:52:28 TPE",
+      "open": 38780,
+      "high": 38819,
+      "low": 38652,
+      "last": 38755,
+      "diff": -120,
+      "diffPct": -0.31,
+      "volume": 2015,
+      "refPrice": 38875
     },
     "taiex": {
-      "close": 39075.91,
-      "change": 301.47,
-      "changePct": 0.78,
-      "turnoverBillion": 4750.19
+      "close": 38835.27,
+      "change": -240.64,
+      "changePct": -0.62,
+      "turnoverBillion": 5484.46
     },
     "basis": {
-      "points": 129.09,
-      "settlementBasis": 114.09,
-      "pct": 0.33,
+      "points": 34.73,
+      "settlementBasis": 39.73,
+      "pct": 0.09,
       "over250RuleTriggered": false,
-      "arbitrageNote": "正價差 +129.09 點（低於 250 點防禦門檻，處常態收斂區間）"
+      "arbitrageNote": "正價差 +34.73 點（低於 250 點防禦門檻，處常態收斂區間）"
     },
     "vix": {
-      "value": 38.08,
-      "implied1SigmaPts": 940,
-      "lower1Sigma": 38265,
-      "upper1Sigma": 40145
+      "value": 37.67,
+      "implied1SigmaPts": 922,
+      "lower1Sigma": 37948,
+      "upper1Sigma": 39792
     },
     "twseInst": {
-      "foreignBillion": -164.41,
-      "trustBillion": 19.6,
-      "dealerPropBillion": 66.16,
-      "dealerHedgeBillion": -2.11,
-      "dealerBillion": 64.05,
-      "totalBillion": -80.76
+      "foreignBillion": -214.71,
+      "trustBillion": -18.74,
+      "dealerPropBillion": 12.22,
+      "dealerHedgeBillion": 7.08,
+      "dealerBillion": 19.3,
+      "totalBillion": -214.15
     },
     "foreign": {
-      "spotBillion": -164.41,
-      "txNetOI": -104552,
-      "txDailyChange": -2391,
-      "txOnlyMtxEquivalent": -418208
+      "spotBillion": -214.71,
+      "txNetOI": -102910,
+      "txDailyChange": 1547,
+      "txOnlyMtxEquivalent": -411640
     },
     "trust": {
-      "spotBillion": 19.6,
-      "txNetOI": 100671,
-      "txDailyChange": -640,
+      "spotBillion": -18.74,
+      "txNetOI": 100317,
+      "txDailyChange": -354,
       "note": "主為槓桿型 ETF（00631L）被動曝險，非替外資對鎖"
     },
     "dealer": {
-      "spotBillion": 64.05,
-      "txNetOI": -3416,
-      "txDailyChange": 994
+      "spotBillion": 19.3,
+      "txNetOI": -3574,
+      "txDailyChange": -158
     },
     "retail": {
       "mtx": {
@@ -144,101 +144,101 @@
       }
     },
     "top10AllContracts": {
-      "curr": 15545,
-      "specCurr": 12084,
-      "nearTop5Net": 29442
+      "curr": 15843,
+      "specCurr": 12382,
+      "nearTop5Net": 29399
     },
     "options": {
-      "activeExpiry": "202612W5",
+      "activeExpiry": "202701F1",
       "oiPcRatio": {
         "prev": 45.84,
-        "curr": 45.84,
-        "dailyChangePctPt": 0,
+        "curr": 54.12,
+        "dailyChangePctPt": 8.28,
         "direction": "UP"
       },
       "volPcRatio": {
-        "curr": 73.16
+        "curr": 101.25
       },
       "atm10PctCallWall": {
-        "strike": 39500,
-        "oi": 5137
+        "strike": 40000,
+        "oi": 2201
       },
       "atm10PctPutWall": {
-        "strike": 37000,
-        "oi": 3764
+        "strike": 38000,
+        "oi": 1201
       },
       "secondaryPutWall": {
-        "strike": 38000,
-        "oi": 3724
+        "strike": 38500,
+        "oi": 1129
       },
       "allContractsOtmOutlier": 42000,
       "instOptionsAmtBillion": {
-        "foreignCall": 8.83,
-        "foreignPut": 0.64,
-        "dealerCall": 6.42,
-        "dealerPut": 1.5,
-        "trustCall": -16.24
+        "foreignCall": 6.35,
+        "foreignPut": 0.81,
+        "dealerCall": 4.96,
+        "dealerPut": 1.26,
+        "trustCall": -12.19
       },
       "strikesChart": [
         {
-          "p": 40000,
-          "callOI": 4190,
-          "putOI": 19
+          "p": 42500,
+          "callOI": 1029,
+          "putOI": 0
         },
         {
-          "p": 39600,
-          "callOI": 4170,
-          "putOI": 17
+          "p": 42000,
+          "callOI": 1060,
+          "putOI": 0
+        },
+        {
+          "p": 41000,
+          "callOI": 1337,
+          "putOI": 0
+        },
+        {
+          "p": 40800,
+          "callOI": 1043,
+          "putOI": 14
+        },
+        {
+          "p": 40000,
+          "callOI": 2201,
+          "putOI": 7
         },
         {
           "p": 39500,
-          "callOI": 5137,
-          "putOI": 56
+          "callOI": 1224,
+          "putOI": 266
         },
         {
           "p": 39000,
-          "callOI": 6410,
-          "putOI": 1237
+          "callOI": 1069,
+          "putOI": 417
         },
         {
-          "p": 38800,
-          "callOI": 3008,
-          "putOI": 1703
-        },
-        {
-          "p": 38700,
-          "callOI": 895,
-          "putOI": 2471
+          "p": 38500,
+          "callOI": 1681,
+          "putOI": 1129
         },
         {
           "p": 38000,
-          "callOI": 904,
-          "putOI": 3724
+          "callOI": 3428,
+          "putOI": 1201
+        },
+        {
+          "p": 37900,
+          "callOI": 3606,
+          "putOI": 384
         },
         {
           "p": 37500,
-          "callOI": 2016,
-          "putOI": 2445
+          "callOI": 3301,
+          "putOI": 875
         },
         {
-          "p": 37200,
-          "callOI": 3621,
-          "putOI": 754
-        },
-        {
-          "p": 37000,
-          "callOI": 67,
-          "putOI": 3764
-        },
-        {
-          "p": 36900,
-          "callOI": 3619,
-          "putOI": 579
-        },
-        {
-          "p": 36800,
-          "callOI": 3616,
-          "putOI": 1017
+          "p": 37300,
+          "callOI": 3601,
+          "putOI": 425
         }
       ]
     },
@@ -375,80 +375,80 @@
     ],
     "breakingNews": [
       {
-        "ts": 1798678712,
-        "time": "08:58",
-        "timeTst": "12/31 08:58 TPE",
+        "ts": 1798703404,
+        "time": "15:50",
+        "timeTst": "12/31 15:50 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709821",
-        "title": "中國「國家隊」發聲！繼續增持國內股票資產",
-        "summary": "目前中國誠通累計使用股票回購增持再貸款資金增持上市公司股票超過人民幣600億元。&#10;中國國新旗下相關主體自2025年4月以來累計增持近700億元。",
-        "cause": "目前中國誠通累計使用股票回購增持再貸款資金增持上市公司股票超過人民幣600億元。&#10;中國國新旗下相關主體自2025年4月以來累計增持近700億元。",
-        "kbar": "12/31 08:58",
+        "url": "https://news.cnyes.com/news/id/6710237",
+        "title": "五個月吐回逾三成收益！晶片股崩盤引連鎖減倉　避險基金恐創2022年來最差年度表現",
+        "summary": "AI類股近月遭拋售，避險基金今年上半年平均回報7.2%降至4.7%，回吐逾三成收益。&#10;11月某周避險基金淨槓桿率創十多年來最大降幅，晶片股下跌引發大舉降槓桿。",
+        "cause": "AI類股近月遭拋售，避險基金今年上半年平均回報7.2%降至4.7%，回吐逾三成收益。&#10;11月某周避險基金淨槓桿率創十多年來最大降幅，晶片股下跌引發大舉降槓桿。",
+        "kbar": "12/31 15:50",
+        "impact": "利空警戒",
+        "impactCls": "badge-red"
+      },
+      {
+        "ts": 1798702804,
+        "time": "15:40",
+        "timeTst": "12/31 15:40 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6710179",
+        "title": "世界黃金協會：受高殖利率壓制  2027年金價預估呈區間震盪",
+        "summary": "WGC估2027金價在3,500至4,000美元橫盤；Fed升息至4.00%至4.25%推升實質殖利率至2.87%成主要逆風。&#10;若不確定性升溫或殖利率回落，金價可上看3,960至4,320美元；央行前3季買入675公噸、ETF吸金近400億美元撐底。",
+        "cause": "WGC估2027金價在3,500至4,000美元橫盤；Fed升息至4.00%至4.25%推升實質殖利率至2.87%成主要逆風。&#10;若不確定性升溫或殖利率回落，金價可上看3,960至4,320美元；央行前3季買入675公噸、ETF吸金近400億美元撐底。",
+        "kbar": "12/31 15:40",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798677341,
-        "time": "08:35",
-        "timeTst": "12/31 08:35 TPE",
+        "ts": 1798701323,
+        "time": "15:15",
+        "timeTst": "12/31 15:15 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709080",
-        "title": "Meta「羊皮紙計畫」內幕！砸10億美元掃描2,000萬本書 盜版紀錄也曝光",
-        "summary": "Meta規劃2025至2026年斥資約10億美元買書掃描訓練AI，原目標年底前最多1,000萬冊、最終2,000萬冊&#10;法院文件稱Meta 2022至2024年下載逾2,700萬冊盜版書；Anthropic案後改以買書掃描，至2025/10/28已買近240萬冊、掃描123",
-        "cause": "Meta規劃2025至2026年斥資約10億美元買書掃描訓練AI，原目標年底前最多1,000萬冊、最終2,000萬冊&#10;法院文件稱Meta 2022至2024年下載逾2,700萬冊盜版書；Anthropic案後改以買書掃描，至2025/10/28已買近240萬冊、掃描123",
-        "kbar": "12/31 08:35",
+        "url": "https://news.cnyes.com/news/id/6710228",
+        "title": "台達電創辦人鄭崇華逝 從15人小廠走向全球 小行星「Chengbruce」留名星空",
+        "summary": "台達電創辦人鄭崇華逝 從15人小廠走向全球 小行星「Chengbruce」留名星空",
+        "cause": "台達電創辦人鄭崇華逝 從15人小廠走向全球 小行星「Chengbruce」留名星空",
+        "kbar": "12/31 15:15",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798677004,
-        "time": "08:30",
-        "timeTst": "12/31 08:30 TPE",
+        "ts": 1798701320,
+        "time": "15:15",
+        "timeTst": "12/31 15:15 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709780",
-        "title": "黃仁勳夫婦捐1.26億美元輝達股票 目前持股價值仍逾1100億美元",
-        "summary": "黃仁勳與妻子今年透過信託捐出輝達股票約3.05億美元，最大一筆是12月22日捐93.3萬股，價值約1.26億美元。&#10;輝達股價自10月高點跌約43%，黃仁勳夫婦持股價值估減少820億美元，申報持股仍逾1,100億美元。",
-        "cause": "黃仁勳與妻子今年透過信託捐出輝達股票約3.05億美元，最大一筆是12月22日捐93.3萬股，價值約1.26億美元。&#10;輝達股價自10月高點跌約43%，黃仁勳夫婦持股價值估減少820億美元，申報持股仍逾1,100億美元。",
-        "kbar": "12/31 08:30",
+        "url": "https://news.cnyes.com/news/id/6710241",
+        "title": "日月光半導體廠領先全球 高雄廠直取IEC 62443-2-4 ML3國際流程認證",
+        "summary": "日月光高雄廠取得IEC 62443-2-4 ML3與IECEE CB證書，成全球首家直接以ML3驗證的半導體企業&#10;結合AI、IoT與自動化，將資安融入CIM與維運流程，強化供應鏈安全與生產穩定性",
+        "cause": "日月光高雄廠取得IEC 62443-2-4 ML3與IECEE CB證書，成全球首家直接以ML3驗證的半導體企業&#10;結合AI、IoT與自動化，將資安融入CIM與維運流程，強化供應鏈安全與生產穩定性",
+        "kbar": "12/31 15:15",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798675814,
-        "time": "08:10",
-        "timeTst": "12/31 08:10 TPE",
+        "ts": 1798701193,
+        "time": "15:13",
+        "timeTst": "12/31 15:13 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709791",
-        "title": "美禁預測市場押注戰爭與死亡！川普簽署新法 國際平台仍恐成漏洞",
-        "summary": "川普簽署DEATH BETS Act，禁CFTC監管預測市場提供戰爭、恐攻、死亡相關事件合約。&#10;Polymarket等仍可經國際平台提供類似合約；多州已提告指其形同博彩。",
-        "cause": "川普簽署DEATH BETS Act，禁CFTC監管預測市場提供戰爭、恐攻、死亡相關事件合約。&#10;Polymarket等仍可經國際平台提供類似合約；多州已提告指其形同博彩。",
-        "kbar": "12/31 08:10",
+        "url": "https://news.cnyes.com/news/id/6710240",
+        "title": "日月光通過TIPS最高等級AAA級驗證 擘劃未來10年技術藍圖",
+        "summary": "日月光半導體通過2026年TIPS最高等級AAA驗證，繼2024年AA後再創里程碑。&#10;公司以營運、研發、智財三位一體布局，強化機密防護與專利/營業秘密管理。",
+        "cause": "日月光半導體通過2026年TIPS最高等級AAA驗證，繼2024年AA後再創里程碑。&#10;公司以營運、研發、智財三位一體布局，強化機密防護與專利/營業秘密管理。",
+        "kbar": "12/31 15:13",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798675203,
-        "time": "08:00",
-        "timeTst": "12/31 08:00 TPE",
+        "ts": 1798700998,
+        "time": "15:09",
+        "timeTst": "12/31 15:09 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709790",
-        "title": "黑市賣輝達B200賺4億美元！中國時代之門轉做AI軟體與資料中心 背後牽出浪潮、阿里與字節跳動",
-        "summary": "時代之門遭揭露販售受管制輝達B200後，轉向AI軟體與蕪湖資料中心，2024年與地方政府簽45億元投資協議&#10;《金融時報》稱其3個月內轉售至少數百套B200系統、約4億美元；時代之門否認售B200，黃仁勳稱曾有非法流向中國",
-        "cause": "時代之門遭揭露販售受管制輝達B200後，轉向AI軟體與蕪湖資料中心，2024年與地方政府簽45億元投資協議&#10;《金融時報》稱其3個月內轉售至少數百套B200系統、約4億美元；時代之門否認售B200，黃仁勳稱曾有非法流向中國",
-        "kbar": "12/31 08:00",
-        "impact": "利多催化",
-        "impactCls": "badge-bull"
-      },
-      {
-        "ts": 1798671604,
-        "time": "07:00",
-        "timeTst": "12/31 07:00 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709499",
-        "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
-        "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
-        "cause": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
-        "kbar": "12/31 07:00",
+        "url": "https://news.cnyes.com/news/id/6710238",
+        "title": "迎接2027年CES展登場下，主流股已浮現?!",
+        "summary": "2027年CES將聚焦人形機器人、Edge AI，台灣IPC有望迎新成長週期&#10;研華第3季營收324.4億元、EPS 7.15元；艾訊、威強電等布局機器人與自動化應用",
+        "cause": "2027年CES將聚焦人形機器人、Edge AI，台灣IPC有望迎新成長週期&#10;研華第3季營收324.4億元、EPS 7.15元；艾訊、威強電等布局機器人與自動化應用",
+        "kbar": "12/31 15:09",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       }
@@ -517,7 +517,7 @@
     ]
   },
   "engines": {
-    "directionScore": -22,
+    "directionScore": -26,
     "directionLabel": "偏空震盪",
     "bias": "BEAR",
     "riskLight": "RED",
@@ -525,7 +525,7 @@
     "riskLabel": "紅燈警戒（最多 4 成倉）",
     "positionCapPct": "30–40",
     "maxPositionPct": "30–40%",
-    "invalidationPrice": 39500
+    "invalidationPrice": 39380
   },
   "kpis": [
     {
@@ -862,7 +862,7 @@
     }
   ],
   "liveIntraday": {
-    "timestampTst": "2026-12-31 08:58 TPE",
+    "timestampTst": "2026-12-31 15:52 TPE",
     "sessionStatus": "台股盤中交易中（週三週選結算日）",
     "primarySymbol": "TAIFEX:MXF1!",
     "mxf1": {
@@ -1271,129 +1271,129 @@
     ],
     "intradayNews": [
       {
-        "ts": 1798678712,
-        "time": "08:58",
-        "timeTst": "12/31 08:58 TPE",
+        "ts": 1798703404,
+        "time": "15:50",
+        "timeTst": "12/31 15:50 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709821",
-        "title": "中國「國家隊」發聲！繼續增持國內股票資產",
-        "summary": "目前中國誠通累計使用股票回購增持再貸款資金增持上市公司股票超過人民幣600億元。&#10;中國國新旗下相關主體自2025年4月以來累計增持近700億元。",
-        "cause": "目前中國誠通累計使用股票回購增持再貸款資金增持上市公司股票超過人民幣600億元。&#10;中國國新旗下相關主體自2025年4月以來累計增持近700億元。",
-        "kbar": "12/31 08:58",
+        "url": "https://news.cnyes.com/news/id/6710237",
+        "title": "五個月吐回逾三成收益！晶片股崩盤引連鎖減倉　避險基金恐創2022年來最差年度表現",
+        "summary": "AI類股近月遭拋售，避險基金今年上半年平均回報7.2%降至4.7%，回吐逾三成收益。&#10;11月某周避險基金淨槓桿率創十多年來最大降幅，晶片股下跌引發大舉降槓桿。",
+        "cause": "AI類股近月遭拋售，避險基金今年上半年平均回報7.2%降至4.7%，回吐逾三成收益。&#10;11月某周避險基金淨槓桿率創十多年來最大降幅，晶片股下跌引發大舉降槓桿。",
+        "kbar": "12/31 15:50",
+        "impact": "利空警戒",
+        "impactCls": "badge-red"
+      },
+      {
+        "ts": 1798702804,
+        "time": "15:40",
+        "timeTst": "12/31 15:40 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6710179",
+        "title": "世界黃金協會：受高殖利率壓制  2027年金價預估呈區間震盪",
+        "summary": "WGC估2027金價在3,500至4,000美元橫盤；Fed升息至4.00%至4.25%推升實質殖利率至2.87%成主要逆風。&#10;若不確定性升溫或殖利率回落，金價可上看3,960至4,320美元；央行前3季買入675公噸、ETF吸金近400億美元撐底。",
+        "cause": "WGC估2027金價在3,500至4,000美元橫盤；Fed升息至4.00%至4.25%推升實質殖利率至2.87%成主要逆風。&#10;若不確定性升溫或殖利率回落，金價可上看3,960至4,320美元；央行前3季買入675公噸、ETF吸金近400億美元撐底。",
+        "kbar": "12/31 15:40",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798677341,
-        "time": "08:35",
-        "timeTst": "12/31 08:35 TPE",
+        "ts": 1798701323,
+        "time": "15:15",
+        "timeTst": "12/31 15:15 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709080",
-        "title": "Meta「羊皮紙計畫」內幕！砸10億美元掃描2,000萬本書 盜版紀錄也曝光",
-        "summary": "Meta規劃2025至2026年斥資約10億美元買書掃描訓練AI，原目標年底前最多1,000萬冊、最終2,000萬冊&#10;法院文件稱Meta 2022至2024年下載逾2,700萬冊盜版書；Anthropic案後改以買書掃描，至2025/10/28已買近240萬冊、掃描123",
-        "cause": "Meta規劃2025至2026年斥資約10億美元買書掃描訓練AI，原目標年底前最多1,000萬冊、最終2,000萬冊&#10;法院文件稱Meta 2022至2024年下載逾2,700萬冊盜版書；Anthropic案後改以買書掃描，至2025/10/28已買近240萬冊、掃描123",
-        "kbar": "12/31 08:35",
+        "url": "https://news.cnyes.com/news/id/6710228",
+        "title": "台達電創辦人鄭崇華逝 從15人小廠走向全球 小行星「Chengbruce」留名星空",
+        "summary": "台達電創辦人鄭崇華逝 從15人小廠走向全球 小行星「Chengbruce」留名星空",
+        "cause": "台達電創辦人鄭崇華逝 從15人小廠走向全球 小行星「Chengbruce」留名星空",
+        "kbar": "12/31 15:15",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798677004,
-        "time": "08:30",
-        "timeTst": "12/31 08:30 TPE",
+        "ts": 1798701320,
+        "time": "15:15",
+        "timeTst": "12/31 15:15 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709780",
-        "title": "黃仁勳夫婦捐1.26億美元輝達股票 目前持股價值仍逾1100億美元",
-        "summary": "黃仁勳與妻子今年透過信託捐出輝達股票約3.05億美元，最大一筆是12月22日捐93.3萬股，價值約1.26億美元。&#10;輝達股價自10月高點跌約43%，黃仁勳夫婦持股價值估減少820億美元，申報持股仍逾1,100億美元。",
-        "cause": "黃仁勳與妻子今年透過信託捐出輝達股票約3.05億美元，最大一筆是12月22日捐93.3萬股，價值約1.26億美元。&#10;輝達股價自10月高點跌約43%，黃仁勳夫婦持股價值估減少820億美元，申報持股仍逾1,100億美元。",
-        "kbar": "12/31 08:30",
+        "url": "https://news.cnyes.com/news/id/6710241",
+        "title": "日月光半導體廠領先全球 高雄廠直取IEC 62443-2-4 ML3國際流程認證",
+        "summary": "日月光高雄廠取得IEC 62443-2-4 ML3與IECEE CB證書，成全球首家直接以ML3驗證的半導體企業&#10;結合AI、IoT與自動化，將資安融入CIM與維運流程，強化供應鏈安全與生產穩定性",
+        "cause": "日月光高雄廠取得IEC 62443-2-4 ML3與IECEE CB證書，成全球首家直接以ML3驗證的半導體企業&#10;結合AI、IoT與自動化，將資安融入CIM與維運流程，強化供應鏈安全與生產穩定性",
+        "kbar": "12/31 15:15",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798675814,
-        "time": "08:10",
-        "timeTst": "12/31 08:10 TPE",
+        "ts": 1798701193,
+        "time": "15:13",
+        "timeTst": "12/31 15:13 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709791",
-        "title": "美禁預測市場押注戰爭與死亡！川普簽署新法 國際平台仍恐成漏洞",
-        "summary": "川普簽署DEATH BETS Act，禁CFTC監管預測市場提供戰爭、恐攻、死亡相關事件合約。&#10;Polymarket等仍可經國際平台提供類似合約；多州已提告指其形同博彩。",
-        "cause": "川普簽署DEATH BETS Act，禁CFTC監管預測市場提供戰爭、恐攻、死亡相關事件合約。&#10;Polymarket等仍可經國際平台提供類似合約；多州已提告指其形同博彩。",
-        "kbar": "12/31 08:10",
+        "url": "https://news.cnyes.com/news/id/6710240",
+        "title": "日月光通過TIPS最高等級AAA級驗證 擘劃未來10年技術藍圖",
+        "summary": "日月光半導體通過2026年TIPS最高等級AAA驗證，繼2024年AA後再創里程碑。&#10;公司以營運、研發、智財三位一體布局，強化機密防護與專利/營業秘密管理。",
+        "cause": "日月光半導體通過2026年TIPS最高等級AAA驗證，繼2024年AA後再創里程碑。&#10;公司以營運、研發、智財三位一體布局，強化機密防護與專利/營業秘密管理。",
+        "kbar": "12/31 15:13",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       },
       {
-        "ts": 1798675203,
-        "time": "08:00",
-        "timeTst": "12/31 08:00 TPE",
+        "ts": 1798700998,
+        "time": "15:09",
+        "timeTst": "12/31 15:09 TPE",
         "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709790",
-        "title": "黑市賣輝達B200賺4億美元！中國時代之門轉做AI軟體與資料中心 背後牽出浪潮、阿里與字節跳動",
-        "summary": "時代之門遭揭露販售受管制輝達B200後，轉向AI軟體與蕪湖資料中心，2024年與地方政府簽45億元投資協議&#10;《金融時報》稱其3個月內轉售至少數百套B200系統、約4億美元；時代之門否認售B200，黃仁勳稱曾有非法流向中國",
-        "cause": "時代之門遭揭露販售受管制輝達B200後，轉向AI軟體與蕪湖資料中心，2024年與地方政府簽45億元投資協議&#10;《金融時報》稱其3個月內轉售至少數百套B200系統、約4億美元；時代之門否認售B200，黃仁勳稱曾有非法流向中國",
-        "kbar": "12/31 08:00",
+        "url": "https://news.cnyes.com/news/id/6710238",
+        "title": "迎接2027年CES展登場下，主流股已浮現?!",
+        "summary": "2027年CES將聚焦人形機器人、Edge AI，台灣IPC有望迎新成長週期&#10;研華第3季營收324.4億元、EPS 7.15元；艾訊、威強電等布局機器人與自動化應用",
+        "cause": "2027年CES將聚焦人形機器人、Edge AI，台灣IPC有望迎新成長週期&#10;研華第3季營收324.4億元、EPS 7.15元；艾訊、威強電等布局機器人與自動化應用",
+        "kbar": "12/31 15:09",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
+        "ts": 1798700561,
+        "time": "15:02",
+        "timeTst": "12/31 15:02 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6710224",
+        "title": "當盤勢近日區間震盪，投信追高殺低缺點容易放大",
+        "summary": "12月670億資金淨流入高度集中3檔主動ETF，其他熱門主動ETF淨贖回破300億&#10;主動ETF持股重疊度平均47.1%，追價、連買連賣慣性恐放大波動，Q1恐延續追高殺低",
+        "cause": "12月670億資金淨流入高度集中3檔主動ETF，其他熱門主動ETF淨贖回破300億&#10;主動ETF持股重疊度平均47.1%，追價、連買連賣慣性恐放大波動，Q1恐延續追高殺低",
+        "kbar": "12/31 15:02",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
+        "ts": 1798700472,
+        "time": "15:01",
+        "timeTst": "12/31 15:01 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6710226",
+        "title": "〈2026封關〉電子五哥「兩漲兩跌一收平」 和碩表現亮麗全年大漲逾3成",
+        "summary": "和碩全年大漲34.69%至92.4元最亮眼；廣達小漲4.23%，緯創收150.5元持平，英業達跌5.24%、仁寶跌13.82%。&#10;廣達封關日市值1.16兆元居上市第11；緯穎除權後全年漲5.08%，市值增516.22億元至8851.14億元。",
+        "cause": "和碩全年大漲34.69%至92.4元最亮眼；廣達小漲4.23%，緯創收150.5元持平，英業達跌5.24%、仁寶跌13.82%。&#10;廣達封關日市值1.16兆元居上市第11；緯穎除權後全年漲5.08%，市值增516.22億元至8851.14億元。",
+        "kbar": "12/31 15:01",
         "impact": "利多催化",
         "impactCls": "badge-bull"
-      },
-      {
-        "ts": 1798671604,
-        "time": "07:00",
-        "timeTst": "12/31 07:00 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709499",
-        "title": "川普打古巴 台灣也該緊張？《經濟學人》：未來2年恐成中國鷹派動武窗口",
-        "summary": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
-        "cause": "《經濟學人》批川普未經國會空襲古巴，缺乏長期戰略，恐重演中東失控局面。&#10;社論指其對烏克蘭、台灣言論釋出大國可攻小國訊號，恐助長中國等鷹派動武。",
-        "kbar": "12/31 07:00",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798665003,
-        "time": "05:10",
-        "timeTst": "12/31 05:10 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709575",
-        "title": "〈台股盤前要聞〉台股量縮外資終結連四買、今起新增兩檔處置股、MLCC明年首季豪約價漲幅分歧",
-        "summary": "〈台股盤前要聞〉台股量縮外資終結連四買、今起新增兩檔處置股、MLCC明年首季豪約價漲幅分歧",
-        "cause": "〈台股盤前要聞〉台股量縮外資終結連四買、今起新增兩檔處置股、MLCC明年首季豪約價漲幅分歧",
-        "kbar": "12/31 05:10",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798639835,
-        "time": "22:10",
-        "timeTst": "12/30 22:10 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6709576",
-        "title": "鉅亨速報 - Factset 最新調查：新應材(4749-TW)目標價調降至918元，幅度約3.37%",
-        "summary": "鉅亨速報 - Factset 最新調查：新應材(4749-TW)目標價調降至918元，幅度約3.37%",
-        "cause": "鉅亨速報 - Factset 最新調查：新應材(4749-TW)目標價調降至918元，幅度約3.37%",
-        "kbar": "12/30 22:10",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
       }
     ],
     "orderFlowFeed": [
       {
-        "time": "08:58",
+        "time": "15:52",
         "type": "flow",
         "badge": "官方籌碼快照",
         "badgeCls": "badge-bear",
-        "title": "2026-12-30 外資現貨 -164.41 億｜外資大台淨空 -104,552 口（日變動 -2,391）",
-        "detail": "加權收 39,075.91（+301.47）、台指期收 39,205（+126），VIX 38.08。"
+        "title": "2026-12-31 外資現貨 -214.71 億｜外資大台淨空 -102,910 口（日變動 +1,547）",
+        "detail": "加權收 38,835.27（-240.64）、台指期收 38,870（-320），VIX 37.67。"
       },
       {
-        "time": "08:58",
+        "time": "15:52",
         "type": "level",
         "badge": "週選牆與失效價",
         "badgeCls": "badge-gold",
-        "title": "202612W5 上檔 Call 牆 39,500（5,137 口）｜下檔 Put 牆 37,000",
-        "detail": "未平倉 PC 比 45.84%（較前日 +0%p）；關鍵防守／失效觀察位 39,500。"
+        "title": "202701F1 上檔 Call 牆 40,000（2,201 口）｜下檔 Put 牆 38,000",
+        "detail": "未平倉 PC 比 54.12%（較前日 +8.28%p）；關鍵防守／失效觀察位 39,380。"
       },
       {
-        "time": "08:58",
+        "time": "15:52",
         "type": "advice",
         "badge": "即時盤面提醒",
         "badgeCls": "badge-accent",
