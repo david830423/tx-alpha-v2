@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAtTaipei": "2027-01-02 00:54 UTC+8",
+  "generatedAtTaipei": "2027-01-02 04:48 UTC+8",
   "marketDate": "2026-12-31",
   "targetDate": "2027-01-03",
   "meta": {
@@ -314,6 +314,19 @@
     ],
     "breakingNews": [
       {
+        "ts": 1798824863,
+        "time": "01:34",
+        "timeTst": "01/02 01:34 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6711436",
+        "title": "台股狂震後的2027 投資多元配置不只看台灣",
+        "summary": "2026年台股飆升9871點、振盪達2萬點，2027年多空交雜；群益金鼎證券建議分批投入、多元配置。&#10;群益證稱可檢視持股是否過度集中，搭配股票、ETF、債券型與多重資產基金分散布局。",
+        "cause": "2026年台股飆升9871點、振盪達2萬點，2027年多空交雜；群益金鼎證券建議分批投入、多元配置。&#10;群益證稱可檢視持股是否過度集中，搭配股票、ETF、債券型與多重資產基金分散布局。",
+        "kbar": "01/02 01:34",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
         "ts": 1798810745,
         "time": "21:39",
         "timeTst": "01/01 21:39 TPE",
@@ -375,19 +388,6 @@
         "summary": "WHO：新疆烏魯木齊 MERS 累計3人確診、1人死亡，為中國首度通報本土感染，感染源至今未明。&#10;首例12名接觸者中有無症狀同住親屬驗出中和抗體，WHO稱仍待確認是否人傳人，病毒序列與哈薩克駱駝株相似度99.87%。",
         "cause": "WHO：新疆烏魯木齊 MERS 累計3人確診、1人死亡，為中國首度通報本土感染，感染源至今未明。&#10;首例12名接觸者中有無症狀同住親屬驗出中和抗體，WHO稱仍待確認是否人傳人，病毒序列與哈薩克駱駝株相似度99.87%。",
         "kbar": "01/01 19:50",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
-      },
-      {
-        "ts": 1798798203,
-        "time": "18:10",
-        "timeTst": "01/01 18:10 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6711261",
-        "title": "馬斯克推出Grok 5跑分屠榜！22萬張輝達GPU僅花11天訓練、3.6兆參數下一代模型已開跑",
-        "summary": "SpaceXSI推出Grok 5 Beta，1.8兆參數循環式Transformer、22萬張NVDA GPU訓練11天，Benchmark表現亮眼。&#10;馬斯克稱正訓練3.6兆參數新模型；Grok 5可調度2.9萬AI代理，API價格低於競品，Beta採申請制。",
-        "cause": "SpaceXSI推出Grok 5 Beta，1.8兆參數循環式Transformer、22萬張NVDA GPU訓練11天，Benchmark表現亮眼。&#10;馬斯克稱正訓練3.6兆參數新模型；Grok 5可調度2.9萬AI代理，API價格低於競品，Beta採申請制。",
-        "kbar": "01/01 18:10",
         "impact": "市場焦點",
         "impactCls": "badge-gold"
       }
@@ -801,7 +801,7 @@
     }
   ],
   "liveIntraday": {
-    "timestampTst": "2027-01-02 00:54 TPE",
+    "timestampTst": "2027-01-02 04:48 TPE",
     "sessionStatus": "台股盤中交易中（週三週選結算日）",
     "primarySymbol": "TAIFEX:MXF1!",
     "mxf1": {
@@ -1210,6 +1210,19 @@
     ],
     "intradayNews": [
       {
+        "ts": 1798824863,
+        "time": "01:34",
+        "timeTst": "01/02 01:34 TPE",
+        "source": "鉅亨網 cnyes",
+        "url": "https://news.cnyes.com/news/id/6711436",
+        "title": "台股狂震後的2027 投資多元配置不只看台灣",
+        "summary": "2026年台股飆升9871點、振盪達2萬點，2027年多空交雜；群益金鼎證券建議分批投入、多元配置。&#10;群益證稱可檢視持股是否過度集中，搭配股票、ETF、債券型與多重資產基金分散布局。",
+        "cause": "2026年台股飆升9871點、振盪達2萬點，2027年多空交雜；群益金鼎證券建議分批投入、多元配置。&#10;群益證稱可檢視持股是否過度集中，搭配股票、ETF、債券型與多重資產基金分散布局。",
+        "kbar": "01/02 01:34",
+        "impact": "市場焦點",
+        "impactCls": "badge-gold"
+      },
+      {
         "ts": 1798810745,
         "time": "21:39",
         "timeTst": "01/01 21:39 TPE",
@@ -1299,24 +1312,11 @@
         "kbar": "01/01 16:50",
         "impact": "利多催化",
         "impactCls": "badge-bull"
-      },
-      {
-        "ts": 1798793079,
-        "time": "16:44",
-        "timeTst": "01/01 16:44 TPE",
-        "source": "鉅亨網 cnyes",
-        "url": "https://news.cnyes.com/news/id/6711248",
-        "title": "義大利探針卡廠Technoprobe參與景美科技私募 取得10%持股",
-        "summary": "義大利探針卡廠Technoprobe參與景美科技私募 取得10%持股",
-        "cause": "義大利探針卡廠Technoprobe參與景美科技私募 取得10%持股",
-        "kbar": "01/01 16:44",
-        "impact": "市場焦點",
-        "impactCls": "badge-gold"
       }
     ],
     "orderFlowFeed": [
       {
-        "time": "00:54",
+        "time": "04:48",
         "type": "flow",
         "badge": "官方籌碼快照",
         "badgeCls": "badge-bear",
@@ -1324,7 +1324,7 @@
         "detail": "加權收 38,835.27（-240.64）、台指期收 0（+0），VIX 37.67。"
       },
       {
-        "time": "00:54",
+        "time": "04:48",
         "type": "level",
         "badge": "週選牆與失效價",
         "badgeCls": "badge-gold",
@@ -1332,7 +1332,7 @@
         "detail": "未平倉 PC 比 0%（較前日 -61.35%p）；關鍵防守／失效觀察位 250。"
       },
       {
-        "time": "00:54",
+        "time": "04:48",
         "type": "advice",
         "badge": "即時盤面提醒",
         "badgeCls": "badge-accent",
