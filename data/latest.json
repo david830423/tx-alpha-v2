@@ -1,8 +1,8 @@
 {
   "schemaVersion": "3.1.0",
-  "generatedAtTaipei": "2027-01-01 23:47 UTC+8",
+  "generatedAtTaipei": "2027-01-02 00:54 UTC+8",
   "marketDate": "2026-12-31",
-  "targetDate": "2027-01-02",
+  "targetDate": "2027-01-03",
   "meta": {
     "slaBadge": "12-31 官方收盤＋夜盤 00:00",
     "slaTimestamps": [
@@ -801,7 +801,7 @@
     }
   ],
   "liveIntraday": {
-    "timestampTst": "2027-01-01 23:47 TPE",
+    "timestampTst": "2027-01-02 00:54 TPE",
     "sessionStatus": "台股盤中交易中（週三週選結算日）",
     "primarySymbol": "TAIFEX:MXF1!",
     "mxf1": {
@@ -1316,7 +1316,7 @@
     ],
     "orderFlowFeed": [
       {
-        "time": "23:47",
+        "time": "00:54",
         "type": "flow",
         "badge": "官方籌碼快照",
         "badgeCls": "badge-bear",
@@ -1324,7 +1324,7 @@
         "detail": "加權收 38,835.27（-240.64）、台指期收 0（+0），VIX 37.67。"
       },
       {
-        "time": "23:47",
+        "time": "00:54",
         "type": "level",
         "badge": "週選牆與失效價",
         "badgeCls": "badge-gold",
@@ -1332,7 +1332,7 @@
         "detail": "未平倉 PC 比 0%（較前日 -61.35%p）；關鍵防守／失效觀察位 250。"
       },
       {
-        "time": "23:47",
+        "time": "00:54",
         "type": "advice",
         "badge": "即時盤面提醒",
         "badgeCls": "badge-accent",
